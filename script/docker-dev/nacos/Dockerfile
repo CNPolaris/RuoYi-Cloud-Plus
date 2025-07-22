@@ -1,5 +1,5 @@
 # 基础镜像
-FROM nacos/nacos-server:v2.2.0
+FROM nacos/nacos-server:v2.5.1
 # author
 MAINTAINER polaris
 
