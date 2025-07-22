@@ -19,7 +19,7 @@ RUN curl -fsSL https://code-server.dev/install.sh | sh \
 RUN apt-get update && apt-get install -y wget unzip openssh-server
 
 RUN wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | bash \
-  && /bin/sh /root/.bashrc \
+  && source /root/.bashrc \
   && nvm install 20 \
   && echo done
 
