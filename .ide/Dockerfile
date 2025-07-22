@@ -1,6 +1,6 @@
 # 帮助文档地址: https://docs.cnb.cool/zh/vscode/quick-start.html
 # 可以去 dockerhub 上: https://hub.docker.com/_/maven 找到需要的 maven 和 jdk 版本
-FROM maven:3.8.5-openjdk-17
+FROM maven:3.8.6-openjdk-8
 
 # 腾讯云软件源使用示例: https://cnb.cool/examples/mirrors/mirrors.cloud.tencent.com
 
