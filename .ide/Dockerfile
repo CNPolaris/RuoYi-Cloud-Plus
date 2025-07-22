@@ -18,11 +18,6 @@ RUN curl -fsSL https://code-server.dev/install.sh | sh \
 # 安装 ssh 服务，用于支持 VSCode 客户端通过 Remote-SSH 访问开发环境
 RUN apt-get update && apt-get install -y wget unzip openssh-server
 
-RUN wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | bash \
-  && source /root/.bashrc \
-  && nvm install 20 \
-  && echo done
-
 # 指定字符集支持命令行输入中文（根据需要选择字符集）
 ENV LANG en_US.UTF-8
 ENV LANGUAGE en_US.UTF-8
