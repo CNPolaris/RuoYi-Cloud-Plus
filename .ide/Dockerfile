@@ -1,11 +1,11 @@
 # 帮助文档地址: https://docs.cnb.cool/zh/vscode/quick-start.html
 # 可以去 dockerhub 上: https://hub.docker.com/_/maven 找到需要的 maven 和 jdk 版本
-FROM maven:3.8.6-openjdk-8
+FROM maven:3.8.5-openjdk-17
 
 # 腾讯云软件源使用示例: https://cnb.cool/examples/mirrors/mirrors.cloud.tencent.com
 
 # 以及按需安装其他软件
-RUN apt-get update && apt-get install -y git locales
+RUN apt-get update && apt-get install -y git 
 
 # 安装 code-server 和 vscode 常用插件
 RUN curl -fsSL https://code-server.dev/install.sh | sh \
