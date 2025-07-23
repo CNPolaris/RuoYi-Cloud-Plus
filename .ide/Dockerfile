@@ -5,7 +5,7 @@ FROM ubuntu:22.04
 # 腾讯云软件源使用示例: https://cnb.cool/examples/mirrors/mirrors.cloud.tencent.com
 
 # 以及按需安装其他软件
-RUN apt-get update && apt-get install -y git openjdk-17-jdk wget maven locales curl
+RUN apt-get update && apt-get install -y git openjdk-17-jdk wget maven locales curl && locale-gen zh_CN.UTF-8
 
 # 安装 code-server 和 vscode 常用插件
 RUN curl -fsSL https://code-server.dev/install.sh | sh \
@@ -19,5 +19,6 @@ RUN curl -fsSL https://code-server.dev/install.sh | sh \
 RUN apt-get update && apt-get install -y wget unzip openssh-server
 
 # 指定字符集支持命令行输入中文（根据需要选择字符集）
-ENV LANG en_US.UTF-8
-ENV LANGUAGE en_US.UTF-8
+ENV LANG zh_CN.UTF-8
+ENV LANGUAGE zh_CN:zh
+ENV LC_ALL zh_CN.UTF-8
