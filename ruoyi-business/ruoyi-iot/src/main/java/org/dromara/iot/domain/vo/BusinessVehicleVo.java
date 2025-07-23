@@ -25,21 +25,43 @@ import java.io.Serializable;
 @AutoMapper(target = BusinessVehicle.class)
 public class BusinessVehicleVo implements Serializable {
 
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * 主键
+     */
+    @ExcelProperty(value = "主键")
+    private Long id;
+
     /**
      * 载具识别码
      */
-    @NotBlank(message = "载具识别码不能为空", groups = { EditGroup.class })
+    @ExcelProperty(value = "载具识别码")
     private String vin;
 
     /**
      * 载具型号
      */
-    @NotNull(message = "载具型号不能为空", groups = { AddGroup.class, EditGroup.class })
+    @ExcelProperty(value = "载具型号")
     private Long modelId;
 
     /**
      * 生产日期
      */
+    @ExcelProperty(value = "生产日期")
     private Date productionTime;
+
+    /**
+     * 创建时间
+     */
+    @ExcelProperty(value = "创建时间")
+    private Date createTime;
+
+    /**
+     * 更新时间
+     */
+    @ExcelProperty(value = "更新时间")
+    private Date updateTime;
 
 }
