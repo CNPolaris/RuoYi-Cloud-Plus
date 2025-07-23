@@ -24,7 +24,7 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 
 /**
  * 载具管理
- * 前端访问路由地址为:/business/vehicle
+ * 前端访问路由地址为:/iot/vehicle
  *
  * @author Polaris
  * @date 2025-07-23
@@ -40,7 +40,7 @@ public class BusinessVehicleController extends BaseController {
     /**
      * 查询载具管理列表
      */
-    @SaCheckPermission("business:vehicle:list")
+    @SaCheckPermission("i o t:vehicle:list")
     @GetMapping("/list")
     public TableDataInfo<BusinessVehicleVo> list(BusinessVehicleBo bo, PageQuery pageQuery) {
         return businessVehicleService.queryPageList(bo, pageQuery);
@@ -49,7 +49,7 @@ public class BusinessVehicleController extends BaseController {
     /**
      * 导出载具管理列表
      */
-    @SaCheckPermission("business:vehicle:export")
+    @SaCheckPermission("iot:vehicle:export")
     @Log(title = "载具管理", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(BusinessVehicleBo bo, HttpServletResponse response) {
@@ -62,7 +62,7 @@ public class BusinessVehicleController extends BaseController {
      *
      * @param id 主键
      */
-    @SaCheckPermission("business:vehicle:query")
+    @SaCheckPermission("iot:vehicle:query")
     @GetMapping("/{id}")
     public R<BusinessVehicleVo> getInfo(@NotNull(message = "主键不能为空")
                                      @PathVariable("id") Long id) {
@@ -72,7 +72,7 @@ public class BusinessVehicleController extends BaseController {
     /**
      * 新增载具管理
      */
-    @SaCheckPermission("business:vehicle:add")
+    @SaCheckPermission("iot:vehicle:add")
     @Log(title = "载具管理", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
@@ -83,7 +83,7 @@ public class BusinessVehicleController extends BaseController {
     /**
      * 修改载具管理
      */
-    @SaCheckPermission("business:vehicle:edit")
+    @SaCheckPermission("iot:vehicle:edit")
     @Log(title = "载具管理", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
@@ -96,7 +96,7 @@ public class BusinessVehicleController extends BaseController {
      *
      * @param ids 主键串
      */
-    @SaCheckPermission("business:vehicle:remove")
+    @SaCheckPermission("iot:vehicle:remove")
     @Log(title = "载具管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
