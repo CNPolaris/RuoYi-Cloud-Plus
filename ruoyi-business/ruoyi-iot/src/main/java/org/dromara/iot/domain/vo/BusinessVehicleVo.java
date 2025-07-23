@@ -1,21 +1,23 @@
 package org.dromara.iot.domain.vo;
 
 import java.util.Date;
-
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import org.dromara.common.core.validate.AddGroup;
-import org.dromara.common.core.validate.EditGroup;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import org.dromara.iot.domain.BusinessVehicle;
 import cn.idev.excel.annotation.ExcelIgnoreUnannotated;
+import cn.idev.excel.annotation.ExcelProperty;
+import org.dromara.common.excel.annotation.ExcelDictFormat;
+import org.dromara.common.excel.convert.ExcelDictConvert;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 
+import java.io.Serial;
 import java.io.Serializable;
+import java.util.Date;
+
 
 
 /**
- * 载具管理视图对象 business_vehicle
+ * 载具信息视图对象 business_vehicle
  *
  * @author Polaris
  * @date 2025-07-23
@@ -52,16 +54,5 @@ public class BusinessVehicleVo implements Serializable {
     @ExcelProperty(value = "生产日期")
     private Date productionTime;
 
-    /**
-     * 创建时间
-     */
-    @ExcelProperty(value = "创建时间")
-    private Date createTime;
-
-    /**
-     * 更新时间
-     */
-    @ExcelProperty(value = "更新时间")
-    private Date updateTime;
 
 }

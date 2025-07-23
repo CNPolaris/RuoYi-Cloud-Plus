@@ -21,7 +21,7 @@ import java.util.Map;
 import java.util.Collection;
 
 /**
- * 载具管理Service业务层处理
+ * 载具信息Service业务层处理
  *
  * @author Polaris
  * @date 2025-07-23
@@ -34,10 +34,10 @@ public class BusinessVehicleServiceImpl implements IBusinessVehicleService {
     private final BusinessVehicleMapper baseMapper;
 
     /**
-     * 查询载具管理
+     * 查询载具信息
      *
      * @param id 主键
-     * @return 载具管理
+     * @return 载具信息
      */
     @Override
     public BusinessVehicleVo queryById(Long id){
@@ -45,11 +45,11 @@ public class BusinessVehicleServiceImpl implements IBusinessVehicleService {
     }
 
     /**
-     * 分页查询载具管理列表
+     * 分页查询载具信息列表
      *
      * @param bo        查询条件
      * @param pageQuery 分页参数
-     * @return 载具管理分页列表
+     * @return 载具信息分页列表
      */
     @Override
     public TableDataInfo<BusinessVehicleVo> queryPageList(BusinessVehicleBo bo, PageQuery pageQuery) {
@@ -59,10 +59,10 @@ public class BusinessVehicleServiceImpl implements IBusinessVehicleService {
     }
 
     /**
-     * 查询符合条件的载具管理列表
+     * 查询符合条件的载具信息列表
      *
      * @param bo 查询条件
-     * @return 载具管理列表
+     * @return 载具信息列表
      */
     @Override
     public List<BusinessVehicleVo> queryList(BusinessVehicleBo bo) {
@@ -81,9 +81,9 @@ public class BusinessVehicleServiceImpl implements IBusinessVehicleService {
     }
 
     /**
-     * 新增载具管理
+     * 新增载具信息
      *
-     * @param bo 载具管理
+     * @param bo 载具信息
      * @return 是否新增成功
      */
     @Override
@@ -98,9 +98,9 @@ public class BusinessVehicleServiceImpl implements IBusinessVehicleService {
     }
 
     /**
-     * 修改载具管理
+     * 修改载具信息
      *
-     * @param bo 载具管理
+     * @param bo 载具信息
      * @return 是否修改成功
      */
     @Override
@@ -118,7 +118,7 @@ public class BusinessVehicleServiceImpl implements IBusinessVehicleService {
     }
 
     /**
-     * 校验并批量删除载具管理信息
+     * 校验并批量删除载具信息信息
      *
      * @param ids     待删除的主键集合
      * @param isValid 是否进行有效性校验

@@ -5,11 +5,12 @@ import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import java.util.Date;
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 import java.io.Serial;
 
 /**
- * 载具管理对象 business_vehicle
+ * 载具信息对象 business_vehicle
  *
  * @author Polaris
  * @date 2025-07-23
