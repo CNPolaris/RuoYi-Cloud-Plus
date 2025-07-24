@@ -28,10 +28,14 @@ public class IotVehicle extends TenantEntity {
     @TableId(value = "id")
     private Long id;
 
+    private String tenantId;
+
     /**
      * 载具识别码
      */
     private String vin;
+
+    private String vehicleDesc;
 
     /**
      * 载具型号
@@ -43,5 +47,7 @@ public class IotVehicle extends TenantEntity {
      */
     private Date productionTime;
 
-
+    private Date createTime;
+    private Date updateTime;
+    private String status;
 }

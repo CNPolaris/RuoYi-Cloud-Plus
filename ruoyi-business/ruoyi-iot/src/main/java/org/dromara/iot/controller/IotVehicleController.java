@@ -76,7 +76,7 @@ public class IotVehicleController extends BaseController {
     @Log(title = "载具管理", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
-    public R<Void> add(@Validated(AddGroup.class) @RequestBody IotVehicleBo bo) {
+    public R<Void> add(@Validated @RequestBody IotVehicleBo bo) {
         return toAjax(businessVehicleService.insertByBo(bo));
     }
 

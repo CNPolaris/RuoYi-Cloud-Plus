@@ -42,12 +42,18 @@ public interface IIotModelService {
     List<IotModelVo> queryList(IotModelBo bo);
 
     /**
+     * 查询启用的型号列表
+     *
+     * @return
+     */
+    List<IotModelVo> selectList();
+    /**
      * 新增载具型号
      *
      * @param bo 载具型号
      * @return 是否新增成功
      */
-    Boolean insertByBo(IotModelBo bo);
+    int insertByBo(IotModelBo bo);
 
     /**
      * 修改载具型号
@@ -65,4 +71,12 @@ public interface IIotModelService {
      * @return 是否删除成功
      */
     Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid);
+
+    /**
+     * 修改型号状态
+     * @param modelId 型号ID
+     * @param status 状态
+     * @return 结果
+     */
+    int updateModelStatus(Long modelId, String status);
 }

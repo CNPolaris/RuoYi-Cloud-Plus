@@ -34,7 +34,7 @@ public class IotModelVo implements Serializable {
      * 载具型号
      */
     @ExcelProperty(value = "载具型号")
-    private String model;
+    private String modelName;
 
     /**
      * 载具型号描述
@@ -46,7 +46,7 @@ public class IotModelVo implements Serializable {
      * 载具类型
      */
     @ExcelProperty(value = "载具类型")
-    private String type;
+    private String modelType;
 
 
 }

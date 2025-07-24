@@ -1,5 +1,7 @@
 package org.dromara.iot.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import org.dromara.common.core.constant.SystemConstants;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -53,9 +55,8 @@ public class IotModelServiceImpl implements IIotModelService {
      */
     @Override
     public TableDataInfo<IotModelVo> queryPageList(IotModelBo bo, PageQuery pageQuery) {
-        LambdaQueryWrapper<IotModel> lqw = buildQueryWrapper(bo);
-        Page<IotModelVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
-        return TableDataInfo.build(result);
+        Page<IotModelVo> page = baseMapper.selectPageModelList(pageQuery.build(), this.buildQueryWrapper(bo));
+        return TableDataInfo.build(page);
     }
 
     /**
@@ -70,13 +71,25 @@ public class IotModelServiceImpl implements IIotModelService {
         return baseMapper.selectVoList(lqw);
     }
 
+    /**
+     * 查询启用的型号列表
+     *
+     * @return
+     */
+    @Override
+    public List<IotModelVo> selectList() {
+        return baseMapper.selectVoList(new LambdaQueryWrapper<IotModel>()
+            .eq(IotModel::getStatus, SystemConstants.NORMAL)
+        );
+    }
+
     private LambdaQueryWrapper<IotModel> buildQueryWrapper(IotModelBo bo) {
         Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<IotModel> lqw = Wrappers.lambdaQuery();
         lqw.orderByAsc(IotModel::getId);
-        lqw.eq(StringUtils.isNotBlank(bo.getModel()), IotModel::getModel, bo.getModel());
+        lqw.eq(StringUtils.isNotBlank(bo.getModelName()), IotModel::getModelName, bo.getModelName());
         lqw.eq(StringUtils.isNotBlank(bo.getModelDesc()), IotModel::getModelDesc, bo.getModelDesc());
-        lqw.eq(StringUtils.isNotBlank(bo.getType()), IotModel::getType, bo.getType());
+        lqw.eq(StringUtils.isNotBlank(bo.getModelType()), IotModel::getModelType, bo.getModelType());
         return lqw;
     }
 
@@ -87,14 +100,14 @@ public class IotModelServiceImpl implements IIotModelService {
      * @return 是否新增成功
      */
     @Override
-    public Boolean insertByBo(IotModelBo bo) {
+    public int insertByBo(IotModelBo bo) {
         IotModel add = MapstructUtils.convert(bo, IotModel.class);
         validEntityBeforeSave(add);
-        boolean flag = baseMapper.insert(add) > 0;
-        if (flag) {
+        int rows = baseMapper.insert(add);
+        if (rows > 0) {
             bo.setId(add.getId());
         }
-        return flag;
+        return rows;
     }
 
     /**
@@ -130,5 +143,21 @@ public class IotModelServiceImpl implements IIotModelService {
             //TODO 做一些业务上的校验,判断是否需要校验
         }
         return baseMapper.deleteByIds(ids) > 0;
+    }
+
+    /**
+     * 修改型号状态
+     *
+     * @param modelId 型号ID
+     * @param status 状态
+     * @return 结果
+     */
+    @Override
+    public int updateModelStatus(Long modelId, String status) {
+        return baseMapper.update(null,
+            new LambdaUpdateWrapper<IotModel>()
+                .set(IotModel::getStatus, status)
+                .eq(IotModel::getId, modelId)
+            );
     }
 }

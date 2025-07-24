@@ -23,26 +23,27 @@ public class IotModelBo extends BaseEntity {
     /**
      * 主键
      */
-    @NotNull(message = "主键不能为空", groups = { EditGroup.class })
     private Long id;
 
     /**
      * 载具型号
      */
     @NotBlank(message = "载具型号不能为空", groups = { AddGroup.class, EditGroup.class })
-    private String model;
+    private String modelName;
 
     /**
      * 载具型号描述
      */
-    @NotBlank(message = "载具型号描述不能为空", groups = { AddGroup.class, EditGroup.class })
     private String modelDesc;
 
     /**
      * 载具类型
      */
     @NotBlank(message = "载具类型不能为空", groups = { AddGroup.class, EditGroup.class })
-    private String type;
+    private String modelType;
 
-
+    /**
+     * 状态（0正常 1停用）
+     */
+    private String status;
 }

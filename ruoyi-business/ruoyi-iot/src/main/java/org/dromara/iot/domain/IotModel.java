@@ -1,11 +1,13 @@
 package org.dromara.iot.domain;
 
+import lombok.NoArgsConstructor;
 import org.dromara.common.tenant.core.TenantEntity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.io.Serial;
+import java.util.Date;
 
 /**
  * 载具型号对象 business_model
@@ -14,6 +16,7 @@ import java.io.Serial;
  * @date 2025-07-23
  */
 @Data
+@NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("iot_model")
 public class IotModel extends TenantEntity {
@@ -27,10 +30,12 @@ public class IotModel extends TenantEntity {
     @TableId(value = "id")
     private Long id;
 
+    private String tenantId;
+
     /**
      * 载具型号
      */
-    private String model;
+    private String modelName;
 
     /**
      * 载具型号描述
@@ -40,7 +45,12 @@ public class IotModel extends TenantEntity {
     /**
      * 载具类型
      */
-    private String type;
+    private String modelType;
+
+    private String status;
 
 
+    private Date createTime;
+
+    private Date updateTime;
 }

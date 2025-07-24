@@ -24,13 +24,11 @@ public class IotVehicleBo extends BaseEntity {
     /**
      * 主键
      */
-    @NotNull(message = "主键不能为空", groups = { AddGroup.class, EditGroup.class })
     private Long id;
 
     /**
      * 载具识别码
      */
-    @NotBlank(message = "载具识别码不能为空", groups = { AddGroup.class, EditGroup.class })
     private String vin;
 
     /**

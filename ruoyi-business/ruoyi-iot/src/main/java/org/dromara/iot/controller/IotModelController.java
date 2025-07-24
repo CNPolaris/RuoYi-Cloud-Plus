@@ -2,10 +2,12 @@ package org.dromara.iot.controller;
 
 import java.util.List;
 
+import cn.dev33.satoken.annotation.SaCheckRole;
 import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.common.core.constant.TenantConstants;
 import org.dromara.iot.domain.vo.IotModelVo;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
@@ -35,7 +37,7 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 @RequestMapping("/model")
 public class IotModelController extends BaseController {
 
-    private final IIotModelService businessModelService;
+    private final IIotModelService iotModelService;
 
     /**
      * 查询载具型号列表
@@ -43,17 +45,24 @@ public class IotModelController extends BaseController {
     @SaCheckPermission("iot:model:list")
     @GetMapping("/list")
     public TableDataInfo<IotModelVo> list(IotModelBo bo, PageQuery pageQuery) {
-        return businessModelService.queryPageList(bo, pageQuery);
+        return iotModelService.queryPageList(bo, pageQuery);
+    }
+
+    @SaCheckPermission("iot:model:list")
+    @GetMapping("/selectList")
+    public R<List<IotModelVo>> selectList() {
+        return R.ok(iotModelService.selectList());
     }
 
     /**
      * 导出载具型号列表
      */
+    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
     @SaCheckPermission("iot:model:export")
     @Log(title = "载具型号", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(IotModelBo bo, HttpServletResponse response) {
-        List<IotModelVo> list = businessModelService.queryList(bo);
+        List<IotModelVo> list = iotModelService.queryList(bo);
         ExcelUtil.exportExcel(list, "载具型号", IotModelVo.class, response);
     }
 
@@ -62,33 +71,36 @@ public class IotModelController extends BaseController {
      *
      * @param id 主键
      */
+    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
     @SaCheckPermission("iot:model:query")
     @GetMapping("/{id}")
     public R<IotModelVo> getInfo(@NotNull(message = "主键不能为空")
                                      @PathVariable("id") Long id) {
-        return R.ok(businessModelService.queryById(id));
+        return R.ok(iotModelService.queryById(id));
     }
 
     /**
      * 新增载具型号
      */
+    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
     @SaCheckPermission("iot:model:add")
     @Log(title = "载具型号", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
-    public R<Void> add(@Validated(AddGroup.class) @RequestBody IotModelBo bo) {
-        return toAjax(businessModelService.insertByBo(bo));
+    public R<Void> add(@Validated @RequestBody IotModelBo bo) {
+        return toAjax(iotModelService.insertByBo(bo));
     }
 
     /**
      * 修改载具型号
      */
+    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
     @SaCheckPermission("iot:model:edit")
     @Log(title = "载具型号", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
     public R<Void> edit(@Validated(EditGroup.class) @RequestBody IotModelBo bo) {
-        return toAjax(businessModelService.updateByBo(bo));
+        return toAjax(iotModelService.updateByBo(bo));
     }
 
     /**
@@ -96,11 +108,21 @@ public class IotModelController extends BaseController {
      *
      * @param ids 主键串
      */
+    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
     @SaCheckPermission("iot:model:remove")
     @Log(title = "载具型号", businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
                           @PathVariable("ids") Long[] ids) {
-        return toAjax(businessModelService.deleteWithValidByIds(List.of(ids), true));
+        return toAjax(iotModelService.deleteWithValidByIds(List.of(ids), true));
+    }
+
+    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
+    @SaCheckPermission("iot:model:edit")
+    @Log(title = "型号管理", businessType = BusinessType.UPDATE)
+    @RepeatSubmit()
+    @PutMapping("/changeStatus")
+    public R<Void> changeStatus(@RequestBody IotModelBo bo) {
+        return toAjax(iotModelService.updateModelStatus(bo.getId(), bo.getStatus()));
     }
 }
