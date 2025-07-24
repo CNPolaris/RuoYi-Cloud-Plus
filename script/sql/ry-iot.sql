@@ -4,12 +4,12 @@ USE `ry-cloud`;
 -- 载具型号表
 CREATE TABLE iot_model (
     id                  BIGINT          NOT NULL        COMMENT '主键',
-    tenant_id           varchar(20)     NOT NULL        COMMENT '租户编号',
     model               VARCHAR(50)     NOT NULL        COMMENT '载具型号',
     model_desc          VARCHAR(200)    NOT NULL        COMMENT '载具型号描述',
     type                VARCHAR(50)     NOT NULL        COMMENT '载具类型',
     create_time         DATETIME                        COMMENT '创建时间',
     update_time         DATETIME                        COMMENT '更新时间',
+    status              char(1)       default '0'         COMMENT '状态（0正常 1停用）',
     PRIMARY KEY (id)
 ) engine=innodb comment = '载具型号表';
 
@@ -24,5 +24,6 @@ CREATE TABLE iot_vehicle (
     production_time     DATETIME                        COMMENT '生产日期',
     create_time         DATETIME                        COMMENT '创建时间',
     update_time         DATETIME                        COMMENT '更新时间',
+    status              char(1)         default '0'     COMMENT '状态（0正常 1停用）',
     PRIMARY KEY (id)
 ) engine=innodb comment = '载具信息表';

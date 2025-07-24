@@ -288,3 +288,4 @@ tenant:
     - sys_client
     - sys_oss_config
     - flow_spel
+    - iot_model
