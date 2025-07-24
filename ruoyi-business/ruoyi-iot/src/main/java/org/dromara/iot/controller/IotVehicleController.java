@@ -17,9 +17,9 @@ import org.dromara.common.core.validate.AddGroup;
 import org.dromara.common.core.validate.EditGroup;
 import org.dromara.common.log.enums.BusinessType;
 import org.dromara.common.excel.utils.ExcelUtil;
-import org.dromara.iot.domain.vo.BusinessVehicleVo;
-import org.dromara.iot.domain.bo.BusinessVehicleBo;
-import org.dromara.iot.service.IBusinessVehicleService;
+import org.dromara.iot.domain.vo.IotVehicleVo;
+import org.dromara.iot.domain.bo.IotVehicleBo;
+import org.dromara.iot.service.IIotVehicleService;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 
 /**
@@ -33,16 +33,16 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/vehicle")
-public class BusinessVehicleController extends BaseController {
+public class IotVehicleController extends BaseController {
 
-    private final IBusinessVehicleService businessVehicleService;
+    private final IIotVehicleService businessVehicleService;
 
     /**
      * 查询载具管理列表
      */
-    @SaCheckPermission("i o t:vehicle:list")
+    @SaCheckPermission("iot:vehicle:list")
     @GetMapping("/list")
-    public TableDataInfo<BusinessVehicleVo> list(BusinessVehicleBo bo, PageQuery pageQuery) {
+    public TableDataInfo<IotVehicleVo> list(IotVehicleBo bo, PageQuery pageQuery) {
         return businessVehicleService.queryPageList(bo, pageQuery);
     }
 
@@ -52,9 +52,9 @@ public class BusinessVehicleController extends BaseController {
     @SaCheckPermission("iot:vehicle:export")
     @Log(title = "载具管理", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(BusinessVehicleBo bo, HttpServletResponse response) {
-        List<BusinessVehicleVo> list = businessVehicleService.queryList(bo);
-        ExcelUtil.exportExcel(list, "载具管理", BusinessVehicleVo.class, response);
+    public void export(IotVehicleBo bo, HttpServletResponse response) {
+        List<IotVehicleVo> list = businessVehicleService.queryList(bo);
+        ExcelUtil.exportExcel(list, "载具管理", IotVehicleVo.class, response);
     }
 
     /**
@@ -64,7 +64,7 @@ public class BusinessVehicleController extends BaseController {
      */
     @SaCheckPermission("iot:vehicle:query")
     @GetMapping("/{id}")
-    public R<BusinessVehicleVo> getInfo(@NotNull(message = "主键不能为空")
+    public R<IotVehicleVo> getInfo(@NotNull(message = "主键不能为空")
                                      @PathVariable("id") Long id) {
         return R.ok(businessVehicleService.queryById(id));
     }
@@ -76,7 +76,7 @@ public class BusinessVehicleController extends BaseController {
     @Log(title = "载具管理", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
-    public R<Void> add(@Validated(AddGroup.class) @RequestBody BusinessVehicleBo bo) {
+    public R<Void> add(@Validated(AddGroup.class) @RequestBody IotVehicleBo bo) {
         return toAjax(businessVehicleService.insertByBo(bo));
     }
 
@@ -87,7 +87,7 @@ public class BusinessVehicleController extends BaseController {
     @Log(title = "载具管理", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
-    public R<Void> edit(@Validated(EditGroup.class) @RequestBody BusinessVehicleBo bo) {
+    public R<Void> edit(@Validated(EditGroup.class) @RequestBody IotVehicleBo bo) {
         return toAjax(businessVehicleService.updateByBo(bo));
     }
 

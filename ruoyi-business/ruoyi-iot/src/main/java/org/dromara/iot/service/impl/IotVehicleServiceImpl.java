@@ -9,12 +9,12 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.dromara.iot.domain.IotVehicle;
+import org.dromara.iot.domain.bo.IotVehicleBo;
 import org.springframework.stereotype.Service;
-import org.dromara.iot.domain.bo.BusinessVehicleBo;
-import org.dromara.iot.domain.vo.BusinessVehicleVo;
-import org.dromara.iot.domain.BusinessVehicle;
-import org.dromara.iot.mapper.BusinessVehicleMapper;
-import org.dromara.iot.service.IBusinessVehicleService;
+import org.dromara.iot.domain.vo.IotVehicleVo;
+import org.dromara.iot.mapper.IotVehicleMapper;
+import org.dromara.iot.service.IIotVehicleService;
 
 import java.util.List;
 import java.util.Map;
@@ -29,9 +29,9 @@ import java.util.Collection;
 @Slf4j
 @RequiredArgsConstructor
 @Service
-public class BusinessVehicleServiceImpl implements IBusinessVehicleService {
+public class IotVehicleServiceImpl implements IIotVehicleService {
 
-    private final BusinessVehicleMapper baseMapper;
+    private final IotVehicleMapper baseMapper;
 
     /**
      * 查询载具信息
@@ -40,7 +40,7 @@ public class BusinessVehicleServiceImpl implements IBusinessVehicleService {
      * @return 载具信息
      */
     @Override
-    public BusinessVehicleVo queryById(Long id){
+    public IotVehicleVo queryById(Long id){
         return baseMapper.selectVoById(id);
     }
 
@@ -52,9 +52,9 @@ public class BusinessVehicleServiceImpl implements IBusinessVehicleService {
      * @return 载具信息分页列表
      */
     @Override
-    public TableDataInfo<BusinessVehicleVo> queryPageList(BusinessVehicleBo bo, PageQuery pageQuery) {
-        LambdaQueryWrapper<BusinessVehicle> lqw = buildQueryWrapper(bo);
-        Page<BusinessVehicleVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
+    public TableDataInfo<IotVehicleVo> queryPageList(IotVehicleBo bo, PageQuery pageQuery) {
+        LambdaQueryWrapper<IotVehicle> lqw = buildQueryWrapper(bo);
+        Page<IotVehicleVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
         return TableDataInfo.build(result);
     }
 
@@ -65,18 +65,18 @@ public class BusinessVehicleServiceImpl implements IBusinessVehicleService {
      * @return 载具信息列表
      */
     @Override
-    public List<BusinessVehicleVo> queryList(BusinessVehicleBo bo) {
-        LambdaQueryWrapper<BusinessVehicle> lqw = buildQueryWrapper(bo);
+    public List<IotVehicleVo> queryList(IotVehicleBo bo) {
+        LambdaQueryWrapper<IotVehicle> lqw = buildQueryWrapper(bo);
         return baseMapper.selectVoList(lqw);
     }
 
-    private LambdaQueryWrapper<BusinessVehicle> buildQueryWrapper(BusinessVehicleBo bo) {
+    private LambdaQueryWrapper<IotVehicle> buildQueryWrapper(IotVehicleBo bo) {
         Map<String, Object> params = bo.getParams();
-        LambdaQueryWrapper<BusinessVehicle> lqw = Wrappers.lambdaQuery();
-        lqw.orderByAsc(BusinessVehicle::getId);
-        lqw.eq(StringUtils.isNotBlank(bo.getVin()), BusinessVehicle::getVin, bo.getVin());
-        lqw.eq(bo.getModelId() != null, BusinessVehicle::getModelId, bo.getModelId());
-        lqw.eq(bo.getProductionTime() != null, BusinessVehicle::getProductionTime, bo.getProductionTime());
+        LambdaQueryWrapper<IotVehicle> lqw = Wrappers.lambdaQuery();
+        lqw.orderByAsc(IotVehicle::getId);
+        lqw.eq(StringUtils.isNotBlank(bo.getVin()), IotVehicle::getVin, bo.getVin());
+        lqw.eq(bo.getModelId() != null, IotVehicle::getModelId, bo.getModelId());
+        lqw.eq(bo.getProductionTime() != null, IotVehicle::getProductionTime, bo.getProductionTime());
         return lqw;
     }
 
@@ -87,8 +87,8 @@ public class BusinessVehicleServiceImpl implements IBusinessVehicleService {
      * @return 是否新增成功
      */
     @Override
-    public Boolean insertByBo(BusinessVehicleBo bo) {
-        BusinessVehicle add = MapstructUtils.convert(bo, BusinessVehicle.class);
+    public Boolean insertByBo(IotVehicleBo bo) {
+        IotVehicle add = MapstructUtils.convert(bo, IotVehicle.class);
         validEntityBeforeSave(add);
         boolean flag = baseMapper.insert(add) > 0;
         if (flag) {
@@ -104,8 +104,8 @@ public class BusinessVehicleServiceImpl implements IBusinessVehicleService {
      * @return 是否修改成功
      */
     @Override
-    public Boolean updateByBo(BusinessVehicleBo bo) {
-        BusinessVehicle update = MapstructUtils.convert(bo, BusinessVehicle.class);
+    public Boolean updateByBo(IotVehicleBo bo) {
+        IotVehicle update = MapstructUtils.convert(bo, IotVehicle.class);
         validEntityBeforeSave(update);
         return baseMapper.updateById(update) > 0;
     }
@@ -113,7 +113,7 @@ public class BusinessVehicleServiceImpl implements IBusinessVehicleService {
     /**
      * 保存前的数据校验
      */
-    private void validEntityBeforeSave(BusinessVehicle entity){
+    private void validEntityBeforeSave(IotVehicle entity){
         //TODO 做一些数据校验,如唯一约束
     }
 

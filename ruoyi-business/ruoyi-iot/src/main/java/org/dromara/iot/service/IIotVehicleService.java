@@ -1,8 +1,7 @@
 package org.dromara.iot.service;
 
-import org.dromara.iot.domain.BusinessVehicle;
-import org.dromara.iot.domain.vo.BusinessVehicleVo;
-import org.dromara.iot.domain.bo.BusinessVehicleBo;
+import org.dromara.iot.domain.bo.IotVehicleBo;
+import org.dromara.iot.domain.vo.IotVehicleVo;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
 
@@ -15,7 +14,7 @@ import java.util.List;
  * @author Polaris
  * @date 2025-07-23
  */
-public interface IBusinessVehicleService {
+public interface IIotVehicleService {
 
     /**
      * 查询载具信息
@@ -23,7 +22,7 @@ public interface IBusinessVehicleService {
      * @param id 主键
      * @return 载具信息
      */
-    BusinessVehicleVo queryById(Long id);
+    IotVehicleVo queryById(Long id);
 
     /**
      * 分页查询载具信息列表
@@ -32,7 +31,7 @@ public interface IBusinessVehicleService {
      * @param pageQuery 分页参数
      * @return 载具信息分页列表
      */
-    TableDataInfo<BusinessVehicleVo> queryPageList(BusinessVehicleBo bo, PageQuery pageQuery);
+    TableDataInfo<IotVehicleVo> queryPageList(IotVehicleBo bo, PageQuery pageQuery);
 
     /**
      * 查询符合条件的载具信息列表
@@ -40,7 +39,7 @@ public interface IBusinessVehicleService {
      * @param bo 查询条件
      * @return 载具信息列表
      */
-    List<BusinessVehicleVo> queryList(BusinessVehicleBo bo);
+    List<IotVehicleVo> queryList(IotVehicleBo bo);
 
     /**
      * 新增载具信息
@@ -48,7 +47,7 @@ public interface IBusinessVehicleService {
      * @param bo 载具信息
      * @return 是否新增成功
      */
-    Boolean insertByBo(BusinessVehicleBo bo);
+    Boolean insertByBo(IotVehicleBo bo);
 
     /**
      * 修改载具信息
@@ -56,7 +55,7 @@ public interface IBusinessVehicleService {
      * @param bo 载具信息
      * @return 是否修改成功
      */
-    Boolean updateByBo(BusinessVehicleBo bo);
+    Boolean updateByBo(IotVehicleBo bo);
 
     /**
      * 校验并批量删除载具信息信息

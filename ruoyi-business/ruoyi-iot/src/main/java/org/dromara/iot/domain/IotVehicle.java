@@ -5,7 +5,6 @@ import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import java.util.Date;
-import com.fasterxml.jackson.annotation.JsonFormat;
 
 import java.io.Serial;
 
@@ -17,8 +16,8 @@ import java.io.Serial;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("business_vehicle")
-public class BusinessVehicle extends TenantEntity {
+@TableName("iot_vehicle")
+public class IotVehicle extends TenantEntity {
 
     @Serial
     private static final long serialVersionUID = 1L;

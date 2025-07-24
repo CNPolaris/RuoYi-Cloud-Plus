@@ -1,6 +1,6 @@
 package org.dromara.iot.domain.bo;
 
-import org.dromara.iot.domain.BusinessVehicle;
+import org.dromara.iot.domain.IotVehicle;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.common.core.validate.AddGroup;
 import org.dromara.common.core.validate.EditGroup;
@@ -9,7 +9,6 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import jakarta.validation.constraints.*;
 import java.util.Date;
-import com.fasterxml.jackson.annotation.JsonFormat;
 
 /**
  * 载具信息业务对象 business_vehicle
@@ -19,8 +18,8 @@ import com.fasterxml.jackson.annotation.JsonFormat;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@AutoMapper(target = BusinessVehicle.class, reverseConvertGenerate = false)
-public class BusinessVehicleBo extends BaseEntity {
+@AutoMapper(target = IotVehicle.class, reverseConvertGenerate = false)
+public class IotVehicleBo extends BaseEntity {
 
     /**
      * 主键
