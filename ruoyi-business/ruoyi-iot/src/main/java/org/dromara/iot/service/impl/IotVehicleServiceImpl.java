@@ -74,7 +74,7 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
         Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<IotVehicle> lqw = Wrappers.lambdaQuery();
         lqw.orderByAsc(IotVehicle::getId);
-        lqw.eq(StringUtils.isNotBlank(bo.getVin()), IotVehicle::getVin, bo.getVin());
+        lqw.eq(StringUtils.isNotBlank(bo.getMmsi()), IotVehicle::getMmsi, bo.getMmsi());
         lqw.eq(bo.getModelId() != null, IotVehicle::getModelId, bo.getModelId());
         lqw.eq(bo.getProductionTime() != null, IotVehicle::getProductionTime, bo.getProductionTime());
         return lqw;

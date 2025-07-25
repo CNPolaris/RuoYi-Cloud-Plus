@@ -22,7 +22,7 @@ CREATE TABLE iot_model (
 CREATE TABLE iot_vehicle (
     id                  BIGINT          NOT NULL        COMMENT '主键',
     tenant_id           varchar(20)     NOT NULL        COMMENT '租户编号',
-    vin                 VARCHAR(20)     not NULL        COMMENT '载具识别码',
+    mmsi                VARCHAR(20)     not NULL        COMMENT '载具识别码',
     vehicle_desc        VARCHAR(200)                    COMMENT '备注',
     model_id            BIGINT          NOT NULL        COMMENT '载具型号',
     production_time     DATETIME                        COMMENT '生产日期',

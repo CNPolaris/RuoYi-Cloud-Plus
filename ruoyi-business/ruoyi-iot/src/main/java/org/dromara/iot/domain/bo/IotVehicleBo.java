@@ -29,7 +29,7 @@ public class IotVehicleBo extends BaseEntity {
     /**
      * 载具识别码
      */
-    private String vin;
+    private String mmsi;
 
     /**
      * 载具型号

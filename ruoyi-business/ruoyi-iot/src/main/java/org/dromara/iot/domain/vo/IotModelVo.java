@@ -8,6 +8,7 @@ import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.Date;
 
 
 /**
@@ -48,5 +49,9 @@ public class IotModelVo implements Serializable {
     @ExcelProperty(value = "载具类型")
     private String modelType;
 
+    private String status;
 
+    private Date createTime;
+
+    private Date updateTime;
 }
