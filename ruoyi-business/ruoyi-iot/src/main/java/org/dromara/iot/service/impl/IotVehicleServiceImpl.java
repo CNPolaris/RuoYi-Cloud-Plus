@@ -11,10 +11,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.iot.domain.IotVehicle;
 import org.dromara.iot.domain.bo.IotVehicleBo;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.dromara.iot.domain.vo.IotVehicleVo;
 import org.dromara.iot.mapper.IotVehicleMapper;
 import org.dromara.iot.service.IIotVehicleService;
+import org.dromara.iot.utils.MMSIUtils;
 
 import java.util.List;
 import java.util.Map;
@@ -88,13 +90,25 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
      */
     @Override
     public Boolean insertByBo(IotVehicleBo bo) {
-        IotVehicle add = MapstructUtils.convert(bo, IotVehicle.class);
-        validEntityBeforeSave(add);
-        boolean flag = baseMapper.insert(add) > 0;
-        if (flag) {
-            bo.setId(add.getId());
+        for(int i = 0; i < 3; i++){
+            try {
+                String mmsi = MMSIUtils.generateRandomMMSI();
+                bo.setMmsi(mmsi);
+                IotVehicle add = MapstructUtils.convert(bo, IotVehicle.class);
+                validEntityBeforeSave(add);
+                boolean flag = baseMapper.insert(add) > 0;
+                if (flag) {
+                    bo.setId(add.getId());
+                }
+                return flag;
+            } catch (DataIntegrityViolationException e) {
+                // 忽略唯一约束冲突，重试
+                if (i == 3 - 1) {
+                    return false;
+                }
+            }
         }
-        return flag;
+        return false;
     }
 
     /**
