@@ -27,8 +27,11 @@ services:
     network_mode: "host"
 
   nacos:
-    image: docker.cnb.cool/polaris-tian/ruoyi-cloud-plus/polaris-nacos:dev
+    image: nacos/nacos-server:v2.5.1
     container_name: cloud-nacos
+    restart: always
+    depends_on: 
+      - mysql
     ports:
       - "8848:8848"
       - "9848:9848"

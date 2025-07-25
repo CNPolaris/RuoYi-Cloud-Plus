@@ -9,18 +9,18 @@ RUN ln -sf /usr/share/zoneinfo/${TZ} /etc/localtime && \
 COPY ./conf/my.cnf /etc/mysql/conf.d/my.cnf
 
 # 复制初始化脚本
-COPY ./db/privileges.sql /tmp
 COPY ./db/ry-cloud.sql /tmp
 COPY ./db/ry-config.sql /tmp
 COPY ./db/ry-job.sql /tmp
 COPY ./db/ry-seata.sql /tmp
 COPY ./db/ry-workflow.sql /tmp
+COPY ./db/ry-iot.sql /tmp
 
 # 设置初始化脚本
-RUN cat /tmp/privileges.sql >> /tmp/init.sql && \
-    cat /tmp/ry-cloud.sql >> /tmp/init.sql && \
+RUN cat /tmp/ry-cloud.sql >> /tmp/init.sql && \
     cat /tmp/ry-config.sql >> /tmp/init.sql && \
     cat /tmp/ry-job.sql >> /tmp/init.sql && \
     cat /tmp/ry-seata.sql >> /tmp/init.sql && \
     cat /tmp/ry-workflow.sql >> /tmp/init.sql && \
+    cat /tmp/ry-iot.sql >> /tmp/init.sql && \
     cp /tmp/init.sql /docker-entrypoint-initdb.d
