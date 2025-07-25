@@ -42,5 +42,13 @@ public class IotVehicleBo extends BaseEntity {
      */
     private Date productionTime;
 
+    /**
+     * 有效期开始时间
+     */
+    private Date validTimeStart;
 
+    /**
+     * 有效期结束时间
+     */
+    private Date validTimeEnd;
 }

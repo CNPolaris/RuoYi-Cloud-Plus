@@ -1,5 +1,6 @@
 package org.dromara.iot.service.impl;
 
+import org.dromara.common.core.constant.Constants;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -9,8 +10,11 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.dromara.iot.domain.IotBroker;
 import org.dromara.iot.domain.IotVehicle;
 import org.dromara.iot.domain.bo.IotVehicleBo;
+import org.dromara.iot.mapper.IotBrokerMapper;
+import org.dromara.iot.utils.BrokerUtils;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.dromara.iot.domain.vo.IotVehicleVo;
@@ -18,6 +22,7 @@ import org.dromara.iot.mapper.IotVehicleMapper;
 import org.dromara.iot.service.IIotVehicleService;
 import org.dromara.iot.utils.MMSIUtils;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Collection;
@@ -34,6 +39,7 @@ import java.util.Collection;
 public class IotVehicleServiceImpl implements IIotVehicleService {
 
     private final IotVehicleMapper baseMapper;
+    private final IotBrokerMapper brokerMapper;
 
     /**
      * 查询载具信息
@@ -100,6 +106,8 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
                 if (flag) {
                     bo.setId(add.getId());
                 }
+                // 新增broker管理
+                insertBroker(bo);
                 return flag;
             } catch (DataIntegrityViolationException e) {
                 // 忽略唯一约束冲突，重试
@@ -144,5 +152,19 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
             //TODO 做一些业务上的校验,判断是否需要校验
         }
         return baseMapper.deleteByIds(ids) > 0;
+    }
+
+    /**
+     * 关联增加Broker记录
+     * @param bo
+     */
+    private void insertBroker(IotVehicleBo bo){
+        IotBroker broker = new IotBroker();
+        broker.setClientSecret(BrokerUtils.generateConnectionKey());
+        broker.setMmsi(bo.getMmsi());
+        broker.setStatus(Constants.SUCCESS);
+        broker.setValidTimeStart(bo.getValidTimeStart());
+        broker.setValidTimeEnd(bo.getValidTimeEnd());
+        brokerMapper.insert(broker);
     }
 }

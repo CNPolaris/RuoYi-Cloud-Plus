@@ -82,7 +82,7 @@ spring:
         metadata:
           # admin 监控账号密码
           username: ruoyi
-          userpassword: 123456
+          userpassword: kbKmvC4Dz1HyXPJW
     bus:
       id: ${spring.application.name}
       base-packages: org.dromara.**.event
@@ -91,7 +91,7 @@ spring:
     host: localhost
     port: 5672
     username: ruoyi
-    password: ruoyi123
+    password: kbKmvC4Dz1HyXPJW
 
   # redis通用配置 子服务可以自行配置进行覆盖
   data:
@@ -99,7 +99,7 @@ spring:
       host: www.ylcx.co
       port: 26379
       # redis 密码必须配置
-      password: ruoyi123
+      password: kbKmvC4Dz1HyXPJW
       database: 0
       # 需要使用数字
       timeout: 10000
@@ -288,3 +288,4 @@ tenant:
     - sys_client
     - sys_oss_config
     - flow_spel
+    - iot_model
