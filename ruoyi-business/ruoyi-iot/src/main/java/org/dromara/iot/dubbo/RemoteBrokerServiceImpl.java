@@ -29,4 +29,6 @@ public class RemoteBrokerServiceImpl implements RemoteBrokerService {
         IotBroker iotBroker = iotBrokerMapper.selectOne(wrapper);
         return iotBroker != null;
     }
+
+    //    TODO: 实现增加登录验证日志
 }
