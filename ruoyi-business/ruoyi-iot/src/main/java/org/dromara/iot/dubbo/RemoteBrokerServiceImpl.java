@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
 import org.apache.dubbo.config.annotation.DubboService;
+import org.dromara.common.core.constant.Constants;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.iot.api.RemoteBrokerService;
 import org.dromara.iot.domain.IotBroker;
@@ -24,6 +25,7 @@ public class RemoteBrokerServiceImpl implements RemoteBrokerService {
 
         QueryWrapper<IotBroker> wrapper = Wrappers.query();
         wrapper.eq("mmsi", mmsi)
+            .eq("status", Constants.SUCCESS)
             .eq(StringUtils.isNotBlank(apiKey), "api_key", apiKey)
             .eq(StringUtils.isNotBlank(secretKey), "secret_key", secretKey);
         IotBroker iotBroker = iotBrokerMapper.selectOne(wrapper);
