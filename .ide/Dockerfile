@@ -17,7 +17,7 @@ RUN sed -i '/<mirrors>/a \
         <name>Tencent Maven Mirror</name>\
         <url>https://mirrors.cloud.tencent.com/nexus/repository/maven-public/</url>\
         <mirrorOf>central</mirrorOf>\
-    </mirror>' /etc/maven/settings.xml \
+    </mirror>' /etc/maven/settings.xml 
 
 # 安装 ssh 服务，用于支持 VSCode 客户端通过 Remote-SSH 访问开发环境
 RUN apt-get update && apt-get install -y wget unzip openssh-server
