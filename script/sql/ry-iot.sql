@@ -4,10 +4,10 @@ USE `ry-cloud`;
 -- 载具型号表
 CREATE TABLE iot_model (
     id                  BIGINT          NOT NULL        COMMENT '主键',
-    tenant_id         varchar(20)       not null        comment '租户编号',
-    model               VARCHAR(50)     NOT NULL        COMMENT '载具型号',
+    tenant_id           VARCHAR(20)             COMMENT '租户编号',
+    model_name          VARCHAR(50)     NOT NULL        COMMENT '载具型号',
     model_desc          VARCHAR(200)                    COMMENT '载具型号描述',
-    type                VARCHAR(50)     NOT NULL        COMMENT '载具类型',
+    model_type          VARCHAR(50)     NOT NULL        COMMENT '载具类型',
     create_time         DATETIME                        COMMENT '创建时间',
     update_time         DATETIME                        COMMENT '更新时间',
     create_dept         bigint(20)                      COMMENT '创建部门',
@@ -49,25 +49,66 @@ CREATE TABLE iot_broker (
     create_dept         bigint(20)                      COMMENT '创建部门',
     create_by           bigint(20)                      COMMENT '创建者',
     update_by           bigint(20)                      COMMENT '更新者',
-    FOREIGN KEY (mmsi) REFERENCES iot_vehicle(mmsi)
+    FOREIGN KEY (mmsi) REFERENCES iot_vehicle(mmsi) ON DELETE CASCADE
 ) engine=innodb comment = 'Broker信息表';
-
--- 菜单 SQL
+-- ----------------------------
+-- 初始化-智能网联管理
+-- ----------------------------
+-- 一级菜单
+insert into sys_menu values('7', '智能网联', '0', '8', 'iot',             null, '', 1, 0, 'M', '0', '0', '', 'star',     103, 1, sysdate(), null, null, '智能网联目录');
+-- 二级菜单
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1948572860294234114, 'MQTTBroker', '0', '1', 'broker', 'iot/broker/index', 1, 0, 'C', '0', '0', 'iot:broker:list', '#', 103, 1, sysdate(), null, null, 'MQTTBroker菜单');
-
--- 按钮 SQL
-insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1948572860298428418, 'MQTTBroker查询', 1948572860294234114, '1',  '#', '', 1, 0, 'F', '0', '0', 'iot:broker:query',        '#', 103, 1, sysdate(), null, null, '');
-
-insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1948572860298428419, 'MQTTBroker新增', 1948572860294234114, '2',  '#', '', 1, 0, 'F', '0', '0', 'iot:broker:add',          '#', 103, 1, sysdate(), null, null, '');
+values(171, '船型管理', '7', '1', 'model', 'iot/model/index', 1, 0, 'C', '0', '0', 'iot:model:list', '#', 103, 1, sysdate(), null, null, '船型管理菜单');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1948572860298428420, 'MQTTBroker修改', 1948572860294234114, '3',  '#', '', 1, 0, 'F', '0', '0', 'iot:broker:edit',         '#', 103, 1, sysdate(), null, null, '');
+values(172, '智能船', '7', '2', 'vehicle', 'iot/vehicle/index', 1, 0, 'C', '0', '0', 'iot:vehicle:list', '#', 103, 1, sysdate(), null, null, '智能船菜单');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1948572860298428421, 'MQTTBroker删除', 1948572860294234114, '4',  '#', '', 1, 0, 'F', '0', '0', 'iot:broker:remove',       '#', 103, 1, sysdate(), null, null, '');
+values(173, 'MQTTBroker', '7', '3', 'broker', 'iot/broker/index', 1, 0, 'C', '0', '0', 'iot:broker:list', '#', 103, 1, sysdate(), null, null, 'MQTTBroker菜单');
+
+-- 三级菜单
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1948572860298428422, 'MQTTBroker导出', 1948572860294234114, '5',  '#', '', 1, 0, 'F', '0', '0', 'iot:broker:export',       '#', 103, 1, sysdate(), null, null, '');
+values(1711, '船型查询', 171, '1',  '#', '', 1, 0, 'F', '0', '0', 'iot:model:query',        '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1712, '船型新增', 171, '2',  '#', '', 1, 0, 'F', '0', '0', 'iot:model:add',          '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1713, '船型修改', 171, '3',  '#', '', 1, 0, 'F', '0', '0', 'iot:model:edit',         '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1714, '船型删除', 171, '4',  '#', '', 1, 0, 'F', '0', '0', 'iot:model:remove',       '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1715, '船型导出', 171, '5',  '#', '', 1, 0, 'F', '0', '0', 'iot:model:export',       '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1721, '智能船查询', 172, '1',  '#', '', 1, 0, 'F', '0', '0', 'iot:vehicle:query',        '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1722, '智能船新增', 172, '2',  '#', '', 1, 0, 'F', '0', '0', 'iot:vehicle:add',          '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1723, '智能船修改', 172, '3',  '#', '', 1, 0, 'F', '0', '0', 'iot:vehicle:edit',         '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1724, '智能船删除', 172, '4',  '#', '', 1, 0, 'F', '0', '0', 'iot:vehicle:remove',       '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1725, '智能船导出', 172, '5',  '#', '', 1, 0, 'F', '0', '0', 'iot:vehicle:export',       '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1731, 'MQTTBroker查询', 173, '1',  '#', '', 1, 0, 'F', '0', '0', 'iot:broker:query',        '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1732, 'MQTTBroker新增', 173, '2',  '#', '', 1, 0, 'F', '0', '0', 'iot:broker:add',          '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1733, 'MQTTBroker修改', 173, '3',  '#', '', 1, 0, 'F', '0', '0', 'iot:broker:edit',         '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1734, 'MQTTBroker删除', 173, '4',  '#', '', 1, 0, 'F', '0', '0', 'iot:broker:remove',       '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1735, 'MQTTBroker导出', 173, '5',  '#', '', 1, 0, 'F', '0', '0', 'iot:broker:export',       '#', 103, 1, sysdate(), null, null, '');

@@ -1,5 +1,6 @@
 package org.dromara.iot.domain.bo;
 
+import lombok.NoArgsConstructor;
 import org.dromara.iot.domain.IotVehicle;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.common.core.validate.AddGroup;
@@ -17,6 +18,7 @@ import java.util.Date;
  * @date 2025-07-23
  */
 @Data
+@NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @AutoMapper(target = IotVehicle.class, reverseConvertGenerate = false)
 public class IotVehicleBo extends BaseEntity {
@@ -51,4 +53,6 @@ public class IotVehicleBo extends BaseEntity {
      * 有效期结束时间
      */
     private Date validTimeEnd;
+
+    private String status;
 }

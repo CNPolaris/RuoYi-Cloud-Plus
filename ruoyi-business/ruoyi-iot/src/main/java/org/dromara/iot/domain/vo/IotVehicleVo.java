@@ -44,11 +44,32 @@ public class IotVehicleVo implements Serializable {
     @ExcelProperty(value = "载具型号")
     private Long modelId;
 
+    private String modelName;
+
     /**
      * 生产日期
      */
     @ExcelProperty(value = "生产日期")
     private Date productionTime;
 
-
+    /**
+     * 帐号状态（0正常 1停用）
+     */
+    private String status;
+    /**
+     * broker 连接密钥
+     */
+    private String clientSecret;
+    /**
+     * broker有效期开始
+     */
+    private Date validTimeStart;
+    /**
+     * broker有效期结束
+     */
+    private Date validTimeEnd;
+    /**
+     * broker状态
+     */
+    private String brokerStatus;
 }

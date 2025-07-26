@@ -1,7 +1,7 @@
 package org.dromara.iot.domain;
 
 import lombok.NoArgsConstructor;
-import org.dromara.common.tenant.core.TenantEntity;
+import org.dromara.common.mybatis.core.domain.BaseEntity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -19,7 +19,7 @@ import java.util.Date;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("iot_model")
-public class IotModel extends TenantEntity {
+public class IotModel extends BaseEntity {
 
     @Serial
     private static final long serialVersionUID = 1L;

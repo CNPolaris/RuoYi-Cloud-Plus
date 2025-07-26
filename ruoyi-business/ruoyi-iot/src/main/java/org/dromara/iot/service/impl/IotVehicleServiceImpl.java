@@ -1,12 +1,15 @@
 package org.dromara.iot.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import org.dromara.common.core.constant.Constants;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,6 +24,7 @@ import org.dromara.iot.domain.vo.IotVehicleVo;
 import org.dromara.iot.mapper.IotVehicleMapper;
 import org.dromara.iot.service.IIotVehicleService;
 import org.dromara.iot.utils.MMSIUtils;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
 import java.util.List;
@@ -61,8 +65,11 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
      */
     @Override
     public TableDataInfo<IotVehicleVo> queryPageList(IotVehicleBo bo, PageQuery pageQuery) {
-        LambdaQueryWrapper<IotVehicle> lqw = buildQueryWrapper(bo);
-        Page<IotVehicleVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
+        QueryWrapper<IotVehicleVo> wrapper = Wrappers.query();
+        wrapper.eq(StringUtils.isNotBlank(bo.getStatus()), "vehicle.status", bo.getStatus())
+            .like(StringUtils.isNotBlank(bo.getMmsi()), "vehicle.mmsi", bo.getMmsi())
+            .orderByAsc("vehicle.id");
+        Page<IotVehicleVo> result = baseMapper.selectVehicleByQuery(pageQuery.build(), wrapper);
         return TableDataInfo.build(result);
     }
 
@@ -95,6 +102,7 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
      * @return 是否新增成功
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public Boolean insertByBo(IotVehicleBo bo) {
         for(int i = 0; i < 3; i++){
             try {
