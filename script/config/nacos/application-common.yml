@@ -289,3 +289,9 @@ tenant:
     - sys_oss_config
     - flow_spel
     - iot_model
+
+emqx:
+  host: 127.0.0.1
+  port: 1883
+  api-key: 2265daba0872fc3a
+  secret-key: 7mtrTzDFWxpLtiUxTn9B5Ke69CDysPPwBd4ktgOGjlaYO

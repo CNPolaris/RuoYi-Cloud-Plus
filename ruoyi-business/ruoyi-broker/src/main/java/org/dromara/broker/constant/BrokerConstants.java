@@ -7,7 +7,7 @@ package org.dromara.broker.constant;
  * @version 1.0.0
  * @create 2025-07-25 09:12
  **/
-public interface EMQXConstants {
+public interface BrokerConstants {
 
     /**
      * 认证通过
