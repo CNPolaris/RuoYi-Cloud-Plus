@@ -107,12 +107,14 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
         for(int i = 0; i < 3; i++){
             try {
                 String mmsi = MMSIUtils.generateRandomMMSI();
-                bo.setMmsi(mmsi);
                 IotVehicle add = MapstructUtils.convert(bo, IotVehicle.class);
+                add.setMmsi(mmsi);
                 validEntityBeforeSave(add);
                 boolean flag = baseMapper.insert(add) > 0;
                 if (flag) {
-                    bo.setId(add.getId());
+                    if (add != null) {
+                        bo.setId(add.getId());
+                    }
                 }
                 // 新增broker管理
                 insertBroker(bo);
