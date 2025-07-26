@@ -17,7 +17,7 @@ import org.dromara.common.mybatis.core.mapper.BaseMapperPlus;
  */
 public interface IotVehicleMapper extends BaseMapperPlus<IotVehicle, IotVehicleVo> {
 
-    @Select("SELECT vehicle.*, ib.client_secret as client_secret, ib.status as broker_status, ib.valid_time_start as valid_time_start, ib.valid_time_end as valid_time_end, m.model_name as model_name " +
+    @Select("SELECT vehicle.*, ib.api_key as api_key, ib.secret_key as secret_key, ib.status as broker_status, ib.valid_time_start as valid_time_start, ib.valid_time_end as valid_time_end, m.model_name as model_name " +
         "FROM iot_vehicle vehicle " +
         "LEFT JOIN `ry-cloud`.iot_broker ib on vehicle.mmsi = ib.mmsi " +
         "LEFT JOIN iot_model m on vehicle.model_id = m.id " +

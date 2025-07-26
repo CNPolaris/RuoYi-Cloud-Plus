@@ -19,21 +19,13 @@ import org.springframework.stereotype.Service;
 public class RemoteBrokerServiceImpl implements RemoteBrokerService {
     private final IotBrokerMapper iotBrokerMapper;
 
-    /**
-     * Broker网关认证
-     *
-     * @param clientId
-     * @param username
-     * @param password
-     * @return 认证结果 true：成功 false：失败
-     */
     @Override
-    public Boolean brokerAuth(String clientId, String username, String password) {
+    public Boolean brokerAuth(String mmsi, String apiKey, String secretKey) {
 
         QueryWrapper<IotBroker> wrapper = Wrappers.query();
-        wrapper.eq("client_id", clientId)
-        .eq(StringUtils.isNotBlank(username), "username", username)
-            .eq(StringUtils.isNotBlank(password), "password", password);
+        wrapper.eq("mmsi", mmsi)
+            .eq(StringUtils.isNotBlank(apiKey), "api_key", apiKey)
+            .eq(StringUtils.isNotBlank(secretKey), "secret_key", secretKey);
         IotBroker iotBroker = iotBrokerMapper.selectOne(wrapper);
         return iotBroker != null;
     }

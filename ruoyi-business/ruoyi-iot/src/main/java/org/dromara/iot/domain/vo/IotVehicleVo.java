@@ -56,10 +56,12 @@ public class IotVehicleVo implements Serializable {
      * 帐号状态（0正常 1停用）
      */
     private String status;
+
+    private String apiKey;
     /**
-     * broker 连接密钥
+     * 客户端密钥
      */
-    private String clientSecret;
+    private String secretKey;
     /**
      * broker有效期开始
      */

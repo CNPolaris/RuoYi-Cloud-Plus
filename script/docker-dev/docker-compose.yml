@@ -185,3 +185,15 @@ services:
       - ./grafana/grafana.ini:/etc/grafana/grafana.ini
       - ./vol/grafana:/var/lib/grafana
     network_mode: "host"
+
+  emqx:
+    image: emqx/emqx-enterprise:5.10.0
+    container_name: cloud-emqx
+    ports:
+      - "1883:1883"
+      - "8083:8083"
+      - "18083:18083"
+    volumes:
+      - ./vol/emqx/data:/opt/emqx/data
+      - ./vol/emqx/log:/opt/emqx/log
+    network_mode: "host"

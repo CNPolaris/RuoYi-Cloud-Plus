@@ -36,10 +36,11 @@ public class IotBroker extends TenantEntity {
      */
     private String mmsi;
 
+    private String apiKey;
     /**
      * 客户端密钥
      */
-    private String clientSecret;
+    private String secretKey;
 
     /**
      * 状态（0正常 1停用）

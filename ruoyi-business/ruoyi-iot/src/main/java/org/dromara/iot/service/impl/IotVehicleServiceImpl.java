@@ -112,9 +112,8 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
                 validEntityBeforeSave(add);
                 boolean flag = baseMapper.insert(add) > 0;
                 if (flag) {
-                    if (add != null) {
-                        bo.setId(add.getId());
-                    }
+                    bo.setId(add.getId());
+                    bo.setMmsi(add.getMmsi());
                 }
                 // 新增broker管理
                 insertBroker(bo);
@@ -170,7 +169,8 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
      */
     private void insertBroker(IotVehicleBo bo){
         IotBroker broker = new IotBroker();
-        broker.setClientSecret(BrokerUtils.generateConnectionKey());
+        broker.setApiKey(BrokerUtils.generateConnectionKey());
+        broker.setSecretKey(BrokerUtils.generateConnectionKey());
         broker.setMmsi(bo.getMmsi());
         broker.setStatus(Constants.SUCCESS);
         broker.setValidTimeStart(bo.getValidTimeStart());

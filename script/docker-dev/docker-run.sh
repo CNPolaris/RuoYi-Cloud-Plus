@@ -23,4 +23,9 @@ chmod -R 777 ./vol/minio/data
 mkdir -p ./vol/grafana
 chmod -R 777 ./vol/grafana
 
+mkdir -p ./vol/emqx/data
+mkdir -p ./vol/emqx/log
+chmod -R 777 ./vol/emqx/data
+chmod -R 777 ./vol/emqx/log
+
 docker compose up

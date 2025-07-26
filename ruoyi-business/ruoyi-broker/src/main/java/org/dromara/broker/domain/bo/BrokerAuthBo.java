@@ -14,7 +14,16 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
 @Data
 @EqualsAndHashCode(callSuper = true)
 public class BrokerAuthBo extends BaseEntity {
+    /**
+     * mqtt连接客户端的id 对应mmsi
+     */
     private String clientId;
+    /**
+     * mqtt连接用户名 对应apiKey
+     */
     private String username;
+    /**
+     * mqtt连接密钥 对应secretKey
+     */
     private String password;
 }

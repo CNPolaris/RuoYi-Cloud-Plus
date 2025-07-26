@@ -37,10 +37,11 @@ CREATE TABLE iot_vehicle (
 
 -- broker校验表
 CREATE TABLE iot_broker (
-    id                  BIGINT          AUTO_INCREMENT PRIMARY KEY        COMMENT '主键',
-    tenant_id           varchar(20)     NOT NULL        COMMENT '租户编号',
-    mmsi                VARCHAR(20)     UNIQUE NOT NULL        COMMENT '载具唯一识别码（客户端id）',
-    client_secret       VARCHAR(20)     NOT NULL        COMMENT '客户端密钥',
+    id                  BIGINT          AUTO_INCREMENT PRIMARY KEY          COMMENT '主键',
+    tenant_id           varchar(20)     NOT NULL                            COMMENT '租户编号',
+    mmsi                VARCHAR(20)     UNIQUE NOT NULL         COMMENT '载具唯一识别码（客户端id）',
+    api_key             VARCHAR(20)     UNIQUE NOT NULL         COMMENT '客户端用户名',
+    secret_key          VARCHAR(20)     NOT NULL        COMMENT '客户端密钥',
     status              char(1)         default '0'     COMMENT '状态（0正常 1停用）',
     create_time         DATETIME                        COMMENT '创建时间',
     update_time         DATETIME                        COMMENT '更新时间',

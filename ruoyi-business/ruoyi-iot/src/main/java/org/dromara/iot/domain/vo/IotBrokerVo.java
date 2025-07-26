@@ -43,11 +43,12 @@ public class IotBrokerVo implements Serializable {
     @ExcelDictFormat(readConverterExp = "客=户端id")
     private String mmsi;
 
+    private String apiKey;
     /**
      * 客户端密钥
      */
     @ExcelProperty(value = "客户端密钥")
-    private String clientSecret;
+    private String secretKey;
 
     /**
      * 状态（0正常 1停用）

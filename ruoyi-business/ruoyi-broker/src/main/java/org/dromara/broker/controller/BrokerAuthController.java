@@ -8,6 +8,8 @@ import org.dromara.broker.domain.bo.BrokerAuthBo;
 import org.dromara.broker.domain.vo.BrokerAuthVo;
 import org.dromara.common.core.domain.R;
 import org.dromara.iot.api.RemoteBrokerService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,18 +30,20 @@ public class BrokerAuthController {
     private RemoteBrokerService remoteBrokerService;
 
     @PostMapping("/auth")
-    public R<BrokerAuthVo> auth(@RequestBody BrokerAuthBo brokerAuthBo) {
-        if(brokerAuthBo.getClientId().isEmpty()) {
-            return R.fail();
-        }
-        Boolean result = remoteBrokerService.brokerAuth(brokerAuthBo.getClientId(), brokerAuthBo.getUsername(), brokerAuthBo.getPassword());
+    public ResponseEntity<BrokerAuthVo> auth(@RequestBody BrokerAuthBo brokerAuthBo) {
         BrokerAuthVo brokerAuthVo = new BrokerAuthVo();
         brokerAuthVo.setIs_superuser(false);
+        if(brokerAuthBo.getClientId().isEmpty()) {
+            brokerAuthVo.setResult(BrokerConstants.DENY);
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(brokerAuthVo);
+        }
+        Boolean result = remoteBrokerService.brokerAuth(brokerAuthBo.getClientId(), brokerAuthBo.getUsername(), brokerAuthBo.getPassword());
+
         if(result) {
             brokerAuthVo.setResult(BrokerConstants.ALLOW);
-            return R.ok(brokerAuthVo);
+        } else {
+            brokerAuthVo.setResult(BrokerConstants.DENY);
         }
-        brokerAuthVo.setResult(BrokerConstants.DENY);
-        return R.ok(brokerAuthVo);
+        return ResponseEntity.status(HttpStatus.OK).body(brokerAuthVo);
     }
 }
