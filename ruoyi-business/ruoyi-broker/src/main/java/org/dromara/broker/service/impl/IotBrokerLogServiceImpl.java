@@ -1,5 +1,6 @@
 package org.dromara.broker.service.impl;
 
+import org.dromara.broker.constant.BrokerConstants;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -92,7 +93,6 @@ public class IotBrokerLogServiceImpl implements IIotBrokerLogService {
     @Override
     public Boolean insertByBo(IotBrokerLogBo bo) {
         IotBrokerLog add = MapstructUtils.convert(bo, IotBrokerLog.class);
-        validEntityBeforeSave(add);
         boolean flag = baseMapper.insert(add) > 0;
         if (flag) {
             bo.setId(add.getId());

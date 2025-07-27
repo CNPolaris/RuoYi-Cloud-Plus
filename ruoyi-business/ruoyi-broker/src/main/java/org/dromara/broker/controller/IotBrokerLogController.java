@@ -32,7 +32,7 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/event")
+@RequestMapping("/eventLog")
 public class IotBrokerLogController extends BaseController {
 
     private final IIotBrokerLogService iotBrokerLogService;
@@ -75,6 +75,8 @@ public class IotBrokerLogController extends BaseController {
     @RepeatSubmit()
     @PostMapping()
     public R<Void> add(@RequestBody IotBrokerLogBo bo) {
+
+
         return toAjax(iotBrokerLogService.insertByBo(bo));
     }
 

@@ -5,7 +5,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.dromara.broker.constant.BrokerConstants;
 import org.dromara.broker.domain.bo.BrokerAuthBo;
+import org.dromara.broker.domain.bo.IotBrokerLogBo;
 import org.dromara.broker.domain.vo.BrokerAuthVo;
+import org.dromara.broker.service.IIotBrokerEventService;
+import org.dromara.common.core.domain.R;
+import org.dromara.common.idempotent.annotation.RepeatSubmit;
 import org.dromara.iot.api.RemoteBrokerService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,6 +31,13 @@ public class BrokerAuthController {
     @DubboReference
     private RemoteBrokerService remoteBrokerService;
 
+    private final IIotBrokerEventService eventService;
+
+    /**
+     * Broker client连接前验证，验证不通过无法进行下一步
+     * @param brokerAuthBo
+     * @return
+     */
     @PostMapping("/auth")
     public ResponseEntity<BrokerAuthVo> auth(@RequestBody BrokerAuthBo brokerAuthBo) {
         BrokerAuthVo brokerAuthVo = new BrokerAuthVo();
@@ -43,5 +54,16 @@ public class BrokerAuthController {
             brokerAuthVo.setResult(BrokerConstants.DENY);
         }
         return ResponseEntity.status(HttpStatus.OK).body(brokerAuthVo);
+    }
+
+
+    /**
+     * broker 事件触发器
+     */
+    @RepeatSubmit()
+    @PostMapping("/event")
+    public R<Void> add(@RequestBody IotBrokerLogBo bo) {
+        eventService.handlerBrokerEvent(bo);
+        return R.ok();
     }
 }

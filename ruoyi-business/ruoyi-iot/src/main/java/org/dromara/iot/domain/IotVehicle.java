@@ -48,4 +48,6 @@ public class IotVehicle extends TenantEntity {
     private Date productionTime;
 
     private String status;
+
+    private String onLine;
 }

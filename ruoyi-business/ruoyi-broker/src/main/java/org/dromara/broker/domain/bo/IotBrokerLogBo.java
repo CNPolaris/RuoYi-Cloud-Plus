@@ -62,5 +62,5 @@ public class IotBrokerLogBo extends BaseEntity {
      */
     private String eventType;
 
-
+    private String eventDesc;
 }
