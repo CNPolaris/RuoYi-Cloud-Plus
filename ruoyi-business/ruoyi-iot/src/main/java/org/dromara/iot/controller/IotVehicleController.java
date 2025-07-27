@@ -21,7 +21,11 @@ import org.dromara.iot.domain.vo.IotVehicleVo;
 import org.dromara.iot.domain.bo.IotVehicleBo;
 import org.dromara.iot.service.IIotVehicleService;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
-
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Credentials;
+import okhttp3.Response;
+import java.io.IOException;
 /**
  * 载具管理
  * 前端访问路由地址为:/iot/vehicle
@@ -65,7 +69,7 @@ public class IotVehicleController extends BaseController {
     @SaCheckPermission("iot:vehicle:query")
     @GetMapping("/{id}")
     public R<IotVehicleVo> getInfo(@NotNull(message = "主键不能为空")
-                                     @PathVariable("id") Long id) {
+                                   @PathVariable("id") Long id) {
         return R.ok(businessVehicleService.queryById(id));
     }
 
@@ -102,5 +106,35 @@ public class IotVehicleController extends BaseController {
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
                           @PathVariable("ids") Long[] ids) {
         return toAjax(businessVehicleService.deleteWithValidByIds(List.of(ids), true));
+    }
+
+    /**
+     * 踢出载具连接
+     *
+     * @param clientId 主键
+     */
+    @SaCheckPermission("iot:vehicle:remove")
+    @Log(title = "载具管理", businessType = BusinessType.DELETE)
+    @DeleteMapping("/deny/{id}")
+    public R<Void> denyVehicle(@NotEmpty(message = "clientId不能为空")
+                               @PathVariable("id") String clientId) {
+        try {
+            String username = "f1ccf9e40a6f098e";
+            String password = "AORWVWwTMKCL8FuqF5NfRhDQiy659C7dno3r3k0sbyYI";
+
+            OkHttpClient client = new OkHttpClient();
+
+            Request request = new Request.Builder()
+                .url("http://localhost:18083/api/v5/clients/{clientid}".replace("{clientid}", clientId))
+                .header("Content-Type", "application/json")
+                .header("Authorization", Credentials.basic(username, password))
+                .build();
+            // TODO::
+            Response response = client.newCall(request).execute();
+            System.out.println(response.body().toString());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return R.ok();
     }
 }
