@@ -48,9 +48,4 @@ public class IotModel extends BaseEntity {
     private String modelType;
 
     private String status;
-
-
-    private Date createTime;
-
-    private Date updateTime;
 }

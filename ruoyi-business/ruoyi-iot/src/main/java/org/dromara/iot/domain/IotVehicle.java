@@ -47,7 +47,5 @@ public class IotVehicle extends TenantEntity {
      */
     private Date productionTime;
 
-    private Date createTime;
-    private Date updateTime;
     private String status;
 }

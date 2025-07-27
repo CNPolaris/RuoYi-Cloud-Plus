@@ -37,7 +37,7 @@ CREATE TABLE iot_vehicle (
 
 -- broker校验表
 CREATE TABLE iot_broker (
-    id                  BIGINT          AUTO_INCREMENT PRIMARY KEY          COMMENT '主键',
+    id                  BIGINT          PRIMARY KEY          COMMENT '主键',
     tenant_id           varchar(20)     NOT NULL                            COMMENT '租户编号',
     mmsi                VARCHAR(20)     UNIQUE NOT NULL         COMMENT '载具唯一识别码（客户端id）',
     api_key             VARCHAR(20)     UNIQUE NOT NULL         COMMENT '客户端用户名',
@@ -52,6 +52,24 @@ CREATE TABLE iot_broker (
     update_by           bigint(20)                      COMMENT '更新者',
     FOREIGN KEY (mmsi) REFERENCES iot_vehicle(mmsi) ON DELETE CASCADE
 ) engine=innodb comment = 'Broker信息表';
+
+-- broker auth log表
+CREATE TABLE iot_broker_log(
+    id                      BIGINT                                  COMMENT '主键',
+    tenant_id               VARCHAR(20)     default '000000'        COMMENT '租户编号',
+    client_id               VARCHAR(64)     NOT NULL                COMMENT '客户端ID',
+    username                VARCHAR(64)     NOT NULL                COMMENT '消息目的用户名',
+    peer_name               VARCHAR(64)     NOT NULL                COMMENT '客户端的 IPAddress 和 Port',
+    log_time                datetime                                COMMENT '操作时间',
+    cost_time               VARCHAR(20)     NOT NULL                COMMENT '完成时间',
+    event_type              char(1)         default '0'             COMMENT '事件类型',
+    create_dept       bigint(20)      default null               comment '创建部门',
+    create_by         bigint(20)      default null               comment '创建者',
+    create_time       datetime                                   comment '创建时间',
+    update_by         bigint(20)      default null               comment '更新者',
+    update_time       datetime                                   comment '更新时间',
+    PRIMARY KEY (id)
+) engine=innodb comment = 'Broker日志表';
 -- ----------------------------
 -- 初始化-智能网联管理
 -- ----------------------------
@@ -65,7 +83,7 @@ insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component,
 values(172, '智能船', '7', '2', 'vehicle', 'iot/vehicle/index', 1, 0, 'C', '0', '0', 'iot:vehicle:list', '#', 103, 1, sysdate(), null, null, '智能船菜单');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(173, 'MQTTBroker', '7', '3', 'broker', 'iot/broker/index', 1, 0, 'C', '0', '0', 'iot:broker:list', '#', 103, 1, sysdate(), null, null, 'MQTTBroker菜单');
+values(173, 'MQTTBroker', '7', '3', 'broker', null, 1, 0, 'M', '0', '0', 'iot:broker:list', '#', 103, 1, sysdate(), null, null, 'MQTTBroker菜单');
 
 -- 三级菜单
 
@@ -113,3 +131,21 @@ values(1734, 'MQTTBroker删除', 173, '4',  '#', '', 1, 0, 'F', '0', '0', 'iot:b
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
 values(1735, 'MQTTBroker导出', 173, '5',  '#', '', 1, 0, 'F', '0', '0', 'iot:broker:export',       '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1949299436317294593, 'Broker日志', '173', '1', 'brokerLog', 'iot/brokerLog/index', 1, 0, 'C', '0', '0', 'iot:brokerLog:list', '#', 103, 1, sysdate(), null, null, 'Broker日志菜单');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1949299436317294594, 'Broker日志查询', 1949299436317294593, '1',  '#', '', 1, 0, 'F', '0', '0', 'iot:brokerLog:query',        '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1949299436317294595, 'Broker日志新增', 1949299436317294593, '2',  '#', '', 1, 0, 'F', '0', '0', 'iot:brokerLog:add',          '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1949299436317294596, 'Broker日志修改', 1949299436317294593, '3',  '#', '', 1, 0, 'F', '0', '0', 'iot:brokerLog:edit',         '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1949299436317294597, 'Broker日志删除', 1949299436317294593, '4',  '#', '', 1, 0, 'F', '0', '0', 'iot:brokerLog:remove',       '#', 103, 1, sysdate(), null, null, '');
+
+insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
+values(1949299436317294598, 'Broker日志导出', 1949299436317294593, '5',  '#', '', 1, 0, 'F', '0', '0', 'iot:brokerLog:export',       '#', 103, 1, sysdate(), null, null, '');

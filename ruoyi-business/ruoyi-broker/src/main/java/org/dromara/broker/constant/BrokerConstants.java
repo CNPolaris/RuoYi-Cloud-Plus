@@ -22,4 +22,8 @@ public interface BrokerConstants {
      * 忽略
      */
     String IGNORE = "ignore";
+
+    String EVENT_CONNECTED = "0";
+    String EVENT_DISCONNECTED = "1";
+    String EVENT_AUTHORIZED = "2";
 }
