@@ -72,10 +72,9 @@ public class IotBrokerLogController extends BaseController {
     /**
      * 新增Broker日志
      */
-    @Log(title = "Broker日志", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
-    public R<Void> add(@Validated(AddGroup.class) @RequestBody IotBrokerLogBo bo) {
+    public R<Void> add(@RequestBody IotBrokerLogBo bo) {
         return toAjax(iotBrokerLogService.insertByBo(bo));
     }
 
