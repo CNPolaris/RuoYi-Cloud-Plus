@@ -194,6 +194,7 @@ services:
       - "8083:8083"
       - "18083:18083"
     volumes:
+      - ./emqx/etc:/opt/emqx/etc
       - ./vol/emqx/data:/opt/emqx/data
       - ./vol/emqx/log:/opt/emqx/log
     network_mode: "host"

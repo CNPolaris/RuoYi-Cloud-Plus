@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
@@ -40,6 +41,18 @@ import java.io.IOException;
 public class IotVehicleController extends BaseController {
 
     private final IIotVehicleService businessVehicleService;
+
+    @Value("emqx.host")
+    private String emqxHost;
+
+    @Value("emqx.port")
+    private Integer emqxPort;
+
+    @Value("emqx.api-key")
+    private String emqxApiKey;
+
+    @Value("emqx.secret-key")
+    private String emqxSecretKey;
 
     /**
      * 查询载具管理列表
@@ -119,19 +132,14 @@ public class IotVehicleController extends BaseController {
     public R<Void> denyVehicle(@NotEmpty(message = "clientId不能为空")
                                @PathVariable("id") String clientId) {
         try {
-            String username = "f1ccf9e40a6f098e";
-            String password = "AORWVWwTMKCL8FuqF5NfRhDQiy659C7dno3r3k0sbyYI";
-
             OkHttpClient client = new OkHttpClient();
-
             Request request = new Request.Builder()
-                .url("http://localhost:18083/api/v5/clients/{clientid}".replace("{clientid}", clientId))
+                .url("http://{host}:{port}/api/v5/clients/{clientid}".replace("{host}", emqxHost).replace("{port}", emqxHost).replace("{clientid}", clientId))
                 .header("Content-Type", "application/json")
-                .header("Authorization", Credentials.basic(username, password))
+                .header("Authorization", Credentials.basic(emqxApiKey, emqxSecretKey))
+                .delete()
                 .build();
-            // TODO::
             Response response = client.newCall(request).execute();
-            System.out.println(response.body().toString());
         } catch (IOException e) {
             e.printStackTrace();
         }
