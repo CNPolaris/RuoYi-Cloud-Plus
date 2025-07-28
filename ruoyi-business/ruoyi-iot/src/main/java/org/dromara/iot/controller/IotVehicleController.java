@@ -42,13 +42,13 @@ public class IotVehicleController extends BaseController {
 
     private final IIotVehicleService businessVehicleService;
 
-    @Value("emqx.host")
+    @Value("${emqx.host}")
     private String emqxHost;
 
-    @Value("emqx.port")
+    @Value("${emqx.port}")
     private Integer emqxPort;
 
-    @Value("emqx.api-key")
+    @Value("${emqx.api-key}")
     private String emqxApiKey;
 
     @Value("emqx.secret-key")
@@ -134,7 +134,7 @@ public class IotVehicleController extends BaseController {
         try {
             OkHttpClient client = new OkHttpClient();
             Request request = new Request.Builder()
-                .url("http://{host}:{port}/api/v5/clients/{clientid}".replace("{host}", emqxHost).replace("{port}", emqxHost).replace("{clientid}", clientId))
+                .url("http://{host}:{port}/api/v5/clients/{clientid}".replace("{host}", emqxHost).replace("{port}", emqxPort.toString()).replace("{clientid}", clientId))
                 .header("Content-Type", "application/json")
                 .header("Authorization", Credentials.basic(emqxApiKey, emqxSecretKey))
                 .delete()

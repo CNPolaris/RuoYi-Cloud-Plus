@@ -11,11 +11,16 @@ import org.dromara.broker.service.IIotBrokerEventService;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
 import org.dromara.iot.api.RemoteBrokerService;
+import org.dromara.resource.api.RemoteMessageService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
 /**
  * EMQX校验控制器
  *
@@ -28,8 +33,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class BrokerAuthController {
 
+    private final ScheduledExecutorService scheduledExecutorService;
+
     @DubboReference
     private RemoteBrokerService remoteBrokerService;
+
+    @DubboReference(stub = "true")
+    private final RemoteMessageService remoteMessageService;
 
     private final IIotBrokerEventService eventService;
 
@@ -50,6 +60,9 @@ public class BrokerAuthController {
 
         if(result) {
             brokerAuthVo.setResult(BrokerConstants.ALLOW);
+            scheduledExecutorService.schedule(()->{
+                remoteMessageService.publishAll("updateVehicle");
+            }, 1, TimeUnit.SECONDS);
         } else {
             brokerAuthVo.setResult(BrokerConstants.DENY);
         }
