@@ -29,6 +29,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import javax.annotation.PostConstruct;
 import org.dromara.iot.producer.VehicleRabbitProducer;
 
+import java.util.Date;
+
 @Slf4j
 @Configuration
 @IntegrationComponentScan
@@ -164,11 +166,24 @@ public class MqttBrokerConfig {
                 IotBrokerMsgBo brokerMsg = new IotBrokerMsgBo();
                 brokerMsg.setTopic(topic);
                 brokerMsg.setMsg(msg);
-                brokerMsg.setTimestamp(timestamp);
+                brokerMsg.setTimestamp(convertTimestampToDate(timestamp));
                 rocketProducer.send(brokerMsg);
             }
         };
     }
+
+    public static Date convertTimestampToDate(String timestamp) {
+        try {
+            // 13位时间戳是毫秒级，直接转换为long类型
+            long millis = Long.parseLong(timestamp);
+            // 使用Date的构造函数创建对象
+            return new Date(millis);
+        } catch (NumberFormatException e) {
+            System.err.println("无效的时间戳格式: " + timestamp);
+            return null;
+        }
+    }
+
     public static String bytes2HexString(byte[] b) {
         StringBuffer result = new StringBuffer();
         for (int i = 0; i < b.length; i++) {

@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import org.dromara.common.tenant.core.TenantEntity;
 
 import java.io.Serial;
 
@@ -18,7 +19,7 @@ import java.io.Serial;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @TableName("iot_broker_msg")
-public class IotBrokerMsg extends BaseEntity {
+public class IotBrokerMsg extends TenantEntity {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -40,9 +41,9 @@ public class IotBrokerMsg extends BaseEntity {
     private String msg;
 
     /**
-     * 时间戳
+     *Date
      */
-    private String timestamp;
+    private Date timestamp;
 
 
 }

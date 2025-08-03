@@ -36,7 +36,7 @@ public class IotBrokerMsgBo extends BaseEntity {
     /**
      * 时间戳
      */
-    private String timestamp;
+    private Date timestamp;
 
 
 }

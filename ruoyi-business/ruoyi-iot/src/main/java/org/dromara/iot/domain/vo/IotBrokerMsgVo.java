@@ -46,7 +46,7 @@ public class IotBrokerMsgVo implements Serializable {
      * 时间戳
      */
     @ExcelProperty(value = "时间戳")
-    private String timestamp;
+    private Date timestamp;
 
 
 }
