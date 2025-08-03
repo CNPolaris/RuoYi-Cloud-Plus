@@ -5,6 +5,8 @@ import cn.hutool.core.util.HexUtil;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
+import org.dromara.broker.domain.IotBrokerMsg;
+import org.dromara.broker.domain.bo.IotBrokerMsgBo;
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -22,11 +24,10 @@ import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageChannel;
 import org.springframework.messaging.MessageHandler;
 import org.springframework.messaging.MessagingException;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.annotation.PostConstruct;
-import java.nio.charset.StandardCharsets;
-import java.util.Objects;
-import java.util.HexFormat;
+import org.dromara.broker.producer.VehicleRabbitProducer;
 
 @Slf4j
 @Configuration
@@ -40,6 +41,8 @@ public class MqttBrokerConfig {
      * 订阅的bean名称
      */
     public static final String CHANNEL_NAME_IN = "mqttInboundChannel";
+    @Autowired
+    private VehicleRabbitProducer rocketProducer;
 
     @Value("${emqx.brokerHost}")
     private String mqttHost;
@@ -151,11 +154,17 @@ public class MqttBrokerConfig {
             public void handleMessage(Message<?> message) throws MessagingException {
                 String clientId = message.getHeaders().toString();
                 String topic = message.getHeaders().get("mqtt_receivedTopic").toString();
+                String timestamp = message.getHeaders().get("timestamp").toString();
                 byte[] payLoad = (byte[])message.getPayload();
                 String msg = bytes2HexString(payLoad);
                 log.info("\n--------------------START-------------------\n" +
                     "接收到订阅消息:\nclient:" + clientId +"\ntopic:" + topic + "\nmessage:" + msg +
                     "\n---------------------END--------------------");
+                IotBrokerMsgBo brokerMsg = new IotBrokerMsgBo();
+                brokerMsg.setTopic(topic);
+                brokerMsg.setMsg(msg);
+                brokerMsg.setTimestamp(timestamp);
+                rocketProducer.send(brokerMsg);
             }
         };
     }
