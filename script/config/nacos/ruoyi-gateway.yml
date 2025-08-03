@@ -15,7 +15,7 @@ security:
       - /*/error
       - /csrf
       - /warm-flow-ui/**
-      - /broker/auth
+      - /iot/emqx/**
 
 spring:
   cloud:
@@ -87,12 +87,5 @@ spring:
           uri: lb://ruoyi-iot
           predicates:
             - Path=/iot/**
-          filters:
-            - StripPrefix=1
-
-        - id: ruoyi-broker
-          uri: lb://ruoyi-broker
-          predicates:
-            - Path=/broker/**
           filters:
             - StripPrefix=1

@@ -5,6 +5,9 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
 import org.springframework.boot.context.metrics.buffering.BufferingApplicationStartup;
+import org.springframework.amqp.support.converter.MessageConverter;
+import org.springframework.context.annotation.Bean;
+import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
 
 /**
 *
@@ -16,6 +19,12 @@ import org.springframework.boot.context.metrics.buffering.BufferingApplicationSt
 @EnableDubbo
 @SpringBootApplication
 public class RuoYiIotApplication {
+
+    @Bean
+    MessageConverter createMessageConverter() {
+        return new Jackson2JsonMessageConverter();
+    }
+
     public static void main(String[] args) {
         SpringApplication application = new SpringApplication(RuoYiIotApplication.class);
         application.setApplicationStartup(new BufferingApplicationStartup(2048));
