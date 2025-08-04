@@ -23,6 +23,9 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 public class IotBrokerMsgBo extends BaseEntity {
 
     private Long id;
+
+    private Integer mmsi;
+
     /**
      * 话题
      */

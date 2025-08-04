@@ -1,6 +1,5 @@
 
 USE `ry-cloud`;
-
 -- 载具型号表
 CREATE TABLE iot_model (
     id                  BIGINT          NOT NULL        COMMENT '主键',
@@ -73,9 +72,21 @@ CREATE TABLE iot_broker_log(
     PRIMARY KEY (id)
 ) engine=innodb comment = 'Broker日志表';
 
-CREATE TABLE iot_broker_msg (
+/*分库分表*/
+-- 分库0
+DROP DATABASE IF EXISTS `ry-business_0`;
+
+CREATE DATABASE `ry-business_0` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+USE `ry-business_0`;
+
+CREATE TABLE iot_broker_msg_0 (
     id                BIGINT          NOT NULL        COMMENT '主键',
     tenant_id               VARCHAR(20)     default '000000'        COMMENT '租户编号',
+    mmsi            INT                         COMMENT '识别码',
     topic           VARCHAR(256)                COMMENT '话题',
     msg               TEXT                        COMMENT '消息内容',
     timestamp         datetime                        COMMENT '时间戳',
@@ -87,6 +98,59 @@ CREATE TABLE iot_broker_msg (
     PRIMARY KEY (id)
 ) engine=innodb comment = 'BrokerMsg表';
 
+CREATE TABLE iot_broker_msg_1 (
+                                  id                BIGINT          NOT NULL        COMMENT '主键',
+                                  tenant_id               VARCHAR(20)     default '000000'        COMMENT '租户编号',
+                                  mmsi            INT                         COMMENT '识别码',
+                                  topic           VARCHAR(256)                COMMENT '话题',
+                                  msg               TEXT                        COMMENT '消息内容',
+                                  timestamp         datetime                        COMMENT '时间戳',
+                                  create_dept       bigint(20)      default null               comment '创建部门',
+                                  create_by         bigint(20)      default null               comment '创建者',
+                                  create_time       datetime                                   comment '创建时间',
+                                  update_by         bigint(20)      default null               comment '更新者',
+                                  update_time       datetime                                   comment '更新时间',
+                                  PRIMARY KEY (id)
+) engine=innodb comment = 'BrokerMsg表';
+
+-- 分库1
+CREATE DATABASE `ry-business_1` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+USE `ry-business_1`;
+
+CREATE TABLE iot_broker_msg_0 (
+                                  id                BIGINT          NOT NULL        COMMENT '主键',
+                                  tenant_id               VARCHAR(20)     default '000000'        COMMENT '租户编号',
+                                  mmsi            INT                         COMMENT '识别码',
+                                  topic           VARCHAR(256)                COMMENT '话题',
+                                  msg               TEXT                        COMMENT '消息内容',
+                                  timestamp         datetime                        COMMENT '时间戳',
+                                  create_dept       bigint(20)      default null               comment '创建部门',
+                                  create_by         bigint(20)      default null               comment '创建者',
+                                  create_time       datetime                                   comment '创建时间',
+                                  update_by         bigint(20)      default null               comment '更新者',
+                                  update_time       datetime                                   comment '更新时间',
+                                  PRIMARY KEY (id)
+) engine=innodb comment = 'BrokerMsg表';
+
+CREATE TABLE iot_broker_msg_1 (
+                                  id                BIGINT          NOT NULL        COMMENT '主键',
+                                  tenant_id               VARCHAR(20)     default '000000'        COMMENT '租户编号',
+                                  mmsi            INT                         COMMENT '识别码',
+                                  topic           VARCHAR(256)                COMMENT '话题',
+                                  msg               TEXT                        COMMENT '消息内容',
+                                  timestamp         datetime                        COMMENT '时间戳',
+                                  create_dept       bigint(20)      default null               comment '创建部门',
+                                  create_by         bigint(20)      default null               comment '创建者',
+                                  create_time       datetime                                   comment '创建时间',
+                                  update_by         bigint(20)      default null               comment '更新者',
+                                  update_time       datetime                                   comment '更新时间',
+                                  PRIMARY KEY (id)
+) engine=innodb comment = 'BrokerMsg表';
+
+
+USE `ry-cloud`;
 -- ----------------------------
 -- 初始化-智能网联管理
 -- ----------------------------

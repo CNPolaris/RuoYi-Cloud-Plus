@@ -216,4 +216,14 @@ services:
       - ./vol/taos/dnode/data:/var/lib/taos
       - ./vol/taos/dnode/log:/var/log/taos
 
+  shardingproxy:
+    image: apache/shardingsphere-proxy:5.4.0
+    container_name: shardingsphere-proxy
+    ports:
+      - "3307:3307"
+    volumes:
+      - ./shardingproxy/conf:/opt/shardingsphere-proxy/conf
+      - ./shardingproxy/ext-lib:/opt/shardingsphere-proxy/ext-lib
+    network_mode: "host"
+
 

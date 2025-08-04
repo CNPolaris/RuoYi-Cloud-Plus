@@ -30,6 +30,9 @@ public class IotBrokerMsgVo implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
+
+    private Integer mmsi;
+
     /**
      * 话题
      */

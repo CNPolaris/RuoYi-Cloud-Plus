@@ -1,0 +1,83 @@
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+######################################################################################################
+#
+# Here you can configure the rules for the proxy.
+# This example is configuration of sharding rule.
+#
+######################################################################################################
+
+databaseName: data-center_db
+
+dataSources:
+  ds_0:
+    url: jdbc:mysql://localhost:3306/ry-business_0?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true
+    username: root
+    password: kbKmvC4Dz1HyXPJW
+    connectionTimeoutMilliseconds: 30000
+    idleTimeoutMilliseconds: 60000
+    maxLifetimeMilliseconds: 1800000
+    maxPoolSize: 50
+    minPoolSize: 1
+
+  ds_1:
+    url: jdbc:mysql://localhost:3306/ry-business_1?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true
+    username: root
+    password: kbKmvC4Dz1HyXPJW
+    connectionTimeoutMilliseconds: 30000
+    idleTimeoutMilliseconds: 60000
+    maxLifetimeMilliseconds: 1800000
+    maxPoolSize: 50
+    minPoolSize: 1
+
+rules:
+- !SHARDING
+  tables: # 数据分片规则配置
+    iot_broker_msg: #
+      actualDataNodes: ds_${0..1}.iot_broker_msg_${0..1}
+      databaseStrategy: # 配置分库策略
+        standard:
+          shardingColumn: mmsi
+          shardingAlgorithmName: database_msg_inline
+      tableStrategy: # 分表策略
+        standard:
+          shardingColumn: id
+          shardingAlgorithmName: table_msg_inline
+      keyGenerateStrategy:
+        column: id
+        keyGeneratorName: snowflake
+  bindingTables:  # 绑定表规则列表
+    - iot_broker_msg
+  # 分片算法配置
+  shardingAlgorithms:
+    database_msg_inline:  # 分库原则
+      type: INLINE
+      props:
+        algorithm-expression: ds_${mmsi % 2}
+    table_msg_inline:  # 载具数据中心分表原则
+      type: INLINE
+      props:
+        algorithm-expression: iot_broker_msg_${id % 2}
+        allow-range-query-with-inline-sharding: true
+
+  # 分布式序列算法配置
+  keyGenerators:
+    snowflake:
+      type: SNOWFLAKE
+      props:
+        worker-id: 1

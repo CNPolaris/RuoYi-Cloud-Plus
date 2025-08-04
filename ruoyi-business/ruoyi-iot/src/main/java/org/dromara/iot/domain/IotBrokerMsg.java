@@ -30,6 +30,7 @@ public class IotBrokerMsg extends TenantEntity {
     @TableId(value = "id")
     private Long id;
 
+    private Integer mmsi;
     /**
      * 话题
      */

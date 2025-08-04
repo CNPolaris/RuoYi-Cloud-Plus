@@ -7,6 +7,7 @@ import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.iot.domain.IotBrokerMsg;
 import org.dromara.iot.domain.bo.IotBrokerMsgBo;
+import org.dromara.iot.utils.MMSIUtils;
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -164,6 +165,12 @@ public class MqttBrokerConfig {
 //                    "接收到订阅消息:\nclient:" + clientId +"\ntopic:" + topic + "\nmessage:" + msg +
 //                    "\n---------------------END--------------------");
                 IotBrokerMsgBo brokerMsg = new IotBrokerMsgBo();
+                String mmsi = MMSIUtils.getMMSIFromTopic(topic, 1);
+                if (mmsi == null) {
+                    log.error("Error topic: " + topic + "\n");
+                    return;
+                }
+                brokerMsg.setMmsi(Integer.valueOf(mmsi));
                 brokerMsg.setTopic(topic);
                 brokerMsg.setMsg(msg);
                 brokerMsg.setTimestamp(convertTimestampToDate(timestamp));
@@ -171,6 +178,7 @@ public class MqttBrokerConfig {
             }
         };
     }
+
 
     public static Date convertTimestampToDate(String timestamp) {
         try {

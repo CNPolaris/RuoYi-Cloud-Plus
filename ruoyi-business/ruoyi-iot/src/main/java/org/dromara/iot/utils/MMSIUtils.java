@@ -4,6 +4,8 @@ import java.util.Random;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * MMSI工具
@@ -19,6 +21,15 @@ public class MMSIUtils {
     // 定义常用的MID范围(使用测试MID范围)
     private static final int[] COMMON_MIDS = {990, 991, 992, 993, 994, 995, 996, 997, 998, 999};
 
+    private static Pattern pattern = Pattern.compile("^/[^/]+/([^/]+)");
+
+    public static String getMMSIFromTopic(String content, int groupIndex) {
+        Matcher matcher = pattern.matcher(content);
+        if (matcher.find()) {
+            return matcher.group(groupIndex);
+        }
+        return null;
+    }
 
     /**
      * 生成随机的船舶MMSI代码
