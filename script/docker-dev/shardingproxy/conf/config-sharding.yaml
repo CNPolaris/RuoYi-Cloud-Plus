@@ -26,7 +26,7 @@ databaseName: data-center_db
 
 dataSources:
   ds_0:
-    url: jdbc:mysql://localhost:3306/ry-business_0?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true
+    url: jdbc:mysql://www.ylcx.co:13307/ry-business_0?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true
     username: root
     password: kbKmvC4Dz1HyXPJW
     connectionTimeoutMilliseconds: 30000
@@ -36,7 +36,7 @@ dataSources:
     minPoolSize: 1
 
   ds_1:
-    url: jdbc:mysql://localhost:3306/ry-business_1?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true
+    url: jdbc:mysql://www.ylcx.co:13307/ry-business_1?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true
     username: root
     password: kbKmvC4Dz1HyXPJW
     connectionTimeoutMilliseconds: 30000
