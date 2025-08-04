@@ -1,5 +1,6 @@
 package org.dromara.iot.mapper;
 
+import com.baomidou.dynamic.datasource.annotation.DS;
 import org.dromara.iot.domain.IotBrokerMsg;
 import org.dromara.iot.domain.vo.IotBrokerMsgVo;
 import org.dromara.common.mybatis.core.mapper.BaseMapperPlus;
@@ -10,6 +11,7 @@ import org.dromara.common.mybatis.core.mapper.BaseMapperPlus;
  * @author Poalris
  * @date 2025-08-03
  */
+@DS("TDengine")
 public interface IotBrokerMsgMapper extends BaseMapperPlus<IotBrokerMsg, IotBrokerMsgVo> {
 
 }
