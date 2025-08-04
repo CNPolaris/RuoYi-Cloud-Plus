@@ -1,12 +1,10 @@
 package org.dromara.iot.config;
 
-import org.springframework.amqp.core.Binding;
-import org.springframework.amqp.core.BindingBuilder;
-import org.springframework.amqp.core.Queue;
-import org.springframework.amqp.core.TopicExchange;
+import org.springframework.amqp.core.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
+import org.springframework.amqp.rabbit.config.SimpleRabbitListenerContainerFactory;
+import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 /**
  * @author xbhog
  */
@@ -54,4 +52,27 @@ public class RabbitConfig {
         return BindingBuilder.bind(queue).to(exchange).with(ROUTING_KEY);
     }
 
+    /**
+     * 配置并发消费者容器工厂
+     */
+    @Bean
+    public SimpleRabbitListenerContainerFactory rabbitListenerContainerFactory(ConnectionFactory connectionFactory) {
+        SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
+        factory.setConnectionFactory(connectionFactory);
+
+        // 核心并发配置
+        factory.setConcurrentConsumers(5);      // 最小并发消费者数量
+        factory.setMaxConcurrentConsumers(10);  // 最大并发消费者数量
+
+        // 预取计数：每个消费者一次从队列中获取的消息数
+        factory.setPrefetchCount(20);
+
+        // 消息确认模式：手动确认
+        factory.setAcknowledgeMode(AcknowledgeMode.MANUAL);
+
+        // 消息处理超时时间（毫秒）
+        factory.setReceiveTimeout(30000L);
+
+        return factory;
+    }
 }
