@@ -199,3 +199,21 @@ services:
       - ./vol/emqx/data:/opt/emqx/data
       - ./vol/emqx/log:/opt/emqx/log
     network_mode: "host"
+
+  tdengine:
+    image: polaris-tian-docker.pkg.coding.net/qt/polaris/tdengine:3.0.5.0
+    container_name: cloud-tsdb
+    network_mode: "host"
+    environment:
+      TAOS_FQDN: "td-1"
+      TAOS_FIRST_EP: "td-1"
+      TAOS_PASSWORD: "bP4HQnfA1bRZ341q"
+    ports:
+      - "6030:6030"
+      - "6041:6041"
+      - "6043:6043"
+    volumes:
+      - ./vol/taos/dnode/data:/var/lib/taos
+      - ./vol/taos/dnode/log:/var/log/taos
+
+

@@ -28,4 +28,7 @@ mkdir -p ./vol/emqx/log
 chmod -R 777 ./vol/emqx/data
 chmod -R 777 ./vol/emqx/log
 
+mkdir -p ./vol/taos/dnode/data
+chmod -R 777 ./vol/taos/dnode/data
+
 docker compose up
