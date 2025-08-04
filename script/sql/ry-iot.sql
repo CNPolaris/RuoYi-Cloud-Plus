@@ -1,6 +1,9 @@
 
 USE `ry-cloud`;
--- 载具型号表
+
+/******************************************/
+/*   载具型号表   */
+/******************************************/
 CREATE TABLE iot_model (
     id                  BIGINT          NOT NULL        COMMENT '主键',
     tenant_id           VARCHAR(20)             COMMENT '租户编号',
@@ -16,8 +19,9 @@ CREATE TABLE iot_model (
     PRIMARY KEY (id)
 ) engine=innodb comment = '载具型号表';
 
-
--- 载具信息表
+/******************************************/
+/*   载具信息表   */
+/******************************************/
 CREATE TABLE iot_vehicle (
     id                  BIGINT          NOT NULL        COMMENT '主键',
     tenant_id           varchar(20)     NOT NULL        COMMENT '租户编号',
@@ -35,7 +39,9 @@ CREATE TABLE iot_vehicle (
     PRIMARY KEY (id)
 ) engine=innodb comment = '载具信息表';
 
--- broker校验表
+/******************************************/
+/*   网桥权限校验表   */
+/******************************************/
 CREATE TABLE iot_broker (
     id                  BIGINT          PRIMARY KEY          COMMENT '主键',
     tenant_id           varchar(20)     NOT NULL                            COMMENT '租户编号',
@@ -51,9 +57,11 @@ CREATE TABLE iot_broker (
     create_by           bigint(20)                      COMMENT '创建者',
     update_by           bigint(20)                      COMMENT '更新者',
     FOREIGN KEY (mmsi) REFERENCES iot_vehicle(mmsi) ON DELETE CASCADE
-) engine=innodb comment = 'Broker信息表';
+) engine=innodb comment = '网桥权限校验表';
 
--- broker auth log表
+/******************************************/
+/*   网桥权限校验日志表   */
+/******************************************/
 CREATE TABLE iot_broker_log(
     id                      BIGINT                                  COMMENT '主键',
     tenant_id               VARCHAR(20)     default '000000'        COMMENT '租户编号',
@@ -70,19 +78,19 @@ CREATE TABLE iot_broker_log(
     update_by         bigint(20)      default null               comment '更新者',
     update_time       datetime                                   comment '更新时间',
     PRIMARY KEY (id)
-) engine=innodb comment = 'Broker日志表';
+) engine=innodb comment = '网桥权限校验日志表';
 
-/*分库分表*/
+/******************************************/
+/*   分库分表设计   */
+/******************************************/
 -- 分库0
 DROP DATABASE IF EXISTS `ry-business_0`;
-
 CREATE DATABASE `ry-business_0` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
 USE `ry-business_0`;
-
+-- 分表0
 CREATE TABLE iot_broker_msg_0 (
     id                BIGINT          NOT NULL        COMMENT '主键',
     tenant_id               VARCHAR(20)     default '000000'        COMMENT '租户编号',
@@ -96,8 +104,8 @@ CREATE TABLE iot_broker_msg_0 (
     update_by         bigint(20)      default null               comment '更新者',
     update_time       datetime                                   comment '更新时间',
     PRIMARY KEY (id)
-) engine=innodb comment = 'BrokerMsg表';
-
+) engine=innodb comment = '数据中心表0';
+-- 分表1
 CREATE TABLE iot_broker_msg_1 (
                                   id                BIGINT          NOT NULL        COMMENT '主键',
                                   tenant_id               VARCHAR(20)     default '000000'        COMMENT '租户编号',
@@ -111,14 +119,14 @@ CREATE TABLE iot_broker_msg_1 (
                                   update_by         bigint(20)      default null               comment '更新者',
                                   update_time       datetime                                   comment '更新时间',
                                   PRIMARY KEY (id)
-) engine=innodb comment = 'BrokerMsg表';
+) engine=innodb comment = '数据中心表1';
 
 -- 分库1
 CREATE DATABASE `ry-business_1` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 USE `ry-business_1`;
-
+-- 分表0
 CREATE TABLE iot_broker_msg_0 (
                                   id                BIGINT          NOT NULL        COMMENT '主键',
                                   tenant_id               VARCHAR(20)     default '000000'        COMMENT '租户编号',
@@ -132,8 +140,8 @@ CREATE TABLE iot_broker_msg_0 (
                                   update_by         bigint(20)      default null               comment '更新者',
                                   update_time       datetime                                   comment '更新时间',
                                   PRIMARY KEY (id)
-) engine=innodb comment = 'BrokerMsg表';
-
+) engine=innodb comment = '数据中心表0';
+-- 分表1
 CREATE TABLE iot_broker_msg_1 (
                                   id                BIGINT          NOT NULL        COMMENT '主键',
                                   tenant_id               VARCHAR(20)     default '000000'        COMMENT '租户编号',
@@ -147,13 +155,12 @@ CREATE TABLE iot_broker_msg_1 (
                                   update_by         bigint(20)      default null               comment '更新者',
                                   update_time       datetime                                   comment '更新时间',
                                   PRIMARY KEY (id)
-) engine=innodb comment = 'BrokerMsg表';
+) engine=innodb comment = '数据中心表1';
 
-
-USE `ry-cloud`;
 -- ----------------------------
 -- 初始化-智能网联管理
 -- ----------------------------
+USE `ry-cloud`;
 -- 一级菜单
 insert into sys_menu values('7', '智能网联', '0', '8', 'iot',             null, '', 1, 0, 'M', '0', '0', '', 'star',     103, 1, sysdate(), null, null, '智能网联目录');
 -- 二级菜单
