@@ -74,6 +74,9 @@ public class IotBrokerMsgServiceImpl implements IIotBrokerMsgService {
         Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<IotBrokerMsg> lqw = Wrappers.lambdaQuery();
         lqw.orderByAsc(IotBrokerMsg::getId);
+        if (bo.getMmsi() != null) {
+            lqw.eq(IotBrokerMsg::getMmsi, bo.getMmsi());
+        }
         lqw.eq(StringUtils.isNotBlank(bo.getTopic()), IotBrokerMsg::getTopic, bo.getTopic());
         lqw.eq(StringUtils.isNotBlank(bo.getMsg()), IotBrokerMsg::getMsg, bo.getMsg());
         lqw.eq(bo.getTimestamp() != null, IotBrokerMsg::getTimestamp, bo.getTimestamp());

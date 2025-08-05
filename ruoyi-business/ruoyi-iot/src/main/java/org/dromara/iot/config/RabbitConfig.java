@@ -98,13 +98,13 @@ public class RabbitConfig {
         factory.setMessageConverter(jsonMessageConverter());
         // 启用批量消费
         factory.setBatchListener(true);
-        factory.setBatchSize(500); // 每批次处理的消息数
+        factory.setBatchSize(200); // 每批次处理的消息数
         factory.setConsumerBatchEnabled(true);
 
         // 并发消费者配置
         factory.setConcurrentConsumers(32);      // 初始并发消费者数
         factory.setMaxConcurrentConsumers(64);  // 最大并发消费者数（根据负载自动扩展）
-        factory.setPrefetchCount(1500);          // 预取数量=batchSize*3
+        factory.setPrefetchCount(600);          // 预取数量=batchSize*3
         // 手动ACK
         factory.setAcknowledgeMode(AcknowledgeMode.AUTO);
         return factory;
