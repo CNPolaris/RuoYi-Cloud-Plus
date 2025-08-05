@@ -50,6 +50,7 @@ public interface IIotBrokerMsgService {
      */
     Boolean insertByBo(IotBrokerMsgBo bo);
 
+    Boolean insertBatchByBoList(List<IotBrokerMsgBo> boList);
     /**
      * 修改数据中心
      *

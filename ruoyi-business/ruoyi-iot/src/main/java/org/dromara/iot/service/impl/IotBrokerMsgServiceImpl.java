@@ -97,6 +97,13 @@ public class IotBrokerMsgServiceImpl implements IIotBrokerMsgService {
         return flag;
     }
 
+    @Override
+    public Boolean insertBatchByBoList(List<IotBrokerMsgBo> boList) {
+        List<IotBrokerMsg> iotBrokerMsgs = MapstructUtils.convert(boList, IotBrokerMsg.class);
+        boolean flag = baseMapper.insertBatch(iotBrokerMsgs);
+        return flag;
+    }
+
     /**
      * 修改数据中心
      *

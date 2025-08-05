@@ -1,10 +1,12 @@
 package org.dromara.iot.config;
 
 import org.springframework.amqp.core.*;
+import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.amqp.rabbit.config.SimpleRabbitListenerContainerFactory;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 /**
  * @author xbhog
  */
@@ -52,6 +54,18 @@ public class RabbitConfig {
         return BindingBuilder.bind(queue).to(exchange).with(ROUTING_KEY);
     }
 
+    @Bean
+    public RabbitTemplate rabbitTemplate(ConnectionFactory connectionFactory) {
+        RabbitTemplate rabbitTemplate = new RabbitTemplate(connectionFactory);
+        rabbitTemplate.setMessageConverter(jsonMessageConverter());
+        return rabbitTemplate;
+    }
+
+    @Bean
+    public Jackson2JsonMessageConverter jsonMessageConverter() {
+        return new Jackson2JsonMessageConverter();
+    }
+
     /**
      * 配置并发消费者容器工厂
      */
@@ -59,20 +73,40 @@ public class RabbitConfig {
     public SimpleRabbitListenerContainerFactory rabbitListenerContainerFactory(ConnectionFactory connectionFactory) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
         factory.setConnectionFactory(connectionFactory);
-
+        factory.setMessageConverter(jsonMessageConverter());
         // 核心并发配置
-        factory.setConcurrentConsumers(5);      // 最小并发消费者数量
-        factory.setMaxConcurrentConsumers(10);  // 最大并发消费者数量
-
+        factory.setConcurrentConsumers(32);      // 最小并发消费者数量
+        factory.setMaxConcurrentConsumers(64);  // 最大并发消费者数量
         // 预取计数：每个消费者一次从队列中获取的消息数
-        factory.setPrefetchCount(20);
-
+        factory.setPrefetchCount(250);
         // 消息确认模式：手动确认
         factory.setAcknowledgeMode(AcknowledgeMode.MANUAL);
-
         // 消息处理超时时间（毫秒）
         factory.setReceiveTimeout(30000L);
 
+        return factory;
+    }
+
+    /*
+     * 配置批量监听容器工厂
+     */
+    @Bean
+    public SimpleRabbitListenerContainerFactory batchContainerFactory(
+        ConnectionFactory connectionFactory) {
+        SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
+        factory.setConnectionFactory(connectionFactory);
+        factory.setMessageConverter(jsonMessageConverter());
+        // 启用批量消费
+        factory.setBatchListener(true);
+        factory.setBatchSize(500); // 每批次处理的消息数
+        factory.setConsumerBatchEnabled(true);
+
+        // 并发消费者配置
+        factory.setConcurrentConsumers(32);      // 初始并发消费者数
+        factory.setMaxConcurrentConsumers(64);  // 最大并发消费者数（根据负载自动扩展）
+        factory.setPrefetchCount(1500);          // 预取数量=batchSize*3
+        // 手动ACK
+        factory.setAcknowledgeMode(AcknowledgeMode.AUTO);
         return factory;
     }
 }
