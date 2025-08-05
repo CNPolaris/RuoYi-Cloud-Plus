@@ -1,0 +1,3 @@
+[submodule "ruoyi-business/ruoyi-iot/src/main/java/com/MAVLink"]
+	path = ruoyi-business/ruoyi-iot/src/main/java/com/MAVLink
+	url = https://cnb.cool/polaris-tian/java_library_v2.git

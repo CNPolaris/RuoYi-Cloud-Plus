@@ -5,7 +5,7 @@ FROM ubuntu:22.04
 # 腾讯云软件源使用示例: https://cnb.cool/examples/mirrors/mirrors.cloud.tencent.com
 
 # 以及按需安装其他软件
-RUN apt-get update && apt-get install -y git openjdk-17-jdk wget maven locales curl && locale-gen zh_CN.UTF-8
+RUN apt-get update && apt-get install -y git openjdk-17-jdk wget maven locales curl python3 python3-pip && locale-gen zh_CN.UTF-8
 
 # 备份原始 Maven 配置
 RUN cp /etc/maven/settings.xml /etc/maven/settings.xml.bak
@@ -17,7 +17,7 @@ RUN sed -i '/<mirrors>/a \
         <name>Tencent Maven Mirror</name>\
         <url>https://mirrors.cloud.tencent.com/nexus/repository/maven-public/</url>\
         <mirrorOf>central</mirrorOf>\
-    </mirror>' /etc/maven/settings.xml 
+    </mirror>' /etc/maven/settings.xml
 
 # 安装 ssh 服务，用于支持 VSCode 客户端通过 Remote-SSH 访问开发环境
 RUN apt-get update && apt-get install -y wget unzip openssh-server

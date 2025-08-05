@@ -1,5 +1,6 @@
 package org.dromara.iot.consumer;
 
+import com.MAVLink.MAVLinkPacket;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.iot.config.RabbitConfig;
@@ -65,7 +66,6 @@ public class VehicleRabbitConsumer {
             log.info("count {} ", messages.size());
             // 1. 业务处理
             iotBrokerMsgService.insertBatchByBoList(messages);
-
             // 2. 批量ACK确认
 //            ackBatchSuccessfully(channel, deliveryTags);
 

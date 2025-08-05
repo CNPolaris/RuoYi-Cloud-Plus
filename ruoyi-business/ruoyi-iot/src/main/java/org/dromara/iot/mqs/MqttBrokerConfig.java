@@ -2,6 +2,10 @@ package org.dromara.iot.mqs;
 
 import cn.hutool.core.util.CharsetUtil;
 import cn.hutool.core.util.HexUtil;
+import com.MAVLink.MAVLinkPacket;
+import com.MAVLink.Parser;
+import com.MAVLink.common.msg_gps_raw_int;
+import com.MAVLink.minimal.msg_heartbeat;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
@@ -44,6 +48,11 @@ public class MqttBrokerConfig {
      * 订阅的bean名称
      */
     public static final String CHANNEL_NAME_IN = "mqttInboundChannel";
+
+    public static final String CHANNEL_NAME_MAVLINK = "mqttInboundChannelMavlink";
+
+    private final Parser mavlinkParser = new Parser();
+
     @Autowired
     private VehicleRabbitProducer rocketProducer;
 
@@ -106,6 +115,7 @@ public class MqttBrokerConfig {
     public MessageChannel mqttOutboundChannel() {
         return new DirectChannel();
     }
+
     /**
      * MQTT消息处理器（生产者）
      */
@@ -127,6 +137,13 @@ public class MqttBrokerConfig {
     public MessageChannel mqttInboundChannel() {
         return new DirectChannel();
     }
+    /**
+     * MQTT信息通道（Mavlink消费者）
+     */
+    @Bean(name = CHANNEL_NAME_MAVLINK)
+    public MessageChannel mqttInboundChannelMavlink() {
+        return new DirectChannel();
+    }
 
     /**
      * MQTT消息订阅绑定（消费者）
@@ -144,11 +161,12 @@ public class MqttBrokerConfig {
         adapter.setQos(1);
         // 设置订阅通道
         adapter.setOutputChannel(mqttInboundChannel());
+        adapter.setOutputChannel(mqttInboundChannelMavlink());
         return adapter;
     }
 
     /**
-     * MQTT消息处理器（消费者）
+     * MQTT消息处理器（消费者）存放到RabbitMQ
      */
     @Bean
     @ServiceActivator(inputChannel = CHANNEL_NAME_IN)
@@ -156,14 +174,11 @@ public class MqttBrokerConfig {
         return new MessageHandler() {
             @Override
             public void handleMessage(Message<?> message) throws MessagingException {
-                String clientId = message.getHeaders().toString();
                 String topic = message.getHeaders().get("mqtt_receivedTopic").toString();
                 String timestamp = message.getHeaders().get("timestamp").toString();
                 byte[] payLoad = (byte[])message.getPayload();
+
                 String msg = bytes2HexString(payLoad);
-//                log.info("\n--------------------START-------------------\n" +
-//                    "接收到订阅消息:\nclient:" + clientId +"\ntopic:" + topic + "\nmessage:" + msg +
-//                    "\n---------------------END--------------------");
                 IotBrokerMsgBo brokerMsg = new IotBrokerMsgBo();
                 String mmsi = MMSIUtils.getMMSIFromTopic(topic, 1);
                 if (mmsi == null) {
@@ -179,6 +194,49 @@ public class MqttBrokerConfig {
         };
     }
 
+    /**
+     * MQTT消息处理器（Mavlink消费者）
+     */
+    @Bean
+    @ServiceActivator(inputChannel = CHANNEL_NAME_MAVLINK)
+    public MessageHandler handlerMavlink() {
+        return new MessageHandler() {
+            @Override
+            public void handleMessage(Message<?> message) throws MessagingException {
+                byte[] payLoad = (byte[])message.getPayload();
+                for (byte b : payLoad) {
+                    // 将字节转换为无符号整数（0-255范围）
+                    int c = b & 0xFF;
+
+                    // 调用mavlink_parse_char解析单个字符
+                    MAVLinkPacket packet = mavlinkParser.mavlink_parse_char(c);
+
+                    // 如果解析出完整数据包，则处理
+                    if (packet != null) {
+                        handleMavlinkPacket(packet);
+                    }
+                }
+            }
+        };
+    }
+
+    /**
+     * Mavlink消息处理器
+     * @param packet
+     */
+    private void handleMavlinkPacket(MAVLinkPacket packet) {
+        // 处理自定义消息
+        if (packet.msgid == msg_heartbeat.MAVLINK_MSG_ID_HEARTBEAT) {
+            msg_heartbeat heartbeat = new msg_heartbeat(packet);
+            log.info(heartbeat.toString());
+        } else if ((packet.msgid == msg_gps_raw_int.MAVLINK_MSG_ID_GPS_RAW_INT)) {
+            msg_gps_raw_int msgGpsRawInt = new msg_gps_raw_int(packet);
+            log.info(msgGpsRawInt.toString());
+        }
+        else {
+            log.info("收到其他类型消息，msgid: " + packet.msgid);
+        }
+    }
 
     public static Date convertTimestampToDate(String timestamp) {
         try {
@@ -192,6 +250,11 @@ public class MqttBrokerConfig {
         }
     }
 
+    /**
+     * Bytes转String
+     * @param b
+     * @return
+     */
     public static String bytes2HexString(byte[] b) {
         StringBuffer result = new StringBuffer();
         for (int i = 0; i < b.length; i++) {
