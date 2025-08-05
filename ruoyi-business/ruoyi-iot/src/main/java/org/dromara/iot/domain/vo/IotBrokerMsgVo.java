@@ -31,7 +31,7 @@ public class IotBrokerMsgVo implements Serializable {
     private static final long serialVersionUID = 1L;
 
 
-    private Integer mmsi;
+    private Long mmsi;
 
     /**
      * 话题
@@ -49,7 +49,6 @@ public class IotBrokerMsgVo implements Serializable {
      * 时间戳
      */
     @ExcelProperty(value = "时间戳")
-    private Date timestamp;
-
+    private Long timestamp;
 
 }

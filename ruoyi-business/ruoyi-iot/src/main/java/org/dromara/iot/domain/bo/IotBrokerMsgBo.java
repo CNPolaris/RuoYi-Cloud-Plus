@@ -24,7 +24,10 @@ public class IotBrokerMsgBo extends BaseEntity {
 
     private Long id;
 
-    private Integer mmsi;
+    private Long mmsi;
+
+    private Date startTime;
+    private Date endTime;
 
     /**
      * 话题
@@ -39,7 +42,6 @@ public class IotBrokerMsgBo extends BaseEntity {
     /**
      * 时间戳
      */
-    private Date timestamp;
-
+    private Long timestamp;
 
 }

@@ -170,10 +170,10 @@ public class MqttBrokerConfig {
                     log.error("Error topic: " + topic + "\n");
                     return;
                 }
-                brokerMsg.setMmsi(Integer.valueOf(mmsi));
+                brokerMsg.setMmsi(Long.valueOf(mmsi));
                 brokerMsg.setTopic(topic);
                 brokerMsg.setMsg(msg);
-                brokerMsg.setTimestamp(convertTimestampToDate(timestamp));
+                brokerMsg.setTimestamp(Long.valueOf(timestamp));
                 rocketProducer.send(brokerMsg);
             }
         };
