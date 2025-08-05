@@ -9,6 +9,8 @@ import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import jakarta.validation.constraints.*;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -48,11 +50,28 @@ public class IotVehicleBo extends BaseEntity {
      * 有效期开始时间
      */
     private Date validTimeStart;
-
     /**
      * 有效期结束时间
      */
     private Date validTimeEnd;
-
+    /**
+     * 有效状态
+     */
     private String status;
+    /**
+     * 备注
+     */
+    private String remark;
+    /**
+     * 最新经度
+     */
+    private BigDecimal latestLng;
+    /**
+     * 最新纬度
+     */
+    private BigDecimal latestLat;
+    /**
+     * 最新坐标更新时间
+     */
+    private Long latestUpdate;
 }

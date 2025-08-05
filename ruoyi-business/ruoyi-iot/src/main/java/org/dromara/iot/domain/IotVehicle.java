@@ -4,6 +4,8 @@ import org.dromara.common.tenant.core.TenantEntity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 import java.io.Serial;
@@ -35,7 +37,10 @@ public class IotVehicle extends TenantEntity {
      */
     private String mmsi;
 
-    private String vehicleDesc;
+    /**
+     * 备注
+     */
+    private String remark;
 
     /**
      * 载具型号
@@ -47,7 +52,25 @@ public class IotVehicle extends TenantEntity {
      */
     private Date productionTime;
 
+    /**
+     * 有效状态
+     */
     private String status;
-
+    /**
+     * 在线状态
+     */
     private String onLine;
+
+    /**
+     * 最新经度
+     */
+    private BigDecimal latestLng;
+    /**
+     * 最新纬度
+     */
+    private BigDecimal latestLat;
+    /**
+     * 最新坐标更新时间
+     */
+    private Long latestUpdate;
 }

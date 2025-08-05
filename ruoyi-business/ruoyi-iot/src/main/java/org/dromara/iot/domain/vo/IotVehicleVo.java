@@ -1,5 +1,6 @@
 package org.dromara.iot.domain.vo;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 import org.dromara.iot.domain.IotVehicle;
@@ -46,39 +47,55 @@ public class IotVehicleVo implements Serializable {
 
     private String modelName;
 
+    private String remark;
+
     /**
      * 生产日期
      */
     @ExcelProperty(value = "生产日期")
     private Date productionTime;
 
-    private Date updateTime;
-
     /**
      * 帐号状态（0正常 1停用）
      */
     private String status;
 
-    private String apiKey;
-    /**
-     * 客户端密钥
-     */
-    private String secretKey;
-    /**
-     * broker有效期开始
-     */
-    private Date validTimeStart;
-    /**
-     * broker有效期结束
-     */
-    private Date validTimeEnd;
-    /**
-     * broker状态
-     */
-    private String brokerStatus;
-
     /**
      * 在线状态（0上线 1下线）
      */
     private String onLine;
+    /**
+     * 最新经度
+     */
+    private BigDecimal latestLng;
+    /**
+     * 最新纬度
+     */
+    private BigDecimal latestLat;
+    /**
+     * 最新坐标更新时间
+     */
+    private Long latestUpdate;
+
+    /**
+     * MQTT用户名
+     */
+    private String apiKey;
+    /**
+     * MQTT客户端密钥
+     */
+    private String secretKey;
+    /**
+     * MQTT有效期开始
+     */
+    private Date validTimeStart;
+    /**
+     * MQTT有效期结束
+     */
+    private Date validTimeEnd;
+    /**
+     * MQTT状态
+     */
+    private String brokerStatus;
+
 }
