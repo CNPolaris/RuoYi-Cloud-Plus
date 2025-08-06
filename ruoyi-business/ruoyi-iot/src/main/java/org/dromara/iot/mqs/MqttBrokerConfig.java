@@ -37,6 +37,7 @@ import org.dromara.iot.producer.VehicleRabbitProducer;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.Objects;
 
 @Slf4j
 @Configuration
@@ -49,8 +50,6 @@ public class MqttBrokerConfig {
     /**
      * 订阅的bean名称
      */
-    public static final String CHANNEL_NAME_IN = "mqttInboundChannel";
-
     public static final String CHANNEL_NAME_MAVLINK = "mqttInboundChannelMavlink";
 
     private final Parser mavlinkParser = new Parser();
@@ -133,13 +132,6 @@ public class MqttBrokerConfig {
     }
 
     /**
-     * MQTT信息通道（消费者）
-     */
-    @Bean(name = CHANNEL_NAME_IN)
-    public MessageChannel mqttInboundChannel() {
-        return new DirectChannel();
-    }
-    /**
      * MQTT信息通道（Mavlink消费者）
      */
     @Bean(name = CHANNEL_NAME_MAVLINK)
@@ -164,38 +156,8 @@ public class MqttBrokerConfig {
         adapter.setConverter(converter);
         adapter.setQos(1);
         // 设置订阅通道
-//        adapter.setOutputChannel(mqttInboundChannel());
         adapter.setOutputChannel(mqttInboundChannelMavlink());
         return adapter;
-    }
-
-    /**
-     * MQTT消息处理器（消费者）存放到RabbitMQ
-     */
-    @Bean
-    @ServiceActivator(inputChannel = CHANNEL_NAME_IN)
-    public MessageHandler handler() {
-        return new MessageHandler() {
-            @Override
-            public void handleMessage(Message<?> message) throws MessagingException {
-                String topic = message.getHeaders().get("mqtt_receivedTopic").toString();
-                String timestamp = message.getHeaders().get("timestamp").toString();
-                String mmsi = MMSIUtils.getMMSIFromTopic(topic, 1);
-                if (mmsi == null) {
-                    log.error("Error topic: " + topic + "\n");
-                    return;
-                }
-
-                byte[] payLoad = (byte[])message.getPayload();
-                String msg = bytes2HexString(payLoad);
-                IotBrokerMsgBo brokerMsg = new IotBrokerMsgBo();
-                brokerMsg.setMmsi(Long.valueOf(mmsi));
-                brokerMsg.setTopic(topic);
-                brokerMsg.setMsg(msg);
-                brokerMsg.setTimestamp(Long.valueOf(timestamp));
-                rocketProducer.send(brokerMsg);
-            }
-        };
     }
 
     /**
@@ -207,28 +169,59 @@ public class MqttBrokerConfig {
         return new MessageHandler() {
             @Override
             public void handleMessage(Message<?> message) throws MessagingException {
+                String topic = message.getHeaders().get("mqtt_receivedTopic").toString();
+                Long timestamp = Long.valueOf(message.getHeaders().get("timestamp").toString());
+                Long mmsi = Long.valueOf(Objects.requireNonNull(MMSIUtils.getMMSIFromTopic(topic, 1)));
                 byte[] payLoad = (byte[])message.getPayload();
-                for (byte b : payLoad) {
-                    // 将字节转换为无符号整数（0-255范围）
-                    int c = b & 0xFF;
 
-                    // 调用mavlink_parse_char解析单个字符
-                    MAVLinkPacket packet = mavlinkParser.mavlink_parse_char(c);
-
-                    // 如果解析出完整数据包，则处理
-                    if (packet != null) {
-                        handleMavlinkPacket(packet);
-                    }
-                }
+                handlerMavlinkHexToStore(mmsi, topic, timestamp, payLoad);
+                handleMavlinkBytes(mmsi, payLoad);
             }
         };
     }
 
     /**
-     * Mavlink消息处理器
+     * 处理HEX格式mavlink原始数据并封装实体
+     * @param mmsi
+     * @param topic
+     * @param timestamp
+     * @param payLoad
+     */
+    private void handlerMavlinkHexToStore(Long mmsi, String topic, Long timestamp, byte[] payLoad) {
+        String msg = bytes2HexString(payLoad);
+        IotBrokerMsgBo brokerMsg = new IotBrokerMsgBo();
+        brokerMsg.setMmsi(mmsi);
+        brokerMsg.setTopic(topic);
+        brokerMsg.setMsg(msg);
+        brokerMsg.setTimestamp(timestamp);
+        // 发送MQ
+        rocketProducer.send(brokerMsg);
+    }
+
+    /**
+     * 解析Mavlink数据
+     * @param payLoad
+     */
+    private void handleMavlinkBytes(Long mmsi, byte[] payLoad) {
+        for (byte b : payLoad) {
+            // 将字节转换为无符号整数（0-255范围）
+            int c = b & 0xFF;
+
+            // 调用mavlink_parse_char解析单个字符
+            MAVLinkPacket packet = mavlinkParser.mavlink_parse_char(c);
+
+            // 如果解析出完整数据包，则处理
+            if (packet != null) {
+                handleMavlinkPacket(mmsi, packet);
+            }
+        }
+    }
+
+    /**
+     * Mavlink消息处理器，根据不同消息进行有效封装
      * @param packet
      */
-    private void handleMavlinkPacket(MAVLinkPacket packet) {
+    private void handleMavlinkPacket(Long mmsi, MAVLinkPacket packet) {
         // 处理自定义消息
         if (packet.msgid == msg_heartbeat.MAVLINK_MSG_ID_HEARTBEAT) {
             msg_heartbeat heartbeat = new msg_heartbeat(packet);
@@ -236,14 +229,14 @@ public class MqttBrokerConfig {
             msg_gps_raw_int msgGpsRawInt = new msg_gps_raw_int(packet);
 
             IotVehicleLocationBo bo = new IotVehicleLocationBo();
+            bo.setVehicleId(mmsi);
             bo.setLng(BigDecimal.valueOf(msgGpsRawInt.lon).divide(BigDecimal.TEN.pow(7)));
             bo.setLat(BigDecimal.valueOf(msgGpsRawInt.lat).divide(BigDecimal.TEN.pow(7)));
             bo.setAlt(BigDecimal.valueOf(msgGpsRawInt.alt).divide(BigDecimal.TEN.pow(2)));
             bo.setSpeed(BigDecimal.valueOf(msgGpsRawInt.vel).divide(BigDecimal.TEN.pow(2)));
             bo.setDirection(BigDecimal.valueOf(msgGpsRawInt.cog).divide(BigDecimal.TEN.pow(2)));
             bo.setRecordTime(msgGpsRawInt.time_usec);
-
-            log.info("producer send location message, msgid: {}", msgGpsRawInt.msgid);
+            // 发送MQ
             rocketProducer.sendLocationMessage(bo);
         }
         else {
