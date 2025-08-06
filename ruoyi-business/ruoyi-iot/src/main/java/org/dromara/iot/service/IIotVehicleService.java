@@ -58,6 +58,13 @@ public interface IIotVehicleService {
     Boolean updateByBo(IotVehicleBo bo);
 
     /**
+     * 通过不重复mmsi 修改载具信息
+     * @param bo
+     * @return
+     */
+    Boolean updateByBoMmsi(IotVehicleBo bo);
+
+    /**
      * 校验并批量删除载具信息信息
      *
      * @param ids     待删除的主键集合

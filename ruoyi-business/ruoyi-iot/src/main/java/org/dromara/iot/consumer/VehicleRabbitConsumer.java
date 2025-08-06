@@ -4,11 +4,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.iot.config.RabbitConfig;
 import org.dromara.iot.config.RabbitLocationConfig;
-import org.dromara.iot.domain.IotVehicleLocation;
 import org.dromara.iot.domain.bo.IotBrokerMsgBo;
 import org.dromara.iot.domain.bo.IotVehicleLocationBo;
+import org.dromara.iot.domain.bo.IotVehicleBo;
 import org.dromara.iot.service.IIotBrokerMsgService;
 import org.dromara.iot.service.IIotVehicleLocationService;
+import org.dromara.iot.service.IIotVehicleService;
 import org.springframework.amqp.core.Message;
 import com.rabbitmq.client.Channel;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -25,6 +26,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 @RequiredArgsConstructor
 public class VehicleRabbitConsumer {
 
+    private final IIotVehicleService vehicleService;
     private final IIotBrokerMsgService iotBrokerMsgService;
     private final IIotVehicleLocationService iotVehicleLocationService;
 
@@ -40,7 +42,13 @@ public class VehicleRabbitConsumer {
     @RabbitListener(queues = RabbitLocationConfig.QUEUE_NAME_LOCATION, containerFactory = "rabbitListenerContainerFactory")
     public void locationMessageConsumer(IotVehicleLocationBo bo, Channel channel, Message amqpMessage) throws IOException {
         try {
-            log.info(bo.toString());
+            IotVehicleBo iotVehicleBo = new IotVehicleBo();
+            iotVehicleBo.setLatestLat(bo.getLat());
+            iotVehicleBo.setLatestLng(bo.getLng());
+            iotVehicleBo.setLatestUpdate(bo.getRecordTime());
+            iotVehicleBo.setMmsi(iotVehicleBo.getMmsi());
+            // 更新
+            vehicleService.updateByBoMmsi(iotVehicleBo);
         } catch (Exception e) {
         }
     }

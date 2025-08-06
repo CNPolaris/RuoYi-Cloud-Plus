@@ -109,14 +109,14 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
                 Long mmsi = MMSIUtils.generateRandomMMSI();
                 IotVehicle add = MapstructUtils.convert(bo, IotVehicle.class);
                 add.setMmsi(mmsi);
-                validEntityBeforeSave(add);
+
                 boolean flag = baseMapper.insert(add) > 0;
                 if (flag) {
                     bo.setId(add.getId());
                     bo.setMmsi(add.getMmsi());
                 }
                 // 新增broker管理
-                insertBroker(bo);
+                syncAfterSave(bo);
                 return flag;
             } catch (DataIntegrityViolationException e) {
                 // 忽略唯一约束冲突，重试
@@ -137,15 +137,23 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
     @Override
     public Boolean updateByBo(IotVehicleBo bo) {
         IotVehicle update = MapstructUtils.convert(bo, IotVehicle.class);
-        validEntityBeforeSave(update);
+        syncAfterUpdate(update);
         return baseMapper.updateById(update) > 0;
     }
 
     /**
-     * 保存前的数据校验
+     * 通过不重复mmsi 修改载具信息
+     *
+     * @param bo
+     * @return
      */
-    private void validEntityBeforeSave(IotVehicle entity){
-        //TODO 做一些数据校验,如唯一约束
+    @Override
+    public Boolean updateByBoMmsi(IotVehicleBo bo) {
+        IotVehicle update = MapstructUtils.convert(baseMapper.selectVoOne(buildQueryWrapper(bo)), IotVehicle.class);
+        update.setLatestLat(bo.getLatestLat());
+        update.setLatestLng(bo.getLatestLng());
+        update.setLatestUpdate(bo.getLatestUpdate());
+        return baseMapper.updateById(update) > 0;
     }
 
     /**
@@ -158,16 +166,17 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
     @Override
     public Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid) {
         if(isValid){
-            //TODO 做一些业务上的校验,判断是否需要校验
+            syncBeforeDelete(ids);
         }
         return baseMapper.deleteByIds(ids) > 0;
     }
 
     /**
-     * 关联增加Broker记录
+     * 插入后的同步修改
      * @param bo
      */
-    private void insertBroker(IotVehicleBo bo){
+    private void syncAfterSave(IotVehicleBo bo) {
+        // 1.同步生成EMQX有效权限
         IotBroker broker = new IotBroker();
         broker.setApiKey(BrokerUtils.generateConnectionKey());
         broker.setSecretKey(BrokerUtils.generateConnectionKey());
@@ -176,5 +185,32 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
         broker.setValidTimeStart(bo.getValidTimeStart());
         broker.setValidTimeEnd(bo.getValidTimeEnd());
         brokerMapper.insert(broker);
+    }
+
+    /**
+     * 更新后的同步修改
+     */
+    private void syncAfterUpdate(IotVehicle entity){
+        // 1.EMQX禁用状态同步
+        QueryWrapper<IotBroker> wrapper = Wrappers.query();
+        wrapper.eq(entity.getMmsi() != null, "mmsi", entity.getMmsi());
+        IotBroker iotBroker = brokerMapper.selectOne(wrapper);
+        iotBroker.setStatus(entity.getStatus());
+        iotBroker.setUpdateTime(new Date());
+        brokerMapper.updateById(iotBroker);
+    }
+
+    /**
+     * 删除前的同步修改
+     * @param ids
+     */
+    private void syncBeforeDelete(Collection<Long> ids) {
+        // 1.删除前同步删除或禁用EMQX
+        List<IotVehicleVo> iotVehicleVos = baseMapper.selectVoByIds(ids);
+
+        List<IotBroker> iotBrokers = MapstructUtils.convert(iotVehicleVos, IotBroker.class);
+        LambdaQueryWrapper<IotBroker> lqw = Wrappers.lambdaQuery();
+        lqw.eq(IotBroker::getMmsi, iotBrokers);
+        brokerMapper.delete(lqw);
     }
 }
