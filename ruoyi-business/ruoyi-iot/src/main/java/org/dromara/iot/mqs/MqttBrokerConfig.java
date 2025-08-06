@@ -152,11 +152,13 @@ public class MqttBrokerConfig {
     public MessageProducer inbound() {
         // 可以同时消费（订阅）多个Topic
         MqttPahoMessageDrivenChannelAdapter adapter =
-            new MqttPahoMessageDrivenChannelAdapter(CLIENT_ID+"c", senderMqttClientFactory(),
+            new MqttPahoMessageDrivenChannelAdapter(CLIENT_ID+"_sub", senderMqttClientFactory(),
                 "/mavlink/#");
         adapter.setCompletionTimeout(5000);
+
         DefaultPahoMessageConverter converter = new DefaultPahoMessageConverter();
         converter.setPayloadAsBytes(true);
+
         adapter.setConverter(converter);
         adapter.setQos(1);
         // 设置订阅通道

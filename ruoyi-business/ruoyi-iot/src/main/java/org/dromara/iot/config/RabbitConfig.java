@@ -78,7 +78,7 @@ public class RabbitConfig {
         factory.setConcurrentConsumers(32);      // 最小并发消费者数量
         factory.setMaxConcurrentConsumers(64);  // 最大并发消费者数量
         // 预取计数：每个消费者一次从队列中获取的消息数
-        factory.setPrefetchCount(250);
+        factory.setPrefetchCount(100);
         // 消息确认模式：手动确认
         factory.setAcknowledgeMode(AcknowledgeMode.MANUAL);
         // 消息处理超时时间（毫秒）

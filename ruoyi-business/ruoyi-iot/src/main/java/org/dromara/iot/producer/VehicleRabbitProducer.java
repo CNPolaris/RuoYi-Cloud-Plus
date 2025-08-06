@@ -43,6 +43,7 @@ public class VehicleRabbitProducer {
             bo.setDirection(BigDecimal.valueOf(msgGpsRawInt.cog * 1e2));
             bo.setRecordTime(msgGpsRawInt.time_usec);
 
+            log.info("producer send location message, msgid: {}", msgGpsRawInt.msgid);
             // 最近轨迹更新队列
             rabbitTemplate.convertAndSend(RabbitLocationConfig.EXCHANGE_FANOUT_NAME, bo);
         }
