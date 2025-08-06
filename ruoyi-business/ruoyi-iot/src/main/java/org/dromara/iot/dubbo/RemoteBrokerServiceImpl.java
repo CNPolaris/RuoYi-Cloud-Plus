@@ -9,6 +9,7 @@ import org.dromara.common.core.utils.StringUtils;
 import org.dromara.iot.api.RemoteBrokerService;
 import org.dromara.iot.domain.IotBroker;
 import org.dromara.iot.mapper.IotBrokerMapper;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 /**
@@ -18,10 +19,22 @@ import org.springframework.stereotype.Service;
 @Service
 @DubboService
 public class RemoteBrokerServiceImpl implements RemoteBrokerService {
+
     private final IotBrokerMapper iotBrokerMapper;
+
+
+    @Value("emqx.serverPubClientId")
+    private String serverPubClientId;
+
+    @Value("emqx.serverSubClientId")
+    private String serverSubClientId;
 
     @Override
     public Boolean brokerAuth(String mmsi, String apiKey, String secretKey) {
+        // 服务端特定的ClientID
+        if(mmsi.equals(serverPubClientId) || mmsi.equals(serverSubClientId)) {
+            return true;
+        }
 
         QueryWrapper<IotBroker> wrapper = Wrappers.query();
         wrapper.eq("mmsi", mmsi)

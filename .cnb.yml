@@ -4,7 +4,7 @@ $:
   vscode:
     - docker:
         # 自定义开发环境
-        image: polaris-tian-docker.pkg.coding.net/qt/polaris/ubuntu22.04:java
+        image: docker.cnb.cool/polaris-tian/ruoyi-cloud-plus:latest
       #        build:
 #          # 指定构建镜像的 Dockerfile 文件
 #          dockerfile: .ide/Dockerfile

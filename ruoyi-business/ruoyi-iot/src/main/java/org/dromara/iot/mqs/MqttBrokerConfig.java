@@ -66,7 +66,11 @@ public class MqttBrokerConfig {
     @Value("${emqx.password}")
     private String password;
 
-    public static final String CLIENT_ID = "999000998";
+    @Value("emqx.serverPubClientId")
+    private String serverPubClientId;
+
+    @Value("emqx.serverSubClientId")
+    private String serverSubClientId;
 
     @PostConstruct
     public void init() {
@@ -124,7 +128,7 @@ public class MqttBrokerConfig {
     @ServiceActivator(inputChannel = CHANNEL_NAME_OUT)
     public MessageHandler mqttOutbound() {
         MqttPahoMessageHandler messageHandler = new MqttPahoMessageHandler(
-            CLIENT_ID,
+            serverPubClientId,
             senderMqttClientFactory());
         messageHandler.setAsync(true);
 //        messageHandler.setDefaultTopic(defaultTopic);
@@ -146,7 +150,7 @@ public class MqttBrokerConfig {
     public MessageProducer inbound() {
         // 可以同时消费（订阅）多个Topic
         MqttPahoMessageDrivenChannelAdapter adapter =
-            new MqttPahoMessageDrivenChannelAdapter("999000999", senderMqttClientFactory(),
+            new MqttPahoMessageDrivenChannelAdapter(serverSubClientId, senderMqttClientFactory(),
                 "/mavlink/#");
         adapter.setCompletionTimeout(5000);
 

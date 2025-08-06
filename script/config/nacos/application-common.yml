@@ -295,6 +295,8 @@ emqx:
   port: 18083
   api-key: 2265daba0872fc3a
   secret-key: 7mtrTzDFWxpLtiUxTn9B5Ke69CDysPPwBd4ktgOGjlaYO
+  serverPubClientId: 065d9f65-2e98-4449-91be-4985b333ede7
+  serverSubClientId: a862e704-114d-422a-be97-db1c81defc28
   brokerHost: tcp://183.213.204.62:1883
   username: admin
   password: ylcx888888*
