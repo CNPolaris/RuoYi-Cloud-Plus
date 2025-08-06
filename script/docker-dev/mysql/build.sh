@@ -12,13 +12,13 @@ else
 fi
 
 mkdir -p ./db/
-
-cp ../../sql/ry-cloud.sql ./db/
-cp ../../sql/ry-config.sql ./db/
-cp ../../sql/ry-job.sql ./db/
-cp ../../sql/ry-seata.sql ./db/
-cp ../../sql/ry-workflow.sql ./db/
-cp ../../sql/ry-iot.sql ./db/
+cp ../../sql/*.sql ./db/
+#cp ../../sql/ry-cloud.sql ./db/
+#cp ../../sql/ry-config.sql ./db/
+#cp ../../sql/ry-job.sql ./db/
+#cp ../../sql/ry-seata.sql ./db/
+#cp ../../sql/ry-workflow.sql ./db/
+#cp ../../sql/ry-iot.sql ./db/
 
 docker build -t polaris-mysql:${version} .
 rm -rf ./db/

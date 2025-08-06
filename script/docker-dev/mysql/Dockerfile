@@ -15,6 +15,9 @@ COPY ./db/ry-job.sql /tmp
 COPY ./db/ry-seata.sql /tmp
 COPY ./db/ry-workflow.sql /tmp
 COPY ./db/ry-iot.sql /tmp
+COPY ./db/ry-cloud-update.sql /tmp
+COPY ./db/ry-business_0.sql /tmp
+COPY ./db/ry-business_1.sql /tmp
 
 # 设置初始化脚本
 RUN cat /tmp/ry-cloud.sql >> /tmp/init.sql && \
@@ -23,4 +26,7 @@ RUN cat /tmp/ry-cloud.sql >> /tmp/init.sql && \
     cat /tmp/ry-seata.sql >> /tmp/init.sql && \
     cat /tmp/ry-workflow.sql >> /tmp/init.sql && \
     cat /tmp/ry-iot.sql >> /tmp/init.sql && \
+    cat /tmp/ry-cloud-update.sql >> /tmp/init.sql && \
+    cat /tmp/ry-business_0.sql >> /tmp/init.sql && \
+    cat /tmp/ry-business_1.sql >> /tmp/init.sql && \
     cp /tmp/init.sql /docker-entrypoint-initdb.d

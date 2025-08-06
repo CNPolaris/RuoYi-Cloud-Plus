@@ -46,3 +46,4 @@ nbdist/
 
 .flattened-pom.xml
 script/docker-dev/vol/
+script/docker-dev/mysql/db/
