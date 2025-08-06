@@ -127,7 +127,9 @@ CREATE TABLE iot_broker_msg_0 (
     create_time       datetime                                   comment '创建时间',
     update_by         bigint(20)      default null               comment '更新者',
     update_time       datetime                                   comment '更新时间',
-    PRIMARY KEY (id)
+    PRIMARY KEY (id),
+-- 普通索引
+    KEY `idx_mmsi` (`mmsi`)
 ) engine=innodb comment = '数据中心表0';
 -- 分表1
 CREATE TABLE iot_broker_msg_1 (
@@ -142,7 +144,9 @@ CREATE TABLE iot_broker_msg_1 (
   create_time       datetime                                   comment '创建时间',
   update_by         bigint(20)      default null               comment '更新者',
   update_time       datetime                                   comment '更新时间',
-  PRIMARY KEY (id)
+  PRIMARY KEY (id),
+-- 普通索引
+  KEY `idx_mmsi` (`mmsi`)
 ) engine=innodb comment = '数据中心表1';
 -- 创建设备坐标历史记录表 0
 CREATE TABLE iot_device_location_0 (
@@ -204,7 +208,9 @@ CREATE TABLE iot_broker_msg_0 (
   create_time       datetime                                   comment '创建时间',
   update_by         bigint(20)      default null               comment '更新者',
   update_time       datetime                                   comment '更新时间',
-  PRIMARY KEY (id)
+  PRIMARY KEY (id),
+-- 普通索引
+  KEY `idx_mmsi` (`mmsi`)
 ) engine=innodb comment = '数据中心表0';
 -- 分表1
 CREATE TABLE iot_broker_msg_1 (
@@ -219,16 +225,11 @@ CREATE TABLE iot_broker_msg_1 (
   create_time       datetime                                   comment '创建时间',
   update_by         bigint(20)      default null               comment '更新者',
   update_time       datetime                                   comment '更新时间',
-  PRIMARY KEY (id)
+  PRIMARY KEY (id),
+-- 普通索引
+  KEY `idx_mmsi` (`mmsi`)
 ) engine=innodb comment = '数据中心表1';
 
--- 普通索引
-CREATE INDEX idx_mmsi ON iot_broker_msg_0(mmsi);
-CREATE INDEX idx_mmsi ON iot_broker_msg_1(mmsi);
--- 为iot_broker_msg_0创建索引
-CREATE INDEX idx_tenant_id ON iot_broker_msg_0(tenant_id);
--- 为iot_broker_msg_1创建索引
-CREATE INDEX idx_tenant_id ON iot_broker_msg_1(tenant_id);
 -- 创建设备坐标历史记录表
 CREATE TABLE iot_device_location_0 (
    location_id        BIGINT                  NOT NULL AUTO_INCREMENT COMMENT '记录唯一ID',

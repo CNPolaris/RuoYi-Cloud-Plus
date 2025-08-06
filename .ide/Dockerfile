@@ -41,3 +41,5 @@ RUN curl -fsSL https://code-server.dev/install.sh | sh \
 ENV LANG zh_CN.UTF-8
 ENV LANGUAGE zh_CN:zh
 ENV LC_ALL zh_CN.UTF-8
+
+RUN apt-get clean && rm -rf /var/lib/apt/lists/*
