@@ -11,6 +11,7 @@ import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.iot.domain.IotBrokerMsg;
 import org.dromara.iot.domain.bo.IotBrokerMsgBo;
+import org.dromara.iot.domain.bo.IotVehicleLocationBo;
 import org.dromara.iot.utils.MMSIUtils;
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 import org.springframework.beans.factory.annotation.Value;
@@ -34,6 +35,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import javax.annotation.PostConstruct;
 import org.dromara.iot.producer.VehicleRabbitProducer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 @Slf4j
@@ -162,7 +164,7 @@ public class MqttBrokerConfig {
         adapter.setConverter(converter);
         adapter.setQos(1);
         // 设置订阅通道
-        adapter.setOutputChannel(mqttInboundChannel());
+//        adapter.setOutputChannel(mqttInboundChannel());
         adapter.setOutputChannel(mqttInboundChannelMavlink());
         return adapter;
     }
@@ -178,15 +180,15 @@ public class MqttBrokerConfig {
             public void handleMessage(Message<?> message) throws MessagingException {
                 String topic = message.getHeaders().get("mqtt_receivedTopic").toString();
                 String timestamp = message.getHeaders().get("timestamp").toString();
-                byte[] payLoad = (byte[])message.getPayload();
-
-                String msg = bytes2HexString(payLoad);
-                IotBrokerMsgBo brokerMsg = new IotBrokerMsgBo();
                 String mmsi = MMSIUtils.getMMSIFromTopic(topic, 1);
                 if (mmsi == null) {
                     log.error("Error topic: " + topic + "\n");
                     return;
                 }
+
+                byte[] payLoad = (byte[])message.getPayload();
+                String msg = bytes2HexString(payLoad);
+                IotBrokerMsgBo brokerMsg = new IotBrokerMsgBo();
                 brokerMsg.setMmsi(Long.valueOf(mmsi));
                 brokerMsg.setTopic(topic);
                 brokerMsg.setMsg(msg);
@@ -231,7 +233,18 @@ public class MqttBrokerConfig {
         if (packet.msgid == msg_heartbeat.MAVLINK_MSG_ID_HEARTBEAT) {
             msg_heartbeat heartbeat = new msg_heartbeat(packet);
         } else if ((packet.msgid == msg_gps_raw_int.MAVLINK_MSG_ID_GPS_RAW_INT)) {
-            rocketProducer.sendLocationMessage(packet);
+            msg_gps_raw_int msgGpsRawInt = new msg_gps_raw_int(packet);
+
+            IotVehicleLocationBo bo = new IotVehicleLocationBo();
+            bo.setLng(BigDecimal.valueOf(msgGpsRawInt.lon).divide(BigDecimal.TEN.pow(7)));
+            bo.setLat(BigDecimal.valueOf(msgGpsRawInt.lat).divide(BigDecimal.TEN.pow(7)));
+            bo.setAlt(BigDecimal.valueOf(msgGpsRawInt.alt).divide(BigDecimal.TEN.pow(2)));
+            bo.setSpeed(BigDecimal.valueOf(msgGpsRawInt.vel).divide(BigDecimal.TEN.pow(2)));
+            bo.setDirection(BigDecimal.valueOf(msgGpsRawInt.cog).divide(BigDecimal.TEN.pow(2)));
+            bo.setRecordTime(msgGpsRawInt.time_usec);
+
+            log.info("producer send location message, msgid: {}", msgGpsRawInt.msgid);
+            rocketProducer.sendLocationMessage(bo);
         }
         else {
             log.info("收到其他类型消息，msgid: " + packet.msgid);

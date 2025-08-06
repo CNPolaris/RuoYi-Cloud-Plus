@@ -29,23 +29,8 @@ public class VehicleRabbitProducer {
 
     /**
      * 发送轨迹数据
-     * @param packet
      */
-    public void sendLocationMessage(MAVLinkPacket packet) {
-        if (packet.msgid == msg_gps_raw_int.MAVLINK_MSG_ID_GPS_RAW_INT) {
-            msg_gps_raw_int msgGpsRawInt = new msg_gps_raw_int(packet);
-
-            IotVehicleLocationBo bo = new IotVehicleLocationBo();
-            bo.setLng(BigDecimal.valueOf(msgGpsRawInt.lon * 1e7));
-            bo.setLat(BigDecimal.valueOf(msgGpsRawInt.lat * 1e7));
-            bo.setAlt(BigDecimal.valueOf(msgGpsRawInt.alt * 1e2));
-            bo.setSpeed(BigDecimal.valueOf(msgGpsRawInt.vel * 1e2));
-            bo.setDirection(BigDecimal.valueOf(msgGpsRawInt.cog * 1e2));
-            bo.setRecordTime(msgGpsRawInt.time_usec);
-
-            log.info("producer send location message, msgid: {}", msgGpsRawInt.msgid);
-            // 最近轨迹更新队列
-            rabbitTemplate.convertAndSend(RabbitLocationConfig.EXCHANGE_FANOUT_NAME, bo);
-        }
+    public void sendLocationMessage(IotVehicleLocationBo bo) {
+        rabbitTemplate.convertAndSend(RabbitLocationConfig.EXCHANGE_FANOUT_NAME, null, bo);
     }
 }

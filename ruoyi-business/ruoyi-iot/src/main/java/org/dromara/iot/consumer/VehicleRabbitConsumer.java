@@ -39,23 +39,17 @@ public class VehicleRabbitConsumer {
      */
     @RabbitListener(queues = RabbitLocationConfig.QUEUE_NAME_LOCATION, containerFactory = "rabbitListenerContainerFactory")
     public void locationMessageConsumer(IotVehicleLocationBo bo, Channel channel, Message amqpMessage) throws IOException {
-        log.info("locationMessageConsumer, msgid: {}", amqpMessage.getMessageProperties().getMessageId());
         try {
             log.info(bo.toString());
-            // 手动确认消息已处理
-            channel.basicAck(amqpMessage.getMessageProperties().getDeliveryTag(), false);
         } catch (Exception e) {
-            // 处理失败，拒绝消息并重新入队
-            channel.basicNack(amqpMessage.getMessageProperties().getDeliveryTag(), false, true);
         }
     }
 
     /**
      * 轨迹数据批量消费到历史轨迹记录中
      */
-    @RabbitListener(queues = RabbitLocationConfig.QUEUE_NAME_LOCATION_HISTORY)
+    @RabbitListener(queues = RabbitLocationConfig.QUEUE_NAME_LOCATION_HISTORY, containerFactory = "batchContainerFactory")
     public void locationHistoryMessageBatchConsumer(List<IotVehicleLocationBo> messages) throws IOException {
-        log.info("locationHistoryMessageBatchConsumer, msgids: {}", messages.size());
         if(messages.isEmpty()) {
             return;
         }

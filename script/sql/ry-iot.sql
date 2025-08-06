@@ -54,7 +54,7 @@ CREATE TABLE iot_vehicle_location (
    lat                DECIMAL(10,7)           NOT NULL    COMMENT '纬度',
    alt                DECIMAL(8,2) DEFAULT    NULL        COMMENT '海拔（单位：米）',
    speed              DECIMAL(6,2) DEFAULT    NULL        COMMENT '速度（单位：km/h）',
-   direction          DECIMAL(5,1) DEFAULT    NULL        COMMENT '方向角（0-360度）',
+   direction          DECIMAL(5,2) DEFAULT    NULL        COMMENT '方向角（0-360度）',
    record_time       BIGINT                   NOT NULL    COMMENT '设备采集坐标的时间',
    create_time         DATETIME                        COMMENT '数据上传到服务器的时间',
    update_time         DATETIME                        COMMENT '更新时间',

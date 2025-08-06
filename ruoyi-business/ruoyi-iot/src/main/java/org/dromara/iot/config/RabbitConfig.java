@@ -80,7 +80,7 @@ public class RabbitConfig {
         // 预取计数：每个消费者一次从队列中获取的消息数
         factory.setPrefetchCount(100);
         // 消息确认模式：手动确认
-        factory.setAcknowledgeMode(AcknowledgeMode.MANUAL);
+        factory.setAcknowledgeMode(AcknowledgeMode.AUTO);
         // 消息处理超时时间（毫秒）
         factory.setReceiveTimeout(30000L);
 

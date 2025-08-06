@@ -44,8 +44,8 @@ public class RabbitLocationConfig {
      * @param fanoutExchange 共享交换机
      */
     @Bean
-    public Binding bindingLocation() {
-        return BindingBuilder.bind(locationQueue()).to(fanoutExchange());
+    public Binding bindingLocation(Queue locationQueue, FanoutExchange fanoutExchange) {
+        return BindingBuilder.bind(locationQueue).to(fanoutExchange);
     }
 
     /**
@@ -54,8 +54,8 @@ public class RabbitLocationConfig {
      * @param fanoutExchange    共享交换机
      */
     @Bean
-    public Binding bindingLocationHistory() {
-        return BindingBuilder.bind(locationHistoryQueue()).to(fanoutExchange());
+    public Binding bindingLocationHistory(Queue locationHistoryQueue, FanoutExchange fanoutExchange) {
+        return BindingBuilder.bind(locationHistoryQueue).to(fanoutExchange);
     }
 
 }
