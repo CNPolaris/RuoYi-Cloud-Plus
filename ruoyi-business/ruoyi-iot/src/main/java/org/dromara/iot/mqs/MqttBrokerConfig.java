@@ -228,10 +228,8 @@ public class MqttBrokerConfig {
         // 处理自定义消息
         if (packet.msgid == msg_heartbeat.MAVLINK_MSG_ID_HEARTBEAT) {
             msg_heartbeat heartbeat = new msg_heartbeat(packet);
-            log.info(heartbeat.toString());
         } else if ((packet.msgid == msg_gps_raw_int.MAVLINK_MSG_ID_GPS_RAW_INT)) {
-            msg_gps_raw_int msgGpsRawInt = new msg_gps_raw_int(packet);
-            log.info(msgGpsRawInt.toString());
+            rocketProducer.sendLocationMessage(packet);
         }
         else {
             log.info("收到其他类型消息，msgid: " + packet.msgid);

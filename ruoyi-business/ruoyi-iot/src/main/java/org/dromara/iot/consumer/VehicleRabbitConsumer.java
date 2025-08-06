@@ -1,16 +1,15 @@
 package org.dromara.iot.consumer;
 
-import com.MAVLink.MAVLinkPacket;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.iot.config.RabbitConfig;
-import org.dromara.iot.config.RabbitTtlQueueConfig;
+import org.dromara.iot.config.RabbitLocationConfig;
+import org.dromara.iot.domain.IotVehicleLocation;
 import org.dromara.iot.domain.bo.IotBrokerMsgBo;
+import org.dromara.iot.domain.bo.IotVehicleLocationBo;
 import org.dromara.iot.service.IIotBrokerMsgService;
+import org.dromara.iot.service.IIotVehicleLocationService;
 import org.springframework.amqp.core.Message;
-import org.springframework.amqp.support.AmqpHeaders;
-import org.springframework.messaging.handler.annotation.Header;
-import org.springframework.messaging.handler.annotation.Payload;
 import com.rabbitmq.client.Channel;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
@@ -20,7 +19,6 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.stream.Collectors;
 
 @Slf4j
 @Component
@@ -28,6 +26,7 @@ import java.util.stream.Collectors;
 public class VehicleRabbitConsumer {
 
     private final IIotBrokerMsgService iotBrokerMsgService;
+    private final IIotVehicleLocationService iotVehicleLocationService;
 
     // 使用线程安全的批处理计数器
     private final AtomicInteger batchCounter = new AtomicInteger(0);
@@ -36,27 +35,38 @@ public class VehicleRabbitConsumer {
     private static final int MAX_RETRIES = 3;
 
     /**
-     * 普通消息
+     * 普通消息消费 最新轨迹队列消费更新坐标
      */
-//    @RabbitListener(queues = RabbitConfig.QUEUE_NAME, containerFactory = "rabbitListenerContainerFactory")
-//    public void brokerMsgConsumer1(IotBrokerMsgBo message, Channel channel, Message amqpMessage) throws IOException {
-//        try {
-//            iotBrokerMsgService.insertByBo(message);
-//            // 手动确认消息已处理
-//            channel.basicAck(amqpMessage.getMessageProperties().getDeliveryTag(), false);
-//        } catch (Exception e) {
-//            // 处理失败，拒绝消息并重新入队
-//            channel.basicNack(amqpMessage.getMessageProperties().getDeliveryTag(), false, true);
-//        }
-//    }
+    @RabbitListener(queues = RabbitLocationConfig.QUEUE_NAME_LOCATION, containerFactory = "rabbitListenerContainerFactory")
+    public void locationMessageConsumer(IotVehicleLocationBo bo, Channel channel, Message amqpMessage) throws IOException {
+        try {
+            log.info(bo.toString());
+            // 手动确认消息已处理
+            channel.basicAck(amqpMessage.getMessageProperties().getDeliveryTag(), false);
+        } catch (Exception e) {
+            // 处理失败，拒绝消息并重新入队
+            channel.basicNack(amqpMessage.getMessageProperties().getDeliveryTag(), false, true);
+        }
+    }
 
     /**
-     * 批量消费者
-     * @param messages
-     * @param channel
-     * @throws IOException
+     * 轨迹数据批量消费到历史轨迹记录中
      */
+    @RabbitListener(queues = RabbitLocationConfig.QUEUE_NAME_LOCATION_HISTORY)
+    public void locationHistoryMessageBatchConsumer(List<IotVehicleLocationBo> messages) throws IOException {
+        if(messages.isEmpty()) {
+            return;
+        }
+        try {
+            iotVehicleLocationService.insertBatchByBoList(messages);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 
+    /**
+     * 批量消费 mqtt收到的mavlink原始数据
+     */
     @RabbitListener(queues = RabbitConfig.QUEUE_NAME, containerFactory = "batchContainerFactory")
     public void handleBatch(List<IotBrokerMsgBo> messages) throws IOException {
         if (messages.isEmpty()) {

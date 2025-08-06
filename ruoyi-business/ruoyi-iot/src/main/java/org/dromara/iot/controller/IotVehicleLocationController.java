@@ -17,13 +17,14 @@ import org.dromara.common.core.validate.AddGroup;
 import org.dromara.common.core.validate.EditGroup;
 import org.dromara.common.log.enums.BusinessType;
 import org.dromara.common.excel.utils.ExcelUtil;
-import org.dromara.iot.service.IIotDeviceLocationService;
+import org.dromara.iot.domain.vo.IotVehicleLocationVo;
+import org.dromara.iot.domain.bo.IotVehicleLocationBo;
+import org.dromara.iot.service.IIotVehicleLocationService;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
-import org.dromara.iot.domain.vo.IotDeviceLocationVo;
-import org.dromara.iot.domain.bo.IotDeviceLocationBo;
+
 /**
  * 历史轨迹
- * 前端访问路由地址为:/iot/deviceLocation
+ * 前端访问路由地址为:/iot/vehicleLocation
  *
  * @author Polaris
  * @date 2025-08-06
@@ -31,29 +32,29 @@ import org.dromara.iot.domain.bo.IotDeviceLocationBo;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/deviceLocation")
-public class IotDeviceLocationController extends BaseController {
+@RequestMapping("/vehicleLocation")
+public class IotVehicleLocationController extends BaseController {
 
-    private final IIotDeviceLocationService iotDeviceLocationService;
+    private final IIotVehicleLocationService iotVehicleLocationService;
 
     /**
      * 查询历史轨迹列表
      */
-    @SaCheckPermission("iot:deviceLocation:list")
+    @SaCheckPermission("iot:vehicleLocation:list")
     @GetMapping("/list")
-    public TableDataInfo<IotDeviceLocationVo> list(IotDeviceLocationBo bo, PageQuery pageQuery) {
-        return iotDeviceLocationService.queryPageList(bo, pageQuery);
+    public TableDataInfo<IotVehicleLocationVo> list(IotVehicleLocationBo bo, PageQuery pageQuery) {
+        return iotVehicleLocationService.queryPageList(bo, pageQuery);
     }
 
     /**
      * 导出历史轨迹列表
      */
-    @SaCheckPermission("iot:deviceLocation:export")
+    @SaCheckPermission("iot:vehicleLocation:export")
     @Log(title = "历史轨迹", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(IotDeviceLocationBo bo, HttpServletResponse response) {
-        List<IotDeviceLocationVo> list = iotDeviceLocationService.queryList(bo);
-        ExcelUtil.exportExcel(list, "历史轨迹", IotDeviceLocationVo.class, response);
+    public void export(IotVehicleLocationBo bo, HttpServletResponse response) {
+        List<IotVehicleLocationVo> list = iotVehicleLocationService.queryList(bo);
+        ExcelUtil.exportExcel(list, "历史轨迹", IotVehicleLocationVo.class, response);
     }
 
     /**
@@ -61,33 +62,33 @@ public class IotDeviceLocationController extends BaseController {
      *
      * @param locationId 主键
      */
-    @SaCheckPermission("iot:deviceLocation:query")
+    @SaCheckPermission("iot:vehicleLocation:query")
     @GetMapping("/{locationId}")
-    public R<IotDeviceLocationVo> getInfo(@NotNull(message = "主键不能为空")
+    public R<IotVehicleLocationVo> getInfo(@NotNull(message = "主键不能为空")
                                      @PathVariable("locationId") Long locationId) {
-        return R.ok(iotDeviceLocationService.queryById(locationId));
+        return R.ok(iotVehicleLocationService.queryById(locationId));
     }
 
     /**
      * 新增历史轨迹
      */
-    @SaCheckPermission("iot:deviceLocation:add")
+    @SaCheckPermission("iot:vehicleLocation:add")
     @Log(title = "历史轨迹", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
-    public R<Void> add(@Validated(AddGroup.class) @RequestBody IotDeviceLocationBo bo) {
-        return toAjax(iotDeviceLocationService.insertByBo(bo));
+    public R<Void> add(@Validated(AddGroup.class) @RequestBody IotVehicleLocationBo bo) {
+        return toAjax(iotVehicleLocationService.insertByBo(bo));
     }
 
     /**
      * 修改历史轨迹
      */
-    @SaCheckPermission("iot:deviceLocation:edit")
+    @SaCheckPermission("iot:vehicleLocation:edit")
     @Log(title = "历史轨迹", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
-    public R<Void> edit(@Validated(EditGroup.class) @RequestBody IotDeviceLocationBo bo) {
-        return toAjax(iotDeviceLocationService.updateByBo(bo));
+    public R<Void> edit(@Validated(EditGroup.class) @RequestBody IotVehicleLocationBo bo) {
+        return toAjax(iotVehicleLocationService.updateByBo(bo));
     }
 
     /**
@@ -95,11 +96,11 @@ public class IotDeviceLocationController extends BaseController {
      *
      * @param locationIds 主键串
      */
-    @SaCheckPermission("iot:deviceLocation:remove")
+    @SaCheckPermission("iot:vehicleLocation:remove")
     @Log(title = "历史轨迹", businessType = BusinessType.DELETE)
     @DeleteMapping("/{locationIds}")
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
                           @PathVariable("locationIds") Long[] locationIds) {
-        return toAjax(iotDeviceLocationService.deleteWithValidByIds(List.of(locationIds), true));
+        return toAjax(iotVehicleLocationService.deleteWithValidByIds(List.of(locationIds), true));
     }
 }

@@ -9,15 +9,15 @@ import java.math.BigDecimal;
 import java.io.Serial;
 
 /**
- * 历史轨迹对象 iot_device_location
+ * 历史轨迹对象 iot_vehicle_location
  *
  * @author Polaris
  * @date 2025-08-06
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("iot_device_location")
-public class IotDeviceLocation extends BaseEntity {
+@TableName("iot_vehicle_location")
+public class IotVehicleLocation extends BaseEntity {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -29,9 +29,9 @@ public class IotDeviceLocation extends BaseEntity {
     private Long locationId;
 
     /**
-     * 设备ID，关联iot_device表
+     * 设备ID，关联iot_vehicle表
      */
-    private Long deviceId;
+    private Long vehicleId;
 
     /**
      * 经度（保留7位小数，精度约1厘米）

@@ -43,9 +43,9 @@ CREATE TABLE iot_broker_msg_1 (
                                   KEY `idx_mmsi` (`mmsi`)
 ) engine=innodb comment = '数据中心表1';
 -- 创建设备坐标历史记录表 0
-CREATE TABLE iot_device_location_0 (
+CREATE TABLE iot_vehicle_location_0 (
                                        location_id        BIGINT                  NOT NULL AUTO_INCREMENT COMMENT '记录唯一ID',
-                                       device_id          BIGINT                  NOT NULL    COMMENT '设备ID，关联iot_device表',
+                                       vehicle_id          BIGINT                  NOT NULL    COMMENT '设备ID，关联iot_vehicle表',
                                        lng                DECIMAL(11,7)           NOT NULL    COMMENT '经度（保留7位小数，精度约1厘米）',
                                        lat                DECIMAL(10,7)           NOT NULL    COMMENT '纬度',
                                        alt                DECIMAL(8,2) DEFAULT    NULL        COMMENT '海拔（单位：米）',
@@ -59,14 +59,14 @@ CREATE TABLE iot_device_location_0 (
                                        update_by           bigint(20)                      COMMENT '更新者',
                                        PRIMARY KEY (`location_id`),
 -- 核心索引：支持按设备查询某段时间的轨迹
-                                       KEY `idx_device_time` (`device_id`, `record_time`),
+                                       KEY `idx_vehicle_time` (`vehicle_id`, `record_time`),
 -- 辅助索引：用于按时间范围统计全量设备活动
                                        KEY `idx_record_time` (`record_time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='设备坐标历史记录表，存储位置轨迹';
 -- 创建设备坐标历史记录表 1
-CREATE TABLE iot_device_location_1 (
+CREATE TABLE iot_vehicle_location_1 (
                                        location_id        BIGINT                  NOT NULL AUTO_INCREMENT COMMENT '记录唯一ID',
-                                       device_id          BIGINT                  NOT NULL    COMMENT '设备ID，关联iot_device表',
+                                       vehicle_id          BIGINT                  NOT NULL    COMMENT '设备ID，关联iot_vehicle表',
                                        lng                DECIMAL(11,7)           NOT NULL    COMMENT '经度（保留7位小数，精度约1厘米）',
                                        lat                DECIMAL(10,7)           NOT NULL    COMMENT '纬度',
                                        alt                DECIMAL(8,2) DEFAULT    NULL        COMMENT '海拔（单位：米）',
@@ -80,7 +80,7 @@ CREATE TABLE iot_device_location_1 (
                                        update_by           bigint(20)                      COMMENT '更新者',
                                        PRIMARY KEY (`location_id`),
     -- 核心索引：支持按设备查询某段时间的轨迹
-                                       KEY `idx_device_time` (`device_id`, `record_time`),
+                                       KEY `idx_vehicle_time` (`vehicle_id`, `record_time`),
     -- 辅助索引：用于按时间范围统计全量设备活动
                                        KEY `idx_record_time` (`record_time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='设备坐标历史记录表，存储位置轨迹';

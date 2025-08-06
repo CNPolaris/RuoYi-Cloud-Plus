@@ -1,7 +1,7 @@
 package org.dromara.iot.domain.vo;
 
 import java.math.BigDecimal;
-import org.dromara.iot.domain.IotDeviceLocation;
+import org.dromara.iot.domain.IotVehicleLocation;
 import cn.idev.excel.annotation.ExcelIgnoreUnannotated;
 import cn.idev.excel.annotation.ExcelProperty;
 import org.dromara.common.excel.annotation.ExcelDictFormat;
@@ -16,24 +16,24 @@ import java.util.Date;
 
 
 /**
- * 历史轨迹视图对象 iot_device_location
+ * 历史轨迹视图对象 iot_vehicle_location
  *
  * @author Polaris
  * @date 2025-08-06
  */
 @Data
 @ExcelIgnoreUnannotated
-@AutoMapper(target = IotDeviceLocation.class)
-public class IotDeviceLocationVo implements Serializable {
+@AutoMapper(target = IotVehicleLocation.class)
+public class IotVehicleLocationVo implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
 
     /**
-     * 设备ID，关联iot_device表
+     * 设备ID，关联iot_vehicle表
      */
-    @ExcelProperty(value = "设备ID，关联iot_device表")
-    private Long deviceId;
+    @ExcelProperty(value = "设备ID，关联iot_vehicle表")
+    private Long vehicleId;
 
     /**
      * 经度（保留7位小数，精度约1厘米）

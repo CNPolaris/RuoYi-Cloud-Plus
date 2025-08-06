@@ -18,7 +18,7 @@ insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component,
 values(173, 'MQTTBroker', '7', '3', 'broker', null, 1, 0, 'M', '0', '0', 'iot:broker:list', '#', 103, 1, sysdate(), null, null, 'MQTTBroker菜单');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1952902501220171778, '历史轨迹', '7', '1', 'deviceLocation', 'iot/deviceLocation/index', 1, 0, 'C', '0', '0', 'iot:deviceLocation:list', '#', 103, 1, sysdate(), null, null, '历史轨迹菜单');
+values(1952902501220171778, '历史轨迹', '7', '1', 'vehicleLocation', 'iot/vehicleLocation/index', 1, 0, 'C', '0', '0', 'iot:vehicleLocation:list', '#', 103, 1, sysdate(), null, null, '历史轨迹菜单');
 
 -- 三级菜单
 
@@ -101,16 +101,16 @@ insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component,
 values(1949299436317294598, 'Broker日志导出', 1949299436317294593, '5',  '#', '', 1, 0, 'F', '0', '0', 'iot:brokerLog:export',       '#', 103, 1, sysdate(), null, null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1952902501220171779, '历史轨迹查询', 1952902501220171778, '1',  '#', '', 1, 0, 'F', '0', '0', 'iot:deviceLocation:query',        '#', 103, 1, sysdate(), null, null, '');
+values(1952902501220171779, '历史轨迹查询', 1952902501220171778, '1',  '#', '', 1, 0, 'F', '0', '0', 'iot:vehicleLocation:query',        '#', 103, 1, sysdate(), null, null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1952902501220171780, '历史轨迹新增', 1952902501220171778, '2',  '#', '', 1, 0, 'F', '0', '0', 'iot:deviceLocation:add',          '#', 103, 1, sysdate(), null, null, '');
+values(1952902501220171780, '历史轨迹新增', 1952902501220171778, '2',  '#', '', 1, 0, 'F', '0', '0', 'iot:vehicleLocation:add',          '#', 103, 1, sysdate(), null, null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1952902501220171781, '历史轨迹修改', 1952902501220171778, '3',  '#', '', 1, 0, 'F', '0', '0', 'iot:deviceLocation:edit',         '#', 103, 1, sysdate(), null, null, '');
+values(1952902501220171781, '历史轨迹修改', 1952902501220171778, '3',  '#', '', 1, 0, 'F', '0', '0', 'iot:vehicleLocation:edit',         '#', 103, 1, sysdate(), null, null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1952902501220171782, '历史轨迹删除', 1952902501220171778, '4',  '#', '', 1, 0, 'F', '0', '0', 'iot:deviceLocation:remove',       '#', 103, 1, sysdate(), null, null, '');
+values(1952902501220171782, '历史轨迹删除', 1952902501220171778, '4',  '#', '', 1, 0, 'F', '0', '0', 'iot:vehicleLocation:remove',       '#', 103, 1, sysdate(), null, null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1952902501220171783, '历史轨迹导出', 1952902501220171778, '5',  '#', '', 1, 0, 'F', '0', '0', 'iot:deviceLocation:export',       '#', 103, 1, sysdate(), null, null, '');
+values(1952902501220171783, '历史轨迹导出', 1952902501220171778, '5',  '#', '', 1, 0, 'F', '0', '0', 'iot:vehicleLocation:export',       '#', 103, 1, sysdate(), null, null, '');

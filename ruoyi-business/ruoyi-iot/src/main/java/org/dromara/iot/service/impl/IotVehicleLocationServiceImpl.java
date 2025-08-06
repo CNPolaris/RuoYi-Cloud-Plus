@@ -1,6 +1,7 @@
 package org.dromara.iot.service.impl;
 
 import org.dromara.common.core.utils.MapstructUtils;
+import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -9,11 +10,11 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.dromara.iot.mapper.IotDeviceLocationMapper;
-import org.dromara.iot.service.IIotDeviceLocationService;
-import org.dromara.iot.domain.vo.IotDeviceLocationVo;
-import org.dromara.iot.domain.bo.IotDeviceLocationBo;
-import org.dromara.iot.domain.IotDeviceLocation;
+import org.dromara.iot.domain.bo.IotVehicleLocationBo;
+import org.dromara.iot.domain.vo.IotVehicleLocationVo;
+import org.dromara.iot.domain.IotVehicleLocation;
+import org.dromara.iot.mapper.IotVehicleLocationMapper;
+import org.dromara.iot.service.IIotVehicleLocationService;
 
 import java.util.List;
 import java.util.Map;
@@ -28,9 +29,9 @@ import java.util.Collection;
 @Slf4j
 @RequiredArgsConstructor
 @Service
-public class IotDeviceLocationServiceImpl implements IIotDeviceLocationService {
+public class IotVehicleLocationServiceImpl implements IIotVehicleLocationService {
 
-    private final IotDeviceLocationMapper baseMapper;
+    private final IotVehicleLocationMapper baseMapper;
 
     /**
      * 查询历史轨迹
@@ -39,7 +40,7 @@ public class IotDeviceLocationServiceImpl implements IIotDeviceLocationService {
      * @return 历史轨迹
      */
     @Override
-    public IotDeviceLocationVo queryById(Long locationId){
+    public IotVehicleLocationVo queryById(Long locationId){
         return baseMapper.selectVoById(locationId);
     }
 
@@ -51,9 +52,9 @@ public class IotDeviceLocationServiceImpl implements IIotDeviceLocationService {
      * @return 历史轨迹分页列表
      */
     @Override
-    public TableDataInfo<IotDeviceLocationVo> queryPageList(IotDeviceLocationBo bo, PageQuery pageQuery) {
-        LambdaQueryWrapper<IotDeviceLocation> lqw = buildQueryWrapper(bo);
-        Page<IotDeviceLocationVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
+    public TableDataInfo<IotVehicleLocationVo> queryPageList(IotVehicleLocationBo bo, PageQuery pageQuery) {
+        LambdaQueryWrapper<IotVehicleLocation> lqw = buildQueryWrapper(bo);
+        Page<IotVehicleLocationVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
         return TableDataInfo.build(result);
     }
 
@@ -64,22 +65,22 @@ public class IotDeviceLocationServiceImpl implements IIotDeviceLocationService {
      * @return 历史轨迹列表
      */
     @Override
-    public List<IotDeviceLocationVo> queryList(IotDeviceLocationBo bo) {
-        LambdaQueryWrapper<IotDeviceLocation> lqw = buildQueryWrapper(bo);
+    public List<IotVehicleLocationVo> queryList(IotVehicleLocationBo bo) {
+        LambdaQueryWrapper<IotVehicleLocation> lqw = buildQueryWrapper(bo);
         return baseMapper.selectVoList(lqw);
     }
 
-    private LambdaQueryWrapper<IotDeviceLocation> buildQueryWrapper(IotDeviceLocationBo bo) {
+    private LambdaQueryWrapper<IotVehicleLocation> buildQueryWrapper(IotVehicleLocationBo bo) {
         Map<String, Object> params = bo.getParams();
-        LambdaQueryWrapper<IotDeviceLocation> lqw = Wrappers.lambdaQuery();
-        lqw.orderByAsc(IotDeviceLocation::getLocationId);
-        lqw.eq(bo.getDeviceId() != null, IotDeviceLocation::getDeviceId, bo.getDeviceId());
-        lqw.eq(bo.getLng() != null, IotDeviceLocation::getLng, bo.getLng());
-        lqw.eq(bo.getLat() != null, IotDeviceLocation::getLat, bo.getLat());
-        lqw.eq(bo.getAlt() != null, IotDeviceLocation::getAlt, bo.getAlt());
-        lqw.eq(bo.getSpeed() != null, IotDeviceLocation::getSpeed, bo.getSpeed());
-        lqw.eq(bo.getDirection() != null, IotDeviceLocation::getDirection, bo.getDirection());
-        lqw.eq(bo.getRecordTime() != null, IotDeviceLocation::getRecordTime, bo.getRecordTime());
+        LambdaQueryWrapper<IotVehicleLocation> lqw = Wrappers.lambdaQuery();
+        lqw.orderByAsc(IotVehicleLocation::getLocationId);
+        lqw.eq(bo.getVehicleId() != null, IotVehicleLocation::getVehicleId, bo.getVehicleId());
+        lqw.eq(bo.getLng() != null, IotVehicleLocation::getLng, bo.getLng());
+        lqw.eq(bo.getLat() != null, IotVehicleLocation::getLat, bo.getLat());
+        lqw.eq(bo.getAlt() != null, IotVehicleLocation::getAlt, bo.getAlt());
+        lqw.eq(bo.getSpeed() != null, IotVehicleLocation::getSpeed, bo.getSpeed());
+        lqw.eq(bo.getDirection() != null, IotVehicleLocation::getDirection, bo.getDirection());
+        lqw.eq(bo.getRecordTime() != null, IotVehicleLocation::getRecordTime, bo.getRecordTime());
         return lqw;
     }
 
@@ -90,13 +91,27 @@ public class IotDeviceLocationServiceImpl implements IIotDeviceLocationService {
      * @return 是否新增成功
      */
     @Override
-    public Boolean insertByBo(IotDeviceLocationBo bo) {
-        IotDeviceLocation add = MapstructUtils.convert(bo, IotDeviceLocation.class);
+    public Boolean insertByBo(IotVehicleLocationBo bo) {
+        IotVehicleLocation add = MapstructUtils.convert(bo, IotVehicleLocation.class);
         validEntityBeforeSave(add);
         boolean flag = baseMapper.insert(add) > 0;
         if (flag) {
             bo.setLocationId(add.getLocationId());
         }
+        return flag;
+    }
+
+    /**
+     * 批量插入
+     *
+     * @param locationBos
+     * @return
+     */
+    @Override
+    public Boolean insertBatchByBoList(List<IotVehicleLocationBo> locationBos) {
+
+        List<IotVehicleLocation> locations = MapstructUtils.convert(locationBos, IotVehicleLocation.class);
+        boolean flag = baseMapper.insertBatch(locations);
         return flag;
     }
 
@@ -107,8 +122,8 @@ public class IotDeviceLocationServiceImpl implements IIotDeviceLocationService {
      * @return 是否修改成功
      */
     @Override
-    public Boolean updateByBo(IotDeviceLocationBo bo) {
-        IotDeviceLocation update = MapstructUtils.convert(bo, IotDeviceLocation.class);
+    public Boolean updateByBo(IotVehicleLocationBo bo) {
+        IotVehicleLocation update = MapstructUtils.convert(bo, IotVehicleLocation.class);
         validEntityBeforeSave(update);
         return baseMapper.updateById(update) > 0;
     }
@@ -116,7 +131,7 @@ public class IotDeviceLocationServiceImpl implements IIotDeviceLocationService {
     /**
      * 保存前的数据校验
      */
-    private void validEntityBeforeSave(IotDeviceLocation entity){
+    private void validEntityBeforeSave(IotVehicleLocation entity){
         //TODO 做一些数据校验,如唯一约束
     }
 
