@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.iot.api.RemoteEmqxService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
@@ -42,17 +43,7 @@ public class IotVehicleController extends BaseController {
 
     private final IIotVehicleService businessVehicleService;
 
-    @Value("${emqx.host}")
-    private String emqxHost;
-
-    @Value("${emqx.port}")
-    private Integer emqxPort;
-
-    @Value("${emqx.api-key}")
-    private String emqxApiKey;
-
-    @Value("emqx.secret-key")
-    private String emqxSecretKey;
+    private final RemoteEmqxService emqxService;
 
     /**
      * 查询载具管理列表
@@ -131,19 +122,11 @@ public class IotVehicleController extends BaseController {
     @DeleteMapping("/deny/{id}")
     public R<Void> denyVehicle(@NotEmpty(message = "clientId不能为空")
                                @PathVariable("id") String clientId) {
-        try {
-            OkHttpClient client = new OkHttpClient();
-            Request request = new Request.Builder()
-                .url("http://{host}:{port}/api/v5/clients/{clientid}".replace("{host}", emqxHost).replace("{port}", emqxPort.toString()).replace("{clientid}", clientId))
-                .header("Content-Type", "application/json")
-                .header("Authorization", Credentials.basic(emqxApiKey, emqxSecretKey))
-                .delete()
-                .build();
-            Response response = client.newCall(request).execute();
-        } catch (IOException e) {
-            e.printStackTrace();
+        Boolean result = emqxService.denyClientApi(clientId);
+        if (result) {
+            return R.ok();
         }
-        return R.ok();
+        return R.fail();
     }
 
     @SaCheckPermission("iot:vehicle:edit")
