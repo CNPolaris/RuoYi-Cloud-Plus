@@ -1,6 +1,7 @@
 package org.dromara.iot.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import org.dromara.common.core.constant.Constants;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
@@ -137,8 +138,27 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
     @Override
     public Boolean updateByBo(IotVehicleBo bo) {
         IotVehicle update = MapstructUtils.convert(bo, IotVehicle.class);
-        syncAfterUpdate(update);
+        syncAfterUpdate(update.getId(), update.getMmsi(), update.getStatus());
         return baseMapper.updateById(update) > 0;
+    }
+
+    /**
+     * 修改载具状态
+     *
+     * @param vehicleId
+     * @param status
+     * @param mmsi
+     * @return
+     */
+    @Override
+    public int updateVehicleStatus(Long vehicleId, Long mmsi, String status) {
+        syncAfterUpdate(vehicleId, mmsi, status);
+
+        return baseMapper.update(null,
+            new LambdaUpdateWrapper<IotVehicle>()
+                .eq(IotVehicle::getId, vehicleId)
+                .set(IotVehicle::getStatus, status)
+            );
     }
 
     /**
@@ -190,12 +210,14 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
     /**
      * 更新后的同步修改
      */
-    private void syncAfterUpdate(IotVehicle entity){
+    private void syncAfterUpdate(Long vehicleId, Long mmsi, String status){
         // 1.EMQX禁用状态同步
-        QueryWrapper<IotBroker> wrapper = Wrappers.query();
-        wrapper.eq(entity.getMmsi() != null, "mmsi", entity.getMmsi());
-        IotBroker iotBroker = brokerMapper.selectOne(wrapper);
-        iotBroker.setStatus(entity.getStatus());
+        IotBroker iotBroker = brokerMapper.selectOne(
+            new LambdaQueryWrapper<IotBroker>()
+                .eq(IotBroker::getMmsi, mmsi)
+        );
+
+        iotBroker.setStatus(status);
         iotBroker.setUpdateTime(new Date());
         brokerMapper.updateById(iotBroker);
     }

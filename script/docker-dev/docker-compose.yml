@@ -225,5 +225,6 @@ services:
       - ./shardingproxy/conf:/opt/shardingsphere-proxy/conf
       - ./shardingproxy/ext-lib:/opt/shardingsphere-proxy/ext-lib
     network_mode: "host"
+    restart: always
 
 

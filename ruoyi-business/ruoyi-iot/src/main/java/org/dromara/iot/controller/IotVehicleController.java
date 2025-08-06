@@ -145,4 +145,12 @@ public class IotVehicleController extends BaseController {
         }
         return R.ok();
     }
+
+    @SaCheckPermission("iot:vehicle:edit")
+    @Log(title = "载具管理", businessType = BusinessType.UPDATE)
+    @RepeatSubmit()
+    @PutMapping("/changeStatus")
+    public R<Void> changeStatus(@RequestBody IotVehicleBo vehicleBo) {
+        return toAjax(businessVehicleService.updateVehicleStatus(vehicleBo.getId(), vehicleBo.getMmsi(), vehicleBo.getStatus()));
+    }
 }

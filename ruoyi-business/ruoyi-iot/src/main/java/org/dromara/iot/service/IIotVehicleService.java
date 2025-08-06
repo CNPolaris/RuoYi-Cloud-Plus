@@ -58,6 +58,16 @@ public interface IIotVehicleService {
     Boolean updateByBo(IotVehicleBo bo);
 
     /**
+     * 修改载具状态
+     *
+     * @param vehicleId
+     * @param status
+     * @param mmsi
+     * @return
+     */
+    int updateVehicleStatus(Long vehicleId, Long mmsi, String status);
+
+    /**
      * 通过不重复mmsi 修改载具信息
      * @param bo
      * @return
