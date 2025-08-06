@@ -30,7 +30,7 @@ CREATE TABLE iot_model (
 CREATE TABLE iot_vehicle (
     id                  BIGINT          NOT NULL        COMMENT '主键',
     tenant_id           varchar(20)     NOT NULL        COMMENT '租户编号',
-    mmsi                VARCHAR(20)     UNIQUE NOT NULL        COMMENT '载具唯一识别码',
+    mmsi                BIGINT          UNIQUE NOT NULL        COMMENT '载具唯一识别码',
     remark              VARCHAR(200)                    COMMENT '备注',
     model_id            BIGINT          NOT NULL        COMMENT '载具型号',
     production_time     DATETIME                        COMMENT '生产日期',
@@ -46,10 +46,11 @@ CREATE TABLE iot_vehicle (
     update_by           bigint(20)                      COMMENT '更新者',
     PRIMARY KEY (id)
 ) engine=innodb comment = '载具信息表';
+
 -- 创建设备坐标历史记录表
 CREATE TABLE iot_vehicle_location (
    location_id        BIGINT                  NOT NULL AUTO_INCREMENT COMMENT '记录唯一ID',
-   vehicle_id          BIGINT                  NOT NULL    COMMENT '设备ID，关联iot_vehicle表',
+   vehicle_id          BIGINT                  NOT NULL    COMMENT '载具ID，关联iot_vehicle表MMSI',
    lng                DECIMAL(11,7)           NOT NULL    COMMENT '经度（保留7位小数，精度约1厘米）',
    lat                DECIMAL(10,7)           NOT NULL    COMMENT '纬度',
    alt                DECIMAL(8,2) DEFAULT    NULL        COMMENT '海拔（单位：米）',
@@ -72,9 +73,9 @@ CREATE TABLE iot_vehicle_location (
 /*   网桥权限校验表   */
 /******************************************/
 CREATE TABLE iot_broker (
-    id                  BIGINT          PRIMARY KEY          COMMENT '主键',
-    tenant_id           varchar(20)     NOT NULL                            COMMENT '租户编号',
-    mmsi                VARCHAR(20)     UNIQUE NOT NULL         COMMENT '载具唯一识别码（客户端id）',
+    id                  BIGINT          PRIMARY KEY             COMMENT '主键',
+    tenant_id           varchar(20)     NOT NULL                COMMENT '租户编号',
+    mmsi                BIGINT          UNIQUE NOT NULL         COMMENT '载具唯一识别码（客户端id）',
     api_key             VARCHAR(20)     UNIQUE NOT NULL         COMMENT '客户端用户名',
     secret_key          VARCHAR(20)     NOT NULL        COMMENT '客户端密钥',
     status              char(1)         default '0'     COMMENT '状态（0正常 1停用）',
@@ -84,9 +85,10 @@ CREATE TABLE iot_broker (
     valid_time_end      DATETIME                        COMMENT '有效期结束时间',
     create_dept         bigint(20)                      COMMENT '创建部门',
     create_by           bigint(20)                      COMMENT '创建者',
-    update_by           bigint(20)                      COMMENT '更新者',
-    FOREIGN KEY (mmsi) REFERENCES iot_vehicle(mmsi) ON DELETE CASCADE
+    update_by           bigint(20)                      COMMENT '更新者'
 ) engine=innodb comment = '网桥权限校验表';
+insert into iot_broker values(0, '000000', 999000999, 'admin', 'public',  0, null, null, null, null, 103, 1, 1);
+
 
 /******************************************/
 /*   网桥权限校验日志表   */

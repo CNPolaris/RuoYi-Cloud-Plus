@@ -37,7 +37,7 @@ public class IotVehicleVo implements Serializable {
      * 载具识别码
      */
     @ExcelProperty(value = "载具识别码")
-    private String mmsi;
+    private Long mmsi;
 
     /**
      * 载具型号

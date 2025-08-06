@@ -27,7 +27,7 @@ public class IotBrokerBo extends BaseEntity {
     /**
      * 载具唯一识别码（客户端id）
      */
-    private String mmsi;
+    private Long mmsi;
 
     /**
      * 客户端密钥

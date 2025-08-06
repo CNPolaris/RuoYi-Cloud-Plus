@@ -19,14 +19,14 @@ import java.util.regex.Pattern;
 public class MMSIUtils {
     private static final Random RANDOM = new Random();
     // 定义常用的MID范围(使用测试MID范围)
-    private static final int[] COMMON_MIDS = {990, 991, 992, 993, 994, 995, 996, 997, 998, 999};
+    private static final int[] COMMON_MIDS = {990, 991, 992, 993, 994, 995, 996, 997, 998};
 
     private static Pattern pattern = Pattern.compile("^/[^/]+/([^/]+)");
 
-    public static String getMMSIFromTopic(String content, int groupIndex) {
+    public static Long getMMSIFromTopic(String content, int groupIndex) {
         Matcher matcher = pattern.matcher(content);
         if (matcher.find()) {
-            return matcher.group(groupIndex);
+            return Long.valueOf(matcher.group(groupIndex));
         }
         return null;
     }
@@ -35,12 +35,12 @@ public class MMSIUtils {
      * 生成随机的船舶MMSI代码
      * @return 符合ITU规范的9位MMSI字符串
      */
-    public static String generateRandomMMSI() {
+    public static Long generateRandomMMSI() {
         // 从常用MID中随机选择一个
         int mid = COMMON_MIDS[RANDOM.nextInt(COMMON_MIDS.length)];
         // 生成6位随机数作为设备标识
         int deviceId = 100000 + RANDOM.nextInt(900000);
-        return String.format("%03d%06d", mid, deviceId);
+        return Long.valueOf(String.format("%03d%06d", mid, deviceId));
     }
 
     /**
@@ -49,13 +49,13 @@ public class MMSIUtils {
      * @return 符合ITU规范的9位MMSI字符串
      * @throws IllegalArgumentException 如果MID不是三位数
      */
-    public static String generateMMSIWithMID(int mid) {
+    public static Long generateMMSIWithMID(int mid) {
         if (mid < 100 || mid > 999) {
             throw new IllegalArgumentException("MID必须是三位数字(100-999)");
         }
         // 生成6位随机数作为设备标识
         int deviceId = 100000 + RANDOM.nextInt(900000);
-        return String.format("%03d%06d", mid, deviceId);
+        return Long.valueOf(String.format("%03d%06d", mid, deviceId));
     }
 
     /**

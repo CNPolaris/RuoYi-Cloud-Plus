@@ -34,7 +34,7 @@ public class IotBroker extends TenantEntity {
     /**
      * 载具唯一识别码（客户端id）
      */
-    private String mmsi;
+    private Long mmsi;
 
     private String apiKey;
     /**

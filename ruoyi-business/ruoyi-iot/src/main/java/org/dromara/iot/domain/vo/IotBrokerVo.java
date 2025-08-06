@@ -40,8 +40,8 @@ public class IotBrokerVo implements Serializable {
      * 载具唯一识别码（客户端id）
      */
     @ExcelProperty(value = "载具唯一识别码", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(readConverterExp = "客=户端id")
-    private String mmsi;
+    @ExcelDictFormat(readConverterExp = "客户端id")
+    private Long mmsi;
 
     private String apiKey;
     /**

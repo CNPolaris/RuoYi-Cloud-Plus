@@ -67,7 +67,7 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
     public TableDataInfo<IotVehicleVo> queryPageList(IotVehicleBo bo, PageQuery pageQuery) {
         QueryWrapper<IotVehicleVo> wrapper = Wrappers.query();
         wrapper.eq(StringUtils.isNotBlank(bo.getStatus()), "vehicle.status", bo.getStatus())
-            .like(StringUtils.isNotBlank(bo.getMmsi()), "vehicle.mmsi", bo.getMmsi())
+            .like(bo.getMmsi() != null, "vehicle.mmsi", bo.getMmsi())
             .orderByAsc("vehicle.id");
         Page<IotVehicleVo> result = baseMapper.selectVehicleByQuery(pageQuery.build(), wrapper);
         return TableDataInfo.build(result);
@@ -89,7 +89,7 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
         Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<IotVehicle> lqw = Wrappers.lambdaQuery();
         lqw.orderByAsc(IotVehicle::getId);
-        lqw.eq(StringUtils.isNotBlank(bo.getMmsi()), IotVehicle::getMmsi, bo.getMmsi());
+        lqw.eq(bo.getMmsi() != null, IotVehicle::getMmsi, bo.getMmsi());
         lqw.eq(bo.getModelId() != null, IotVehicle::getModelId, bo.getModelId());
         lqw.eq(bo.getProductionTime() != null, IotVehicle::getProductionTime, bo.getProductionTime());
         return lqw;
@@ -106,7 +106,7 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
     public Boolean insertByBo(IotVehicleBo bo) {
         for(int i = 0; i < 3; i++){
             try {
-                String mmsi = MMSIUtils.generateRandomMMSI();
+                Long mmsi = MMSIUtils.generateRandomMMSI();
                 IotVehicle add = MapstructUtils.convert(bo, IotVehicle.class);
                 add.setMmsi(mmsi);
                 validEntityBeforeSave(add);
