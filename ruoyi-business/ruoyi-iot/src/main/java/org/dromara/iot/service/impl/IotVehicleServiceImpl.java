@@ -229,10 +229,8 @@ public class IotVehicleServiceImpl implements IIotVehicleService {
     private void syncBeforeDelete(Collection<Long> ids) {
         // 1.删除前同步删除或禁用EMQX
         List<IotVehicleVo> iotVehicleVos = baseMapper.selectVoByIds(ids);
-
-        List<IotBroker> iotBrokers = MapstructUtils.convert(iotVehicleVos, IotBroker.class);
-        LambdaQueryWrapper<IotBroker> lqw = Wrappers.lambdaQuery();
-        lqw.eq(IotBroker::getMmsi, iotBrokers);
-        brokerMapper.delete(lqw);
+        iotVehicleVos.forEach(item -> {
+            brokerMapper.delete(new LambdaQueryWrapper<IotBroker>().eq(IotBroker::getMmsi, item.getMmsi()));
+        });
     }
 }

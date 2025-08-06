@@ -2,10 +2,12 @@ package org.dromara.iot.controller;
 
 import java.util.List;
 
+import cn.dev33.satoken.annotation.SaCheckRole;
 import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.common.core.constant.TenantConstants;
 import org.dromara.iot.api.RemoteEmqxService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
@@ -104,6 +106,7 @@ public class IotVehicleController extends BaseController {
      *
      * @param ids 主键串
      */
+    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
     @SaCheckPermission("iot:vehicle:remove")
     @Log(title = "载具管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")

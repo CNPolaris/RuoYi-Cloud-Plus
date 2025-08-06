@@ -1,6 +1,8 @@
 package org.dromara.iot.dubbo;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.dubbo.config.annotation.DubboService;
 import org.dromara.iot.api.RemoteEmqxService;
 import org.springframework.beans.factory.annotation.Value;
 
@@ -8,11 +10,15 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Credentials;
 import okhttp3.Response;
+import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 
 
 @Slf4j
+@RequiredArgsConstructor
+@Service
+@DubboService
 public class RemoteEmqxServiceImple implements RemoteEmqxService {
 
     @Value("${emqx.host}")
