@@ -77,15 +77,14 @@ public class IotBrokerMsgServiceImpl implements IIotBrokerMsgService {
         if (bo.getMmsi() != null) {
             lqw.eq(IotBrokerMsg::getMmsi, bo.getMmsi());
         }
-//        if(bo.getStartTime() != null) {
-//            lqw.ge(IotBrokerMsg::getTimestamp, bo.getStartTime().getTime());
-//        }
-//        if(bo.getEndTime() != null) {
-//            lqw.le(IotBrokerMsg::getTimestamp, bo.getEndTime().getTime());
-//        }
+        if(bo.getStartTime() != null) {
+            lqw.ge(IotBrokerMsg::getTimestamp, bo.getStartTime().getTime());
+        }
+        if(bo.getEndTime() != null) {
+            lqw.le(IotBrokerMsg::getTimestamp, bo.getEndTime().getTime());
+        }
         lqw.eq(StringUtils.isNotBlank(bo.getTopic()), IotBrokerMsg::getTopic, bo.getTopic());
         lqw.eq(StringUtils.isNotBlank(bo.getMsg()), IotBrokerMsg::getMsg, bo.getMsg());
-        lqw.eq(bo.getTimestamp() != null, IotBrokerMsg::getTimestamp, bo.getTimestamp());
         return lqw;
     }
 
