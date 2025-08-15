@@ -82,4 +82,11 @@ public interface IIotVehicleLocationService {
      * @return
      */
     Long selectLocationCount(LocationHistoryBo bo);
+
+    /**
+     *
+     * @param bo
+     * @return
+     */
+    List<IotVehicleLocationVo> selectLocationList(LocationHistoryBo bo);
 }

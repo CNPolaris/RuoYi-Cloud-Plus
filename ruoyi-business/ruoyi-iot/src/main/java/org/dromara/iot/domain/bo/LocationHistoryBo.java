@@ -15,6 +15,6 @@ public class LocationHistoryBo {
     private Long mmsi;
     private Date startTime;
     private Date endTime;
-    private Integer startIndex;
-    private Integer endIndex;
+    private Integer segmentPage;
+    private Integer segmentSize;
 }

@@ -117,4 +117,15 @@ public class IotVehicleLocationController extends BaseController {
         Long count = iotVehicleLocationService.selectLocationCount(locationHistoryBo);
         return R.ok("count", count);
     }
+
+    /**
+     * 获取制定时间片段内的轨迹
+     * @param locationHistoryBo
+     * @return
+     */
+    @SaCheckPermission("iot:vehicleLocation:list")
+    @GetMapping("/segment")
+    public R<List<IotVehicleLocationVo>> getLocationSegment(LocationHistoryBo locationHistoryBo) {
+        return R.ok(iotVehicleLocationService.selectLocationList(locationHistoryBo));
+    }
 }

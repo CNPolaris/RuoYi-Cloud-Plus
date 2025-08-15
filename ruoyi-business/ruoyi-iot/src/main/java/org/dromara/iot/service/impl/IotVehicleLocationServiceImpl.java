@@ -160,16 +160,33 @@ public class IotVehicleLocationServiceImpl implements IIotVehicleLocationService
      */
     @Override
     public Long selectLocationCount(LocationHistoryBo bo) {
-        LambdaQueryWrapper<IotVehicleLocation> lqw = Wrappers.lambdaQuery();
-        if (bo.getMmsi() != null) {
-            lqw.eq(IotVehicleLocation::getVehicleId, bo.getMmsi());
-        }
-        if(bo.getStartTime() != null) {
-            lqw.ge(IotVehicleLocation::getRecordTime, bo.getStartTime().getTime());
-        }
-        if(bo.getEndTime() != null) {
-            lqw.le(IotVehicleLocation::getRecordTime, bo.getEndTime().getTime());
-        }
+        LambdaQueryWrapper<IotVehicleLocation> lqw = buildSegmentQueryWrapper(bo);
         return baseMapper.selectCount(lqw);
     }
+
+    /**
+     * @param bo
+     * @return
+     */
+    @Override
+    public List<IotVehicleLocationVo> selectLocationList(LocationHistoryBo bo) {
+        LambdaQueryWrapper<IotVehicleLocation> lqw = buildSegmentQueryWrapper(bo);
+        lqw.select(IotVehicleLocation::getVehicleId, IotVehicleLocation::getLat,
+            IotVehicleLocation::getLng, IotVehicleLocation::getDirection, IotVehicleLocation::getSpeed, IotVehicleLocation::getRecordTime
+        );
+        PageQuery pageQuery = new PageQuery();
+        pageQuery.setPageNum(bo.getSegmentPage());
+        pageQuery.setPageSize(bo.getSegmentSize());
+        List<IotVehicleLocationVo> locationVos = baseMapper.selectVoPage(pageQuery.build(), lqw).getRecords();
+
+        return locationVos;
+    }
+    private LambdaQueryWrapper<IotVehicleLocation> buildSegmentQueryWrapper(LocationHistoryBo bo) {
+        LambdaQueryWrapper<IotVehicleLocation> lqw = Wrappers.lambdaQuery();
+        lqw.eq(bo.getMmsi() != null, IotVehicleLocation::getVehicleId, bo.getMmsi());
+        lqw.ge(bo.getStartTime() != null, IotVehicleLocation::getRecordTime, bo.getStartTime().getTime());
+        lqw.le(bo.getEndTime() != null, IotVehicleLocation::getRecordTime, bo.getEndTime().getTime());
+        return lqw;
+    }
+
 }
