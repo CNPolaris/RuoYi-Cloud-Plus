@@ -9,6 +9,8 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.dromara.iot.domain.IotBrokerMsg;
+import org.dromara.iot.domain.bo.LocationHistoryBo;
 import org.springframework.stereotype.Service;
 import org.dromara.iot.domain.bo.IotVehicleLocationBo;
 import org.dromara.iot.domain.vo.IotVehicleLocationVo;
@@ -148,5 +150,26 @@ public class IotVehicleLocationServiceImpl implements IIotVehicleLocationService
             //TODO 做一些业务上的校验,判断是否需要校验
         }
         return baseMapper.deleteByIds(ids) > 0;
+    }
+
+    /**
+     * 查询时间片内的轨迹点总数
+     *
+     * @param bo
+     * @return
+     */
+    @Override
+    public Long selectLocationCount(LocationHistoryBo bo) {
+        LambdaQueryWrapper<IotVehicleLocation> lqw = Wrappers.lambdaQuery();
+        if (bo.getMmsi() != null) {
+            lqw.eq(IotVehicleLocation::getVehicleId, bo.getMmsi());
+        }
+        if(bo.getStartTime() != null) {
+            lqw.ge(IotVehicleLocation::getRecordTime, bo.getStartTime().getTime());
+        }
+        if(bo.getEndTime() != null) {
+            lqw.le(IotVehicleLocation::getRecordTime, bo.getEndTime().getTime());
+        }
+        return baseMapper.selectCount(lqw);
     }
 }

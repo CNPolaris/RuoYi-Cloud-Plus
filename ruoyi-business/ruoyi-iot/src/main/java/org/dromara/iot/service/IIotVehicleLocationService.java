@@ -1,12 +1,14 @@
 package org.dromara.iot.service;
 
 import org.dromara.iot.domain.IotVehicleLocation;
+import org.dromara.iot.domain.bo.LocationHistoryBo;
 import org.dromara.iot.domain.vo.IotVehicleLocationVo;
 import org.dromara.iot.domain.bo.IotVehicleLocationBo;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
 
 import java.util.Collection;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -73,4 +75,11 @@ public interface IIotVehicleLocationService {
      * @return 是否删除成功
      */
     Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid);
+
+    /**
+     * 查询时间片内的轨迹点总数
+     * @param bo
+     * @return
+     */
+    Long selectLocationCount(LocationHistoryBo bo);
 }

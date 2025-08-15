@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.iot.domain.bo.LocationHistoryBo;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
@@ -102,5 +103,18 @@ public class IotVehicleLocationController extends BaseController {
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
                           @PathVariable("locationIds") Long[] locationIds) {
         return toAjax(iotVehicleLocationService.deleteWithValidByIds(List.of(locationIds), true));
+    }
+
+    /**
+     * 获取时间片内的轨迹总数
+     * @param locationHistoryBo
+     * @return
+     */
+    @SaCheckPermission("iot:vehicleLocation:list")
+    @GetMapping("/segment/count")
+    public R<Long> getLocationCountSegment(LocationHistoryBo locationHistoryBo) {
+
+        Long count = iotVehicleLocationService.selectLocationCount(locationHistoryBo);
+        return R.ok("count", count);
     }
 }
