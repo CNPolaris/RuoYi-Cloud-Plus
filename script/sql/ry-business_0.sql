@@ -67,7 +67,7 @@ CREATE TABLE iot_vehicle_location_0 (
 -- 创建设备坐标历史记录表 1
 CREATE TABLE iot_vehicle_location_1 (
                                        location_id        BIGINT                  NOT NULL AUTO_INCREMENT COMMENT '记录唯一ID',
-                                       tenant_id           varchar(20)     NOT NULL        COMMENT '租户编号',
+                                       tenant_id           varchar(20)            COMMENT '租户编号',
                                        vehicle_id          BIGINT                  NOT NULL    COMMENT '设备ID，关联iot_vehicle表',
                                        lng                DECIMAL(11,7)           NOT NULL    COMMENT '经度（保留7位小数，精度约1厘米）',
                                        lat                DECIMAL(10,7)           NOT NULL    COMMENT '纬度',

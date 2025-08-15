@@ -289,6 +289,8 @@ tenant:
     - sys_oss_config
     - flow_spel
     - iot_model
+    - iot_broker_log
+    - iot_vehicle_location
 
 emqx:
   host: 127.0.0.1
