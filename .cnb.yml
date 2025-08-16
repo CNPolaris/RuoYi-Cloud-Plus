@@ -4,7 +4,7 @@ $:
   vscode:
     - docker:
         # 自定义开发环境
-         image: polaris-tian-docker.pkg.coding.net/qt/polaris/ubuntu-wvp:amd64
+         #image: polaris-tian-docker.pkg.coding.net/qt/polaris/ubuntu-wvp:amd64
          build: .ide/Dockerfile
       runner:
           cpus: 16
