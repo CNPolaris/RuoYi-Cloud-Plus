@@ -1,19 +1,10 @@
-# .cnb.yml
 $:
-  # vscode 事件：专供页面中启动远程开发用
   vscode:
     - docker:
-        # 自定义开发环境
-         image: polaris-tian-docker.pkg.coding.net/qt/polaris/ubuntu22.04:java
-         #build: .ide/Dockerfile
+        # build: .ide/Dockerfile
+        image: polaris-tian-docker.pkg.coding.net/qt/polaris/ubuntu22.04:java
       runner:
-          cpus: 16
+        cpus: 16
       services:
-        # 声明使用 vscode 服务
         - vscode
-        # 声明在容器中支持 docker 命令
         - docker
-      stages:
-        # 环境启动后需要执行的命令
-        - name: ls
-          script: ls -al
