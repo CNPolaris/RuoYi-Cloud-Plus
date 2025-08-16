@@ -85,9 +85,9 @@ public class VehicleRabbitConsumer {
 //            ackBatchSuccessfully(channel, deliveryTags);
 
             // 4. 监控批处理计数（可选）
-            log.info("已处理批次: {}, 数量: {}",
-                batchCounter.incrementAndGet(),
-                messages.size());
+//            log.info("已处理批次: {}, 数量: {}",
+//                batchCounter.incrementAndGet(),
+//                messages.size());
 
         } catch (Exception e) {
             // 5. 错误处理（记录+重试）

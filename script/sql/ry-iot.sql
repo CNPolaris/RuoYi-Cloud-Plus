@@ -110,3 +110,65 @@ CREATE TABLE iot_broker_log(
     update_time       datetime                                   comment '更新时间',
     PRIMARY KEY (id)
 ) engine=innodb comment = '网桥权限校验日志表';
+
+
+/******************************************/
+/*   软件产品表   */
+/******************************************/
+CREATE TABLE artifacts_products (
+      id                INT AUTO_INCREMENT PRIMARY KEY,
+      name              VARCHAR(200) NOT NULL COMMENT '软件名称',
+      description       TEXT COMMENT '软件描述',
+      logo_url          VARCHAR(500) COMMENT '软件图标URL',
+      homepage_url      VARCHAR(500) COMMENT '软件官网URL',
+      status            char(1)         default '0'                 COMMENT '软件状态(active, inactive, deprecated)',
+      create_dept       bigint(20)      default null                comment '创建部门',
+      create_by         bigint(20)      default null                comment '创建者',
+      create_time       datetime                                    comment '创建时间',
+      update_by         bigint(20)      default null                comment '更新者',
+      update_time       datetime                                    comment '更新时间',
+) engine=innodb comment = '软件产品表';
+
+/******************************************/
+/*   软件版本表   */
+/******************************************/
+CREATE TABLE artifacts_versions (
+  id                INT AUTO_INCREMENT                          PRIMARY KEY,
+  product_id        INT             NOT NULL                    COMMENT '所属产品ID',
+  version_number    VARCHAR(50)     NOT NULL                    COMMENT '版本号，如1.0.0',
+  release_date      datetime        NOT NULL                    COMMENT '发布日期',
+  changelog         TEXT                                        COMMENT '更新日志',
+  download_url      VARCHAR(500)    NOT NULL                    COMMENT '安装包下载链接',
+  file_size         BIGINT                                      COMMENT '文件大小，单位字节',
+  md5_checksum      VARCHAR(32)                                 COMMENT 'MD5校验和',
+  sha256_checksum   VARCHAR(64)                                 COMMENT 'SHA256校验和',
+  os_compatibility  char(1)         default '0'                 COMMENT '操作系统兼容性(windows_amd64、android、linux_amd64、linux_arm64)',
+  hardware_requirements TEXT                                    COMMENT '硬件要求',
+  version_type      char(1)         default '2'                 COMMENT '版本类型 (alpha,beta,stable)',
+  is_latest         BOOLEAN         DEFAULT FALSE               COMMENT '是否为最新版本',
+  status            char(1)         default '0'                 COMMENT '版本状态 (released, archived, deleted)',
+  create_dept       bigint(20)      default null               comment '创建部门',
+  create_by         bigint(20)      default null               comment '创建者',
+  create_time       datetime                                   comment '创建时间',
+  update_by         bigint(20)      default null               comment '更新者',
+  update_time       datetime                                   comment '更新时间',
+  FOREIGN KEY (product_id) REFERENCES artifacts_products(id) ON DELETE CASCADE,
+  UNIQUE KEY unique_product_version (product_id, version_number)
+) engine=innodb comment = '软件软件版本表';
+
+/******************************************/
+/*   下载记录表   */
+/******************************************/
+CREATE TABLE artifacts_records (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      version_id INT NOT NULL COMMENT '下载的版本ID',
+      ip_address VARCHAR(45) COMMENT '下载IP地址',
+      user_agent TEXT COMMENT '用户代理信息',
+      download_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '下载时间',
+      create_dept       bigint(20)      default null               comment '创建部门',
+      create_by         bigint(20)      default null               comment '创建者',
+      create_time       datetime                                   comment '创建时间',
+      update_by         bigint(20)      default null               comment '更新者',
+      update_time       datetime                                   comment '更新时间',
+      FOREIGN KEY (version_id) REFERENCES artifacts_versions(id) ON DELETE CASCADE,
+) engine=innodb comment = '下载记录表';
