@@ -20,6 +20,7 @@ import jakarta.validation.constraints.*;
 @AutoMapper(target = ArtifactsProducts.class, reverseConvertGenerate = false)
 public class ArtifactsProductsBo extends BaseEntity {
 
+    private Long id;
     /**
      * 软件名称
      */

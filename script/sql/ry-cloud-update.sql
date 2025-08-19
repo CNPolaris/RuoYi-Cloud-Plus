@@ -4,6 +4,7 @@
 USE `ry-cloud`;
 -- 一级菜单
 insert into sys_menu values('7', '智能网联', '0', '8', 'iot',             null, '', 1, 0, 'M', '0', '0', '', 'star',     103, 1, sysdate(), null, null, '智能网联目录');
+
 -- 二级菜单
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
 values(171, '船型管理', '7', '1', 'model', 'iot/model/index', 1, 0, 'C', '0', '0', 'iot:model:list', '#', 103, 1, sysdate(), null, null, '船型管理菜单');
@@ -115,29 +116,31 @@ values(1952902501220171782, '历史轨迹删除', 1952902501220171778, '4',  '#'
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
 values(1952902501220171783, '历史轨迹导出', 1952902501220171778, '5',  '#', '', 1, 0, 'F', '0', '0', 'iot:vehicleLocation:export',       '#', 103, 1, sysdate(), null, null, '');
 
+insert into sys_menu values('8', '软件制品管理', '0', '8', 'artifacts',       null, '', 1, 0, 'M', '0', '0', '', 'star',     103, 1, sysdate(), null, null, '软件产品目录');
+
 -- 菜单 SQL
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705060189331458, '下载记录', '7', '1', 'records', 'artifacts/records/index', 1, 0, 'C', '0', '0', 'iot:records:list', '#', 103, 1, sysdate(), null, null, '下载记录菜单');
+values(1957705060524875778, '软件产品', '8', '0', 'products', 'artifacts/products/index', 1, 0, 'C', '0', '0', 'iot:products:list', '#', 103, 1, sysdate(), null, null, '软件产品菜单');
 
 -- 按钮 SQL
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705060189331459, '下载记录查询', 1957705060189331458, '1',  '#', '', 1, 0, 'F', '0', '0', 'iot:records:query',        '#', 103, 1, sysdate(), null, null, '');
+values(1957705060524875779, '软件产品查询', 1957705060524875778, '1',  '#', '', 1, 0, 'F', '0', '0', 'iot:products:query',        '#', 103, 1, sysdate(), null, null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705060189331460, '下载记录新增', 1957705060189331458, '2',  '#', '', 1, 0, 'F', '0', '0', 'iot:records:add',          '#', 103, 1, sysdate(), null, null, '');
+values(1957705060524875780, '软件产品新增', 1957705060524875778, '2',  '#', '', 1, 0, 'F', '0', '0', 'iot:products:add',          '#', 103, 1, sysdate(), null, null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705060189331461, '下载记录修改', 1957705060189331458, '3',  '#', '', 1, 0, 'F', '0', '0', 'iot:records:edit',         '#', 103, 1, sysdate(), null, null, '');
+values(1957705060524875781, '软件产品修改', 1957705060524875778, '3',  '#', '', 1, 0, 'F', '0', '0', 'iot:products:edit',         '#', 103, 1, sysdate(), null, null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705060189331462, '下载记录删除', 1957705060189331458, '4',  '#', '', 1, 0, 'F', '0', '0', 'iot:records:remove',       '#', 103, 1, sysdate(), null, null, '');
+values(1957705060524875782, '软件产品删除', 1957705060524875778, '4',  '#', '', 1, 0, 'F', '0', '0', 'iot:products:remove',       '#', 103, 1, sysdate(), null, null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705060189331463, '下载记录导出', 1957705060189331458, '5',  '#', '', 1, 0, 'F', '0', '0', 'iot:records:export',       '#', 103, 1, sysdate(), null, null, '');
+values(1957705060524875783, '软件产品导出', 1957705060524875778, '5',  '#', '', 1, 0, 'F', '0', '0', 'iot:products:export',       '#', 103, 1, sysdate(), null, null, '');
 
 -- 菜单 SQL
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705059765706753, '软件软件版本', '0', '1', 'versions', 'artifacts/versions/index', 1, 0, 'C', '0', '0', 'iot:versions:list', '#', 103, 1, sysdate(), null, null, '软件软件版本菜单');
+values(1957705059765706753, '软件软件版本', '8', '1', 'versions', 'artifacts/versions/index', 1, 0, 'C', '0', '0', 'iot:versions:list', '#', 103, 1, sysdate(), null, null, '软件软件版本菜单');
 
 -- 按钮 SQL
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
@@ -157,20 +160,20 @@ values(1957705059765706758, '软件软件版本导出', 1957705059765706753, '5'
 
 -- 菜单 SQL
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705060524875778, '软件产品', '0', '1', 'products', 'artifacts/products/index', 1, 0, 'C', '0', '0', 'iot:products:list', '#', 103, 1, sysdate(), null, null, '软件产品菜单');
+values(1957705060189331458, '下载记录', '8', '1', 'records', 'artifacts/records/index', 1, 0, 'C', '0', '0', 'iot:records:list', '#', 103, 1, sysdate(), null, null, '下载记录菜单');
 
 -- 按钮 SQL
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705060524875779, '软件产品查询', 1957705060524875778, '1',  '#', '', 1, 0, 'F', '0', '0', 'iot:products:query',        '#', 103, 1, sysdate(), null, null, '');
+values(1957705060189331459, '下载记录查询', 1957705060189331458, '1',  '#', '', 1, 0, 'F', '0', '0', 'iot:records:query',        '#', 103, 1, sysdate(), null, null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705060524875780, '软件产品新增', 1957705060524875778, '2',  '#', '', 1, 0, 'F', '0', '0', 'iot:products:add',          '#', 103, 1, sysdate(), null, null, '');
+values(1957705060189331460, '下载记录新增', 1957705060189331458, '2',  '#', '', 1, 0, 'F', '0', '0', 'iot:records:add',          '#', 103, 1, sysdate(), null, null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705060524875781, '软件产品修改', 1957705060524875778, '3',  '#', '', 1, 0, 'F', '0', '0', 'iot:products:edit',         '#', 103, 1, sysdate(), null, null, '');
+values(1957705060189331461, '下载记录修改', 1957705060189331458, '3',  '#', '', 1, 0, 'F', '0', '0', 'iot:records:edit',         '#', 103, 1, sysdate(), null, null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705060524875782, '软件产品删除', 1957705060524875778, '4',  '#', '', 1, 0, 'F', '0', '0', 'iot:products:remove',       '#', 103, 1, sysdate(), null, null, '');
+values(1957705060189331462, '下载记录删除', 1957705060189331458, '4',  '#', '', 1, 0, 'F', '0', '0', 'iot:records:remove',       '#', 103, 1, sysdate(), null, null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705060524875783, '软件产品导出', 1957705060524875778, '5',  '#', '', 1, 0, 'F', '0', '0', 'iot:products:export',       '#', 103, 1, sysdate(), null, null, '');
+values(1957705060189331463, '下载记录导出', 1957705060189331458, '5',  '#', '', 1, 0, 'F', '0', '0', 'iot:records:export',       '#', 103, 1, sysdate(), null, null, '');

@@ -22,6 +22,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 @AutoMapper(target = ArtifactsVersions.class, reverseConvertGenerate = false)
 public class ArtifactsVersionsBo extends BaseEntity {
 
+    private Long id;
     /**
      * 所属产品ID
      */
