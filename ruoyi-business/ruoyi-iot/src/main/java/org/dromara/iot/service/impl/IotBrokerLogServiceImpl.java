@@ -1,6 +1,5 @@
 package org.dromara.iot.service.impl;
 
-import org.dromara.iot.constant.BrokerConstants;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;

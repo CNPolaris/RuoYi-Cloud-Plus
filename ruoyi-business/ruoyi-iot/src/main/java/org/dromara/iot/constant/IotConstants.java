@@ -7,7 +7,7 @@ package org.dromara.iot.constant;
  * @version 1.0.0
  * @create 2025-07-25 09:12
  **/
-public interface BrokerConstants {
+public interface IotConstants {
 
     /**
      * 认证通过
@@ -22,7 +22,9 @@ public interface BrokerConstants {
      * 忽略
      */
     String IGNORE = "ignore";
-
+    /**
+     * EMQX事件
+     */
     String EVENT_CONNECTED = "0";
     String EVENT_DISCONNECTED = "1";
     String EVENT_AUTHORIZED = "2";

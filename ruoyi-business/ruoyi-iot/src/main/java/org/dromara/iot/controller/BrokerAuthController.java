@@ -3,7 +3,7 @@ package org.dromara.iot.controller;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.dubbo.config.annotation.DubboReference;
-import org.dromara.iot.constant.BrokerConstants;
+import org.dromara.iot.constant.IotConstants;
 import org.dromara.iot.domain.bo.BrokerAuthBo;
 import org.dromara.iot.domain.bo.IotBrokerLogBo;
 import org.dromara.iot.domain.vo.BrokerAuthVo;
@@ -53,18 +53,18 @@ public class BrokerAuthController {
         BrokerAuthVo brokerAuthVo = new BrokerAuthVo();
         brokerAuthVo.setIs_superuser(false);
         if(brokerAuthBo.getClientId().isEmpty()) {
-            brokerAuthVo.setResult(BrokerConstants.DENY);
+            brokerAuthVo.setResult(IotConstants.DENY);
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(brokerAuthVo);
         }
         Boolean result = remoteBrokerService.brokerAuth(brokerAuthBo.getClientId(), brokerAuthBo.getUsername(), brokerAuthBo.getPassword());
 
         if(result) {
-            brokerAuthVo.setResult(BrokerConstants.ALLOW);
+            brokerAuthVo.setResult(IotConstants.ALLOW);
             scheduledExecutorService.schedule(()->{
                 remoteMessageService.publishAll("updateVehicle");
             }, 1, TimeUnit.SECONDS);
         } else {
-            brokerAuthVo.setResult(BrokerConstants.DENY);
+            brokerAuthVo.setResult(IotConstants.DENY);
         }
         return ResponseEntity.status(HttpStatus.OK).body(brokerAuthVo);
     }

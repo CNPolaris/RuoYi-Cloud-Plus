@@ -116,7 +116,7 @@ CREATE TABLE iot_broker_log(
 /*   软件产品表   */
 /******************************************/
 CREATE TABLE artifacts_products (
-      id                INT AUTO_INCREMENT PRIMARY KEY,
+      id                INT AUTO_INCREMENT PRIMARY KEY  COMMENT  "ID",
       name              VARCHAR(200) NOT NULL                       COMMENT '软件名称',
       description       TEXT                                        COMMENT '软件描述',
       logo_url          VARCHAR(500)                                COMMENT '软件图标URL',
@@ -133,7 +133,7 @@ CREATE TABLE artifacts_products (
 /*   软件版本表   */
 /******************************************/
 CREATE TABLE artifacts_versions (
-  id                INT AUTO_INCREMENT                          PRIMARY KEY,
+  id                INT AUTO_INCREMENT                          PRIMARY KEY  COMMENT  "ID",
   product_id        INT             NOT NULL                    COMMENT '所属产品ID',
   version_number    VARCHAR(50)     NOT NULL                    COMMENT '版本号，如1.0.0',
   release_date      datetime        NOT NULL                    COMMENT '发布日期',
@@ -160,7 +160,7 @@ CREATE TABLE artifacts_versions (
 /*   下载记录表   */
 /******************************************/
 CREATE TABLE artifacts_records (
-      id INT AUTO_INCREMENT PRIMARY KEY,
+      id INT AUTO_INCREMENT PRIMARY KEY COMMENT  "ID",
       version_id INT NOT NULL COMMENT '下载的版本ID',
       ip_address VARCHAR(45) COMMENT '下载IP地址',
       user_agent TEXT COMMENT '用户代理信息',
