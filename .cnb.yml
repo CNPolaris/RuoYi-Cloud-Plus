@@ -3,6 +3,8 @@ $:
     - docker:
         # build: .ide/Dockerfile
         image: polaris-tian-docker.pkg.coding.net/qt/polaris/ubuntu22.04:java
+        volumes:
+          - /root/.m2:cow
       runner:
         cpus: 16
       services:

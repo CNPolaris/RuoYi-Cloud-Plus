@@ -117,16 +117,16 @@ CREATE TABLE iot_broker_log(
 /******************************************/
 CREATE TABLE artifacts_products (
       id                INT AUTO_INCREMENT PRIMARY KEY,
-      name              VARCHAR(200) NOT NULL COMMENT '软件名称',
-      description       TEXT COMMENT '软件描述',
-      logo_url          VARCHAR(500) COMMENT '软件图标URL',
-      homepage_url      VARCHAR(500) COMMENT '软件官网URL',
+      name              VARCHAR(200) NOT NULL                       COMMENT '软件名称',
+      description       TEXT                                        COMMENT '软件描述',
+      logo_url          VARCHAR(500)                                COMMENT '软件图标URL',
+      homepage_url      VARCHAR(500)                                COMMENT '软件下载站点URL',
       status            char(1)         default '0'                 COMMENT '软件状态(active, inactive, deprecated)',
       create_dept       bigint(20)      default null                comment '创建部门',
       create_by         bigint(20)      default null                comment '创建者',
       create_time       datetime                                    comment '创建时间',
       update_by         bigint(20)      default null                comment '更新者',
-      update_time       datetime                                    comment '更新时间',
+      update_time       datetime                                    comment '更新时间'
 ) engine=innodb comment = '软件产品表';
 
 /******************************************/
@@ -170,5 +170,5 @@ CREATE TABLE artifacts_records (
       create_time       datetime                                   comment '创建时间',
       update_by         bigint(20)      default null               comment '更新者',
       update_time       datetime                                   comment '更新时间',
-      FOREIGN KEY (version_id) REFERENCES artifacts_versions(id) ON DELETE CASCADE,
+      FOREIGN KEY (version_id) REFERENCES artifacts_versions(id) ON DELETE CASCADE
 ) engine=innodb comment = '下载记录表';
