@@ -24,7 +24,7 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 
 /**
  * 软件软件版本
- * 前端访问路由地址为:/iot/versions
+ * 前端访问路由地址为:/iot/artifacts/versions
  *
  * @author Polaris
  * @date 2025-08-19
@@ -32,7 +32,7 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/versions")
+@RequestMapping("/artifacts/versions")
 public class ArtifactsVersionsController extends BaseController {
 
     private final IArtifactsVersionsService artifactsVersionsService;

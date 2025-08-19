@@ -117,7 +117,7 @@ values(1952902501220171783, '历史轨迹导出', 1952902501220171778, '5',  '#'
 
 -- 菜单 SQL
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705060189331458, '下载记录', '7', '1', 'records', 'iot/records/index', 1, 0, 'C', '0', '0', 'iot:records:list', '#', 103, 1, sysdate(), null, null, '下载记录菜单');
+values(1957705060189331458, '下载记录', '7', '1', 'records', 'artifacts/records/index', 1, 0, 'C', '0', '0', 'iot:records:list', '#', 103, 1, sysdate(), null, null, '下载记录菜单');
 
 -- 按钮 SQL
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
@@ -137,7 +137,7 @@ values(1957705060189331463, '下载记录导出', 1957705060189331458, '5',  '#'
 
 -- 菜单 SQL
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705059765706753, '软件软件版本', '0', '1', 'versions', 'iot/versions/index', 1, 0, 'C', '0', '0', 'iot:versions:list', '#', 103, 1, sysdate(), null, null, '软件软件版本菜单');
+values(1957705059765706753, '软件软件版本', '0', '1', 'versions', 'artifacts/versions/index', 1, 0, 'C', '0', '0', 'iot:versions:list', '#', 103, 1, sysdate(), null, null, '软件软件版本菜单');
 
 -- 按钮 SQL
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
@@ -157,7 +157,7 @@ values(1957705059765706758, '软件软件版本导出', 1957705059765706753, '5'
 
 -- 菜单 SQL
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1957705060524875778, '软件产品', '0', '1', 'products', 'iot/products/index', 1, 0, 'C', '0', '0', 'iot:products:list', '#', 103, 1, sysdate(), null, null, '软件产品菜单');
+values(1957705060524875778, '软件产品', '0', '1', 'products', 'artifacts/products/index', 1, 0, 'C', '0', '0', 'iot:products:list', '#', 103, 1, sysdate(), null, null, '软件产品菜单');
 
 -- 按钮 SQL
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)

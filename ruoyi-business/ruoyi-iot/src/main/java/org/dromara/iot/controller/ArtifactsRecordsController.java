@@ -24,7 +24,7 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 
 /**
  * 下载记录
- * 前端访问路由地址为:/iot/records
+ * 前端访问路由地址为:/iot/artifacts/records
  *
  * @author Polaris
  * @date 2025-08-19
@@ -32,7 +32,7 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/records")
+@RequestMapping("/artifacts/records")
 public class ArtifactsRecordsController extends BaseController {
 
     private final IArtifactsRecordsService artifactsRecordsService;
